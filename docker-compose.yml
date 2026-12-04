@@ -34,11 +34,24 @@ services:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
       POSTGRES_HOST: postgres
       POSTGRES_PORT: 5432
+      PROJECT_ROOT: /home/src
+      MAGE_PROJECT_ROOT: /home/src/mage_project/${MAGE_PROJECT_NAME}
+      DBT_PROJECT_ROOT: /home/src/dbt_project
+      DBT_PROFILES_DIR: /home/src/.dbt
+      DBT_HOST: postgres
+      DBT_PORT: 5432
+      DBT_THREADS: ${DBT_THREADS:-2}
+      DBT_WORK_MEM_MB: ${DBT_WORK_MEM_MB:-64}
+      MAGE_STAGE_STORAGE: slim
+      ALLOW_STAGING_CLEANUP: "1"
     ports:
       - "${MAGE_PORT}:6789"
     volumes:
       - ./mage_project:/home/src/mage_project/${MAGE_PROJECT_NAME}
       - ./data:/home/src/data
+      - ./dbt_project:/home/src/dbt_project:ro
+      - ./deployment:/home/src/deployment:ro
+      - ./.dbt:/home/src/.dbt:ro
     depends_on:
       postgres:
         condition: service_healthy

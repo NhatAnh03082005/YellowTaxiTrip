@@ -1,11 +1,11 @@
 {% if var('dbt_minimal_mode', false) %}
-{{ config(materialized='table', tags=['minimal_dds'],
+{{ config(materialized='table', unlogged=true, tags=['minimal_dds'],
     pre_hook=[{'sql': '{{ minimal_invalidate_workspace() }}', 'transaction': False},
               '{{ minimal_input_statistics() }}',
               '{{ minimal_validate_scope() }}'],
-    post_hook=['{{ minimal_record_workspace() }}', 'analyze {{ this }}'],
-    indexes=[{'columns':['source_record_key'],'unique':True},
-             {'columns':['file_version_id','primary_disposition']}]) }}
+    post_hook=['{{ minimal_classification_reject_index() }}',
+               '{{ minimal_record_workspace() }}'],
+    indexes=[{'columns':['source_record_key'],'unique':True}]) }}
 {% endif %}
 {% if not var('dbt_minimal_mode', false) %}
 {% set history_relation = source('audit', 'v_trip_fingerprint_history')
@@ -70,6 +70,9 @@ with fingerprinted as (
         (pu.location_id is null or dz.location_id is null) as has_unmapped_zone,
         (v.vendor_id is null or p.payment_type_id is null or rc.rate_code_id is null) as has_unmapped_code,
         {% if var('dbt_minimal_mode', false) %}
+        {# A separate aggregate was benchmarked at 267.89s versus the 190.54s
+           baseline because it forced another expensive fingerprint branch.
+           Keeping the candidate window in this single streamed plan is faster. #}
         count(*) over(partition by d.candidate_trip_fingerprint) > 1 as has_in_file_candidate_match
         {% else %}
         (cr.raw_exact_fingerprint is not null or cc.candidate_trip_fingerprint is not null) as has_cross_file_match

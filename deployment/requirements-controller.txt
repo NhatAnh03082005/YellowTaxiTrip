@@ -1,0 +1,11 @@
+# Tested host-side controller environment (Python 3.11).
+pandas==3.1.1
+pyarrow==26.0.1
+requests==2.34.2
+psycopg2-binary==2.9.13
+SQLAlchemy==1.4.54
+GeoAlchemy2==0.14.7
+geopandas==0.14.4
+pyogrio==0.10.0
+shapely==2.2.0
+

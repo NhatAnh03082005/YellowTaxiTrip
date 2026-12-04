@@ -38,7 +38,14 @@ with ranked as (
                   from ranked) a
       where s.batch_id={{ minimal_batch_id() }} and s.file_version_id={{ minimal_version_id() }}
         and s.candidate_rows is not distinct from a.candidate_rows
-        and s.candidate_groups is not distinct from a.candidate_groups) then 1 else 0 end
+        and s.candidate_groups is not distinct from a.candidate_groups
+        and s.classified_rows is not distinct from (select count(*) from ranked)
+        and s.accepted_rows is not distinct from
+            (select count(*) from ranked where primary_disposition in ('ACCEPTED','WARNING'))
+        and s.business_rows is not distinct from
+            (select count(*) from ranked where primary_disposition='BUSINESS_QUARANTINE')
+        and s.duplicate_rows is not distinct from
+            (select count(*) from ranked where primary_disposition='DUPLICATE')) then 1 else 0 end
 )
 select rule, failures from checks where failures>0
 {% endif %}

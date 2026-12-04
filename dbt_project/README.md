@@ -18,7 +18,7 @@ Catalog/checksum/schema registry
 
 ## Chuẩn bị
 
-1. Chọn database đích đã có PostgreSQL/PostGIS, control/staging DDL và migration phù hợp. Database hiện hữu cần [migration guide](../docs/etl_design/DBT_MINIMAL_T09_MIGRATION.md); không dùng full-refresh Fact để migrate.
+1. Chọn database đích đã có PostgreSQL/PostGIS, control/staging DDL và migration phù hợp. Với Docker/database sạch, dùng [hướng dẫn clean-start](../docs/START_FROM_CLEAN_DOCKER.md) và `deployment/scripts/initialize_clean_database.ps1`; database hiện hữu cần [migration guide](../docs/etl_design/DBT_MINIMAL_T09_MIGRATION.md), không dùng full-refresh Fact để migrate.
 2. Có Parquet và catalog đã VALIDATED: `data/catalog/yellow_taxi_2024_2025.csv`, schema registry `yellow_taxi_schema_registry.csv`. Zone lookup/geometry phải được nạp bằng luồng reference Mage trước khi nạp trips. Source contract tại [taxi_sources.yml](models/sources/taxi_sources.yml).
 3. Cấu hình `.env` theo `.env.example` và profile từ [profiles.yml.example](profiles.yml.example). Đặt `POSTGRES_HOST`, `POSTGRES_HOST_PORT`, `POSTGRES_DB`, `POSTGRES_USER`, `POSTGRES_PASSWORD`, `DBT_PROFILES_DIR` đúng target. Controller chạy trên host dùng địa chỉ/port host, không lấy hostname nội bộ Docker làm địa chỉ host.
 4. Role dbt cần quyền tạo/ghi DDS/DQ và `ANALYZE` raw/canonical/seed/workspace. PostgreSQL16 yêu cầu ownership/role chủ sở hữu phù hợp; kiểm warning thiếu quyền ANALYZE.
@@ -53,13 +53,13 @@ Lượt `INCREMENTAL` hoàn tất parent sau batch gates. Nếu file cùng check
 
 `--run-type BACKFILL` dùng cho danh sách nhiều file và cần cleanup theo file. Parent backfill chờ full audit/validation; không gọi finalize để bỏ qua gate. Nạp đủ24 file còn cần approval riêng của controller.
 
-Controller đọc `DBT_WORK_MEM_MB` từ environment/`.env`, mặc định `32`. Giá trị này đặt `work_mem` qua `PGOPTIONS` cho các tiến trình dbt con; cấu hình của Mage và PostgreSQL server được giữ nguyên. Để trống biến này nếu muốn giữ cấu hình kết nối hiện có. Đây là ngân sách mỗi operation sort/hash, có thể nhân lên khi một query có nhiều operation hoặc worker; không phải giới hạn RAM tổng của query. Threads vẫn theo profile.
+Controller đọc `DBT_WORK_MEM_MB` từ environment/`.env`, mặc định `64`. Giá trị này đặt `work_mem` qua `PGOPTIONS` cho các tiến trình dbt con; cấu hình của Mage và PostgreSQL server được giữ nguyên. Để trống biến này nếu muốn giữ cấu hình kết nối hiện có. Đây là ngân sách mỗi operation sort/hash, có thể nhân lên khi một query có nhiều operation hoặc worker; không phải giới hạn RAM tổng của query. Profile mẫu đọc `DBT_THREADS`, mặc định `2`; thử nghiệm 3 threads trên máy nghiệm thu làm Fact chậm hơn do tranh chấp I/O nên không được chọn.
 
 Nếu chạy dbt thủ công và muốn dùng cùng cấu hình, đặt cả hai biến trong PowerShell trước lệnh dbt:
 
 ```powershell
-$env:DBT_WORK_MEM_MB = '32'
-$env:PGOPTIONS = (($env:PGOPTIONS + ' -c work_mem=32MB').Trim())
+$env:DBT_WORK_MEM_MB = '64'
+$env:PGOPTIONS = (($env:PGOPTIONS + ' -c work_mem=64MB').Trim())
 ```
 
 Hook minimal in setting thực tế lúc bắt đầu. Nếu `DBT_WORK_MEM_MB` đã đặt nhưng kết nối nhận setting khác (ví dụ profile có connection options ghi đè `PGOPTIONS`), dbt báo lỗi trước khi build; sửa cấu hình kết nối hoặc bỏ biến để dùng setting hiện có. Chỉ đặt biến kiểm tra mà không cấu hình kết nối sẽ không tự tăng memory cho lời gọi dbt thủ công.
@@ -99,6 +99,8 @@ Test Fact vẫn kiểm values/KPI/FK/role mapping với cùng ngưỡng cấu h�
 Test partition gán một tag nội bộ cho mỗi input row rồi `COUNT FILTER` theo source key, thay cho group-by từng nhánh rồi SUM lại. Counters vẫn numeric, các scope filters và ba failure predicates giữ nguyên; duplicate/null/missing keys và wrong-target routing vẫn được kiểm. Regression SQL riêng có19tình huống literal, cùng80scenario đối kháng đối chiếu với query cũ. Không dựa vào giả định input unique để bỏ kiểm tra.
 
 Profile mẫu dùng `DBT_THREADS` mặc định2, khớp cấu hình benchmark; không sửa profile hiện có của người dùng. Với build thủ công trên profile cũ, có thể dùng `--threads 2` để chạy đúng cấu hình đã đo. Thay threads cần benchmark riêng vì mỗi query còn có thể dùng parallel workers; không mặc định tăng threads sẽ nhanh hơn.
+
+Tối ưu sau benchmark 29/11/2026 giữ classification như workspace tái tạo được `UNLOGGED`, nhưng Fact, Dimension, DQ và control metadata vẫn durable. Workspace được invalidated trước build, gắn batch/version trong state và chỉ được cleanup sau SUCCESS. Index rộng `(file_version_id, primary_disposition)` được thay bằng unique source key cùng partial index chỉ cho hai disposition quarantine. Summary classification lưu đủ classified/accepted/business/duplicate counts; duplicate insert chỉ được bỏ qua khi đúng một summary row tin cậy xác nhận `duplicate_rows=0`, và test duplicate độc lập vẫn tính lại window/survivor. Chi tiết benchmark và thay đổi bị loại ở [T13](../reports/dbt_minimal_refactor/T13.md).
 
 Với slim-v2, ANALYZE nhắm bảng unified và metadata thật thay vì view. Cleanup kiểm physical versions và yêu cầu các bảng rollback slim-v1 rỗng trước khi truncate danh sách bảng tường minh, cùng classification; không dùng CASCADE. Lỗi cleanup sau commit vẫn dùng retry-cleanup, giữ SUCCESS/watermark.
 

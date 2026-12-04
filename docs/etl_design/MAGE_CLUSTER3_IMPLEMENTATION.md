@@ -1,6 +1,6 @@
 # Cụm 3 Mage: streaming và staging gọn
 
-Ngày triển khai ban đầu: 2026-11-26. Cập nhật live: 2026-11-27.
+Ngày triển khai ban đầu: 2026-11-26. Cập nhật orchestration: 2026-11-29.
 
 Trạng thái hiện tại: **đã áp dụng `direct + streaming + slim-v2` trên database Docker**. Cụm này không thay đổi DDS/OLAP, công thức nghiệp vụ, source key, technical/business DQ, LSET/CET hoặc điều kiện commit watermark.
 
@@ -54,11 +54,13 @@ Direct mode chỉ nhận đúng một file/version và target sạch. Loader l�
 
 Lỗi trước commit rollback cả dữ liệu và DDL index. Mất phản hồi sau commit được nhận diện bằng receipt + actual counts, không COPY lần hai. UNLOGGED loss sau crash làm actual-count verification fail; receipt một mình không đủ chứng minh staging còn dữ liệu.
 
-Pipeline ingestion dừng ở STAGED. dbt/DDS, reconciliation, commit watermark và cleanup phải do orchestration sau Mage thực hiện. Vì vậy không được chạy tháng tiếp theo khi batch trước còn STAGED, trừ reset benchmark có chủ đích.
+Sau `verify_stage`, pipeline chạy block `run_dbt_and_cleanup`. Block này dùng lại `deployment/scripts/run_24_month_backfill.py` để tạo parent checkpoint một file, chạy dbt build DDS, 15 batch tests, reconciliation, commit batch/watermark, cleanup và đóng parent SUCCESS. Nếu dbt lỗi, staging được giữ để retry downstream; nếu cleanup lỗi sau commit, retry block chỉ thực hiện cleanup và không nạp Fact lần hai. Batch mới bị chặn khi batch SUCCESS trước còn pending cleanup. OLAP không nằm trong đường này.
+
+Container Mage cài đúng dbt-core 1.8.7 và dbt-postgres 1.8.2. Source dbt/deployment/profiles được mount read-only; log, target và work artifacts ghi dưới `data/work/task_4_4/<batch_id>` và được xóa sau SUCCESS.
 
 ## Benchmark và kiểm chứng
 
-QA full-month, nguồn local, chunk 50.000, không gồm scheduler wait, DDS hoặc reference initialization:
+QA full-month ban đầu, nguồn local, chunk 50.000, không gồm scheduler wait, DDS hoặc reference initialization:
 
 | Tháng | Dòng | `load_stage` | Source → STAGED |
 |---|---:|---:|---:|
@@ -74,4 +76,4 @@ Kiểm chứng bổ sung:
 - `dbt test --select source:stage` 17/17 PASS;
 - người dùng chạy UI 2024-05 khoảng 2 phút và chạy thành công 2025-05.
 
-Hai lượt UI trên chưa thay cổng ba lần lặp cùng điều kiện. Chưa có bằng chứng tổng Source → DDS ≤ 10 phút hoặc lịch 24 tháng hoàn chỉnh.
+Kiểm chứng integration ngày 29/11/2026 trên database Docker sạch, tháng 2024-04, chunk 100.000: Mage nạp 3.514.289 dòng; dbt build 16/16; batch tests 15/15; Fact 3.453.950; business quarantine 60.339; duplicate 0; reconciliation row/amount delta bằng 0; batch/parent/watermark/cleanup SUCCESS; staging và classification còn 0 dòng sau cleanup. Đây là một lượt kiểm chứng tích hợp, không thay benchmark lặp ba lần và không thay bằng chứng 24 tháng.

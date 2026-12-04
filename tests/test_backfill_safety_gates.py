@@ -113,6 +113,25 @@ class BackfillSafetyGates(unittest.TestCase):
         self.assertIn('resume_failed_downstream', execute.call_args.args[0])
         dbt.assert_not_called()
 
+    def test_lost_staging_recovery_reingests_retry_then_runs_cleanup(self):
+        runner = load_runner()
+        ingestion = {'batch_id': 25, 'process_file_count': 1}
+        with patch.object(runner, 'prepare_lost_staging_retry',
+                          return_value=(1, '2025-12')) as prepare, \
+             patch.object(runner, 'run_ingestion', return_value=ingestion) as ingest, \
+             patch.object(runner, 'update_backfill_file') as update, \
+             patch.object(runner, 'run_downstream', return_value={'batch_id': 25}) as downstream, \
+             patch.object(runner, 'clean_transient_storage') as cleanup:
+            result = runner.recover_lost_staging(24, True)
+
+        prepare.assert_called_once_with(24)
+        ingest.assert_called_once_with('2025-12', run_type='RETRY', parent_batch_id=24)
+        update.assert_called_once_with(1, '2025-12', 'RUNNING', batch_id=25)
+        downstream.assert_called_once_with(25)
+        cleanup.assert_called_once_with(25)
+        self.assertEqual(result['failed_parent_batch_id'], 24)
+        self.assertEqual(result['retry_batch_id'], 25)
+
     def test_cleanup_retry_does_not_run_downstream(self):
         runner = load_runner()
         with patch.object(sys, 'argv', ['runner', '--retry-cleanup', '44']), \
@@ -319,7 +338,7 @@ class BackfillSafetyGates(unittest.TestCase):
             self.assertEqual(runner.os.environ['PGOPTIONS'],
                              '-c statement_timeout=1800000 -c work_mem=4MB')
         with patch.dict(runner.os.environ, {}, clear=True):
-            self.assertEqual(runner.dbt_environment()['PGOPTIONS'], '-c work_mem=32MB')
+            self.assertEqual(runner.dbt_environment()['PGOPTIONS'], '-c work_mem=64MB')
 
     def test_dbt_memory_rejects_invalid_settings_before_launch(self):
         runner = load_runner()

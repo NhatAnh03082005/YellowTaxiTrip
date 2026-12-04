@@ -12,7 +12,7 @@ Giai đoạn 1: Khảo sát và thiết kế kho dữ liệu
 
 Giai đoạn 2: Triển khai ETL, kiểm thử và tối ưu
 
-Phiên bản tổng hợp ngày 19/11/2026 - TP. Hồ Chí Minh
+Phiên bản chuẩn bị nghiệm thu ngày 29/11/2026 - TP. Hồ Chí Minh
 
 ## THÔNG TIN NHÓM VÀ PHẠM VI BIÊN SOẠN
 
@@ -35,7 +35,7 @@ Theo yêu cầu biên soạn, tài liệu trình bày hệ thống tổng thể 
 | [ĐÍCH] | Mô tả hệ thống hoàn thiện theo giả định T00-T12; chưa mặc định được source/evidence hiện tại xác nhận đầy đủ |
 | [CHƯA ĐO] | Chưa có dữ liệu đo hoặc nghiệm thu tương ứng; không thay bằng số ước đoán |
 
-Nguồn khảo sát là working tree hiện tại của `NYC_TAXI_BI_PROJECT`, nhánh `feature/control-metadata-watermark`, HEAD `c679360` cùng các thay đổi chưa commit, bao gồm DDS tối giản. Do đó HEAD chỉ nhận diện baseline, không đại diện toàn bộ phiên bản biên soạn. Tài liệu này không chạy lại pipeline, thay source code, migrate hoặc cập nhật metadata live.
+Nguồn khảo sát là working tree hiện tại của `NYC_TAXI_BI_PROJECT`, nhánh `feature/optimize-mage-dds-load-performance`, bao gồm Mage slim staging, DDS tối giản, bộ điều khiển downstream và các thay đổi tích hợp đang chờ nghiệm thu. Tài liệu phân biệt rõ phần đã có code với kết quả chạy 24 tháng chưa được thu thập; các ô minh chứng chưa có dữ liệu được để trống có nhãn thay vì điền số ước đoán.
 
 ## TÓM TẮT
 
@@ -43,7 +43,7 @@ Báo cáo phát triển nghiên cứu mô hình hóa NYC Yellow Taxi thành mộ
 
 Phạm vi triển khai giai đoạn 2 được cụ thể hóa thành 24 file của hai năm 2024-2025. Hệ thống sử dụng Mage để điều phối/trích xuất và chuẩn hóa kỹ thuật; PostgreSQL/PostGIS quản lý staging, metadata và kho; dbt thực hiện phân loại nghiệp vụ, resolve surrogate keys và nạp DDS. FactTaxiTrip có grain một source trip record được chấp nhận sau kiểm tra chất lượng và loại bản trùng chính xác trong cùng file. Sáu dimensions được bảo toàn cùng các vai trò pickup/dropoff.
 
-Hướng tối giản giảm tính toán lặp bằng một classification table dùng chung theo file/version, chuyển fingerprint sang dữ liệu tạm, chuẩn hóa lineage qua file metadata và dùng upsert giữ khóa nguồn. Kiểm chứng DDS trên PostgreSQL 18 QA đã xác nhận fixture, retry, replacement và các tình huống lỗi được chỉ định. Tuy nhiên, kiểm chứng này không tương đương backfill 24 tháng trên PostgreSQL 16/PostGIS. Những chức năng tích hợp tests/OLAP/runner và vận hành đầy đủ được trình bày ở trạng thái đích, kèm bảng phân biệt phần đã có code/evidence và phần chưa xác nhận. Báo cáo chưa công bố thời gian hoàn tất dbt một tháng, mức tăng tốc hay tổng dung lượng kho hai năm khi chưa có phép đo tương ứng.
+Hướng tối giản giảm tính toán lặp bằng một classification table dùng chung theo file/version, chuyển fingerprint sang dữ liệu tạm, chuẩn hóa lineage qua file metadata và dùng upsert giữ khóa nguồn. Mage hiện có block downstream dùng chung bộ điều khiển để thực hiện dbt build, batch tests, reconciliation, commit watermark và cleanup sau khi Staging được xác nhận; OLAP được tách khỏi đường nạp DDS. Kiểm chứng fixture không thay thế backfill 24 tháng trên PostgreSQL 16/PostGIS. Vì vậy báo cáo chưa công bố thời gian hoàn tất 24 tháng hoặc tổng dung lượng kho hai năm; Phụ lục D dành sẵn các vị trí chèn đúng bằng chứng sau lượt chạy chính thức.
 
 Từ khóa: Data Warehouse, Star Schema, NYC Yellow Taxi, ETL, dbt, Mage, Data Quality, Incremental Loading, Reconciliation.
 
@@ -206,7 +206,7 @@ Revenue mặc định phân bổ theo pickup zone; dropoff là góc nhìn khác 
 
 ![Hình 3. Luồng ETL tổng thể theo trạng thái hoàn thiện đích](report_assets/figure_pipeline.png)
 
-Mage đảm nhiệm discovery, checksum/schema validation, extraction window, streaming chunks, canonicalization kỹ thuật và staging export. PostgreSQL/PostGIS lưu control, raw/canonical staging, geometry, DQ, DDS và OLAP. dbt thực hiện enrichment nghiệp vụ, classification, dimension lookup, Fact/DQ load và các mô hình phân tích. Power BI dùng DDS/OLAP thay vì đọc trực tiếp raw files.
+Mage đảm nhiệm discovery, checksum/schema validation, extraction window, streaming chunks, canonicalization kỹ thuật và staging export. Sau `verify_stage`, block `run_dbt_and_cleanup` gọi cùng bộ điều khiển production để chạy dbt build DDS, 15 batch tests, reconciliation, commit batch/watermark và cleanup. PostgreSQL/PostGIS lưu control, staging, geometry, DQ và DDS. OLAP là bước hậu xử lý riêng, không nằm trong watermark hoặc điều kiện hoàn tất nạp DDS. Power BI dùng DDS/OLAP thay vì đọc trực tiếp raw files.
 
 Source → Staging → DDS là kiến trúc dữ liệu chính; raw và canonical là các biểu diễn phục vụ landing/staging, không tự tạo thêm một tầng kho tích hợp NDS bắt buộc. DQ là chức năng xuyên suốt, không là thao tác xóa dữ liệu trước khi nạp.
 
@@ -361,19 +361,19 @@ Revenue được đối chiếu với reported positive total của tập truste
 
 Thiết kế đích gom các điều kiện null/flag thành ít lần scan khi vẫn giữ diagnostics; tests chỉ cần lịch sử được chuyển sang full audit. Điều này không cho phép hạ errors thành warning, bỏ reconciliation hoặc thêm LIMIT làm mất lỗi ngoài sample. Các legacy tests phụ thuộc cột/hash/history đã bỏ được gate trong minimal mode, cần được thay thế đồng bộ trước khi công bố pipeline mới.
 
-### 8.3. Trình tự công bố dữ liệu [ĐÍCH]
+### 8.3. Trình tự công bố dữ liệu [CODE, CHỜ NGHIỆM THU 24 THÁNG]
 
-Trình tự hoàn thiện là: khởi tạo context/CET → verify source/scope → reference init nếu cần → staging → classification/DDS → batch tests/reconciliation → OLAP → OLAP tests → commit SUCCESS và watermark → cleanup. SUCCESS và watermark thuộc một metadata transaction; failure trước đó giữ LSET cũ.
+Trình tự hiện thực là: khởi tạo context/CET → verify source/scope → reference init nếu cần → staging → classification/DDS → 15 batch tests → reconciliation → commit SUCCESS và watermark → cleanup. SUCCESS và watermark thuộc một metadata transaction; failure trước đó giữ LSET cũ. Một parent run một file được Mage tạo/bind trước DDS để lưu checkpoint cleanup và bằng chứng đối soát. OLAP không tham gia đường này và không được ghi thành một bước SUCCESS giả.
 
 Một dbt build không phải một transaction duy nhất. Fact có thể rollback đúng transaction riêng trong khi DQ model đã commit trước đó. Vì vậy recovery giữa models là roll-forward theo cùng input bất biến; BI chỉ refresh khi publication gate đạt. Không tuyên bố mọi reader truy cập trực tiếp persistent tables đều thấy atomic snapshot nếu chưa có cơ chế xuất bản tách biệt.
 
-Single writer bảo vệ staging/workspace; advisory transaction lock trong từng materialization không thay khóa toàn pipeline. Heartbeat giúp nhận diện job treo; STALE không tự đồng nghĩa có thể xóa dữ liệu hoặc ép SUCCESS. Scheduler/trigger phải gọi cùng control path với chạy thủ công, không bỏ các gates để rút ngắn demo.
+Single writer bảo vệ staging/workspace; advisory transaction lock trong từng materialization không thay khóa toàn pipeline. Heartbeat giúp nhận diện job treo; STALE không tự đồng nghĩa có thể xóa dữ liệu hoặc ép SUCCESS. Scheduler/trigger gọi chính pipeline Mage và do đó đi qua cùng control path với chạy thủ công; không có nhánh rút gọn bỏ tests, reconciliation hoặc cleanup. Cần lưu ảnh và log trigger thực tế sau backfill để xác nhận lịch chạy trong môi trường nộp bài.
 
-### 8.4. OLAP affected grains [ĐÍCH]
+### 8.4. OLAP hậu xử lý, tách khỏi đường nạp DDS [ĐÍCH]
 
 Daily aggregate theo pickup_date phải tính lại trên tất cả Fact của ngày bị tác động, bao gồm record đến từ file khác. Nếu chỉ aggregate current file rồi overwrite cả ngày, các chuyến thuộc file khác sẽ bị mất trong reporting. Replacement phải chụp affected dates/source months từ old và new trước mutation, sau đó xóa/rebuild các nhóm tương ứng; nhóm biến mất không được giữ stale.
 
-DDS mới đã lưu `dbt_minimal_affected_grains` trước Fact mutation. Các OLAP models legacy còn hiện diện nhưng bị disabled trong minimal mode để không đọc các physical columns đã chuẩn hóa khỏi Fact. Ba aggregate daily/monthly zone/monthly route là nền tảng; đường Fact analysis view vẫn cần cho các chiều phân tích chưa có trong aggregate. Hoàn thiện T07/T08 theo giả định báo cáo bao gồm sửa các truy vấn, kiểm sufficient statistics và publication gate; chưa có evidence integration minimal OLAP đầy đủ để trình bày như kết quả thực đo.
+DDS mới lưu `dbt_minimal_affected_grains` trước Fact mutation. Các OLAP models legacy còn hiện diện nhưng bị disabled trong minimal mode để không đọc các physical columns đã chuẩn hóa khỏi Fact. Sau khi 24 tháng DDS hoàn tất, OLAP có thể được dựng hoặc rebuild độc lập trên dữ liệu đã công bố; lỗi OLAP không được rollback watermark DDS. Ba aggregate daily/monthly zone/monthly route là hướng nền tảng, nhưng chưa có evidence integration minimal OLAP đầy đủ để trình bày như kết quả thực đo.
 
 ## 9. TỐI ƯU HIỆU NĂNG VÀ DUNG LƯỢNG
 
@@ -403,13 +403,13 @@ So sánh baseline và bản tối giản cần cùng immutable input, trạng th
 
 Permanent footprint gồm Fact/DQ/dimensions/metadata/OLAP/index; peak còn gồm staging, classification, temp relations/spill, WAL và file/work/backup cùng tồn tại. Database size không bao quát toàn WAL hoặc allocated VHDX; không cộng database lần nữa vào VHDX đã chứa nó. `temp_bytes` là counter lượng ghi tích lũy, không phải peak temp đang chiếm disk.
 
-Không nhân transient peak một tháng với 24 nếu cleanup tuần tự. Ngược lại, không ngoại suy chỉ từ kích thước Parquet nén. Mage slim-v2 đã có full-month QA riêng: `load_stage` 107,110 giây cho 2024-05 và 125,800 giây cho 2025-05; người dùng cũng đã chạy thành công hai tháng trên UI. Chưa có benchmark Mage + dbt/DDS cùng điều kiện, vì vậy không suy thời gian Source → DDS từ số đo Source → STAGED.
+Không nhân transient peak một tháng với 24 nếu cleanup tuần tự. Ngược lại, không ngoại suy chỉ từ kích thước Parquet nén. Mage slim-v2 đã có full-month QA riêng: `load_stage` 107,110 giây cho 2024-05 và 125,800 giây cho 2025-05. Lượt tích hợp 2024-04 ngày 29/11/2026 đã đi trọn Source → DDS → cleanup, nhưng chỉ chạy một lần trên database sạch nên được dùng làm kiểm chứng chức năng, chưa phải benchmark ổn định hoặc cơ sở ngoại suy 24 tháng.
 
 ### 9.4. Ma trận dữ liệu hiệu năng cần bổ sung
 
 | Chỉ tiêu | Trạng thái xác nhận | Dữ liệu cần cập nhật |
 |---|---|---|
-| dbt hoàn tất một tháng trên mode tối giản | CHƯA ĐO | Wall-clock và run results theo phase |
+| dbt hoàn tất một tháng trên mode tối giản | ĐÃ QUAN SÁT 1 LƯỢT, CHƯA BENCHMARK | Lặp cùng điều kiện, tách first-load/reference cost |
 | Mức tăng tốc so baseline/feat-fix-dbt | CHƯA ĐO | Hai lượt so cùng input/DB/resources |
 | Heap/TOAST/index Fact/DQ của tháng thật | CHƯA ĐO | pg_total_relation_size và per-index sizes |
 | Peak host disk/WAL/temp/workspace | CHƯA ĐO | Time series trong lúc chạy và sau cleanup |
@@ -424,7 +424,7 @@ Hồ sơ task 4.3 ghi control validation PASS trên PostgreSQL 16.9/PostGIS 3.5:
 
 Hồ sơ task 4.5 xác nhận năm staging/DQ relations, canonical schema 33 cột tại checkpoint ban đầu, constraints và 15 secondary indexes theo bộ yêu cầu lúc đó. Chạy DDL hai lần cho thấy idempotency; smoke upsert cùng một source row hai lần vẫn giữ một dòng. Migrations tối ưu về sau có thể thay index set, nên không dùng số 15 như hiện trạng live không đổi.
 
-Mage task 4.4 có checkpoint 11 tests, sau các sửa reference/preview lên 13 tests theo tài liệu cập nhật. Reference integration xác nhận 265 lookup rows, 263 geometries, SRID 2263. Full-month ingestion 2024-05/2025-05 đến STAGED đã được kiểm chứng; kết quả này vẫn không tự chứng minh dbt/DDS end-to-end, watermark và cleanup đã hoàn tất.
+Mage task 4.4 có checkpoint 11 tests, sau các sửa reference/preview lên 13 tests theo tài liệu cập nhật. Reference integration xác nhận 265 lookup rows, 263 geometries, SRID 2263. Full-month ingestion đã được kiểm chứng ở các lượt riêng. Working tree hiện đã nối một block downstream sau `verify_stage`; trạng thái [CODE] này chỉ được nâng thành [QA] end-to-end sau khi chạy lại trên database sạch và lưu đủ log dbt, reconciliation, watermark và cleanup.
 
 ### 10.2. Kết quả fixture end-to-end legacy
 
@@ -464,13 +464,19 @@ Suite cuối có 25 dbt invocations: 13 success và 12 negative failures đúng 
 
 Legacy registry/history sentinel tables không bị đọc/ghi bởi runtime tối giản. Điều này xác nhận khả năng tách dependency, không xác nhận đã xóa archive cũ hay giảm VHDX trên máy triển khai.
 
-### 10.4. Trạng thái thực và trạng thái hoàn thiện giả định
+### 10.4. Kiểm chứng tích hợp Mage → DDS → cleanup ngày 29/11/2026 [QA]
+
+Một lượt chạy tháng 2024-04 được thực hiện trên database Docker sạch sau khi nối block downstream. Nguồn có 3.514.289 dòng; Mage `load_stage` hoàn tất trong 112,588 giây. dbt build hoàn tất 16/16 node, 15/15 batch tests PASS, Fact có 3.453.950 dòng, business quarantine 60.339 dòng và duplicate quarantine 0 dòng. Reconciliation xác nhận source/trusted row delta và total amount delta đều bằng 0. Batch, parent run và DDS validation cùng SUCCESS; watermark tăng từ 0 lên 1; raw/canonical staging và classification đều còn 0 dòng sau cleanup.
+
+Lượt này xác nhận đường nối kỹ thuật và các gate hoạt động trên một tháng thật. Đây không phải benchmark lặp ba lần và không được dùng thay bằng chứng 24 tháng. Thời gian dbt build quan sát khoảng 354,451 giây (gồm khởi tạo reference trong lượt database sạch) và batch tests khoảng 79,527 giây; tổng wall-clock không được ngoại suy tuyến tính thành thời gian 24 tháng vì tháng đầu có chi phí khởi tạo và kích thước từng file khác nhau.
+
+### 10.5. Trạng thái thực và trạng thái hoàn thiện giả định
 
 | Cụm công việc | Source/evidence quan sát | Trình bày hệ thống đích khi giả định hoàn tất |
 |---|---|---|
 | T00-T02 | Inventory, contract, fixtures/oracle, expected literals | Nền yêu cầu và tiêu chí nghiệm thu thống nhất |
 | T03-T05 | DDS opt-in đã code và SQL QA; chưa migrate live | Classification, cached dimensions, scoped Fact/DQ là lõi kho |
-| T06-T08 | Có legacy tests/OLAP/runner; integration minimal còn phải sửa | Batch/full audit, affected OLAP, skip/retry/cleanup và publication được tích hợp |
+| T06-T08 | Batch tests/runner/cleanup đã nối vào Mage; OLAP tách riêng; chờ E2E 24 tháng | Batch/full audit, skip/retry/cleanup và publication được tích hợp; OLAP chạy hậu xử lý |
 | T09-T11 | Có QA/fault evidence cục bộ; thiếu benchmark tháng/cutover minimal 16 | Migration/rollback, E2E target, benchmark và tuning theo evidence |
 | T12 | Có tài liệu triển khai/handoff; chưa evidence nghiệm thu full 24 tháng | Runbook, full audit, vận hành và bàn giao hoàn chỉnh |
 
@@ -486,7 +492,7 @@ SCD Type 1 phù hợp snapshot hiện tại nhưng không bảo toàn lịch s�
 
 ### 11.2. Giới hạn tích hợp và vận hành
 
-Mode dbt tối giản vẫn là phạm vi riêng và các OLAP models legacy được tách khỏi đường DDS. Mage staging đã cutover live sang `slim-v2` trên PostgreSQL 16/PostGIS bằng migration 008–010; typed Parquet/full-month integration đã PASS đến STAGED. Schedule publication end-to-end và dbt/DDS vẫn phải được kiểm riêng.
+Mode dbt tối giản vẫn là phạm vi riêng và các OLAP models legacy được tách khỏi đường DDS. Mage staging đã cutover sang `slim-v2`; block cuối đã kết nối dbt/DDS, tests, reconciliation, watermark và cleanup ở mức code. Schedule publication end-to-end và lượt 24 tháng vẫn phải được kiểm trên database sạch trước khi ghi nhận là kết quả vận hành.
 
 Thành công transaction Fact không đồng nghĩa thành công toàn DAG. Consumer đọc trực tiếp bảng có thể thấy trạng thái trung gian trước watermark; cơ chế BI refresh gate phải được triển khai và kiểm. Legacy tables và backups còn tồn tại làm dung lượng thực khác schema mới tạo từ đầu. Chưa có số đo peak và forecast dung lượng tin cậy cho toàn hai năm.
 
@@ -497,7 +503,8 @@ Thành công transaction Fact không đồng nghĩa thành công toàn DAG. Cons
 | Nạp đủ hai năm | 24 file/version SUCCESS, checksum/schema, counts và full audit |
 | Retry/skip | Run logs, nguồn→trip_key parity, không nạp lại SUCCESS unchanged |
 | Replacement | Binding old/new, unrelated-version parity, disappeared-group correctness |
-| E2E tối giản | Mage → DDS → tests → OLAP → watermark → cleanup trên target 16/PostGIS |
+| E2E tối giản | Mage → DDS → 15 tests → reconciliation → watermark → cleanup trên target 16/PostGIS |
+| OLAP hậu xử lý | Chạy độc lập sau DDS 24 tháng; đối chiếu aggregate với Fact, không sửa watermark DDS |
 | Hiệu năng/dung lượng | Benchmark đồng điều kiện, permanent deltas và peak time series |
 | Schedule và dashboard | Trigger/schedule evidence, publication gating, semantic model/visual kiểm chứng |
 | Bàn giao | Runbook có target/profile/scope rõ; backup/rollback và retention được xác nhận |
@@ -508,7 +515,7 @@ Các ô chưa có số liệu được giữ là CHƯA ĐO/CHƯA XÁC NHẬN, kh
 
 Đóng góp giai đoạn 1 là liên kết khảo sát nguồn với grain chuyến, sáu dimensions, role-playing keys và measures có khả năng tổng hợp đúng. Giai đoạn 2 chuyển các quyết định này thành canonical staging, DQ/quarantine, metadata control và các materializations dbt có kiểm thử. Nhánh tối giản tập trung vào những chức năng cần cho đồ án: xử lý đúng file/version, bảo toàn source identity, phân nhánh DQ, resolve dimension keys và cung cấp dữ liệu phân tích có thể đối soát.
 
-Hệ thống hoàn thiện theo giả định T00-T12 bao gồm đầy đủ orchestration, scoped tests, OLAP affected grains, publication, cleanup, capacity measurement và runbook. Bằng chứng hiện có xác nhận nhiều thành phần và DDS fixture QA, nhưng chưa đủ khẳng định hoàn tất full two-year run, mức tăng tốc cụ thể hoặc dung lượng cuối. Phân biệt rõ thiết kế đích và quan sát thực nghiệm là điều kiện để báo cáo có thể được cập nhật mà vẫn duy trì tính học thuật và khả năng kiểm tra lại.
+Hệ thống hiện đã có đường orchestration thống nhất từ Mage qua DDS, scoped tests, reconciliation, publication và cleanup; OLAP được tách thành hậu xử lý sau backfill. Bằng chứng hiện có chưa đủ khẳng định hoàn tất full two-year run, mức tăng tốc cụ thể hoặc dung lượng cuối. Các khung minh chứng ở Phụ lục D cho phép cập nhật đúng kết quả sau khi chạy 24 tháng mà không phải viết lại phần thiết kế hoặc tạo số liệu không có nguồn.
 
 ## TÀI LIỆU VÀ BẰNG CHỨNG THAM CHIẾU
 
@@ -583,3 +590,64 @@ File text, source month, checksum/schema và source_last_modified được tham 
 | Publication | Watermark trước/sau, SUCCESS, cleanup pending/complete |
 
 Biểu mẫu này là cấu trúc hồ sơ cần thu thập, không phải dữ liệu đo đã được điền. Tài liệu có thể cập nhật khi T06-T12 được hiện thực/nghiệm thu mà không phải viết lại mô hình nghiệp vụ hoặc tạo một báo cáo giai đoạn 2 rời rạc.
+
+## PHỤ LỤC D. VỊ TRÍ CHÈN MINH CHỨNG SAU LƯỢT CHẠY 24 THÁNG
+
+Các khung dưới đây cố ý để trống. Khi chèn ảnh phải giữ nguyên tiêu đề, bổ sung ngày giờ chạy, phạm vi tháng, commit/nhánh và chú thích ngắn. Không dùng ảnh của lượt thử hai tháng để thay cho bằng chứng 24 tháng.
+
+> **Hình D1. Pipeline Mage hoàn chỉnh từ Source đến DDS và cleanup**<br>
+> **Ảnh cần chèn:** Dependency tree của `pl_yellow_taxi_ingestion`, nhìn thấy block cuối `run_dbt_and_cleanup`.<br>
+> **Trạng thái:** CHỜ CHỤP SAU KHI KHỞI TẠO MÔI TRƯỜNG CHÍNH THỨC.
+
+> **Hình D2. Trigger/schedule chạy pipeline theo cơ chế incremental**<br>
+> **Ảnh cần chèn:** Cấu hình trigger, lịch chạy, runtime variables và trạng thái lần chạy gần nhất.<br>
+> **Trạng thái:** CHỜ CẤU HÌNH VÀ CHẠY THỬ TRIGGER.
+
+> **Hình D3. Kết quả hoàn tất 24 tháng trên Mage**<br>
+> **Ảnh cần chèn:** Danh sách 24 lượt/tháng hoặc trang tổng hợp cho thấy SUCCESS, thời điểm bắt đầu/kết thúc và runtime.<br>
+> **Trạng thái:** CHỜ BACKFILL 24 THÁNG.
+
+> **Hình D4. Thời gian các block Mage của một tháng đại diện**<br>
+> **Ảnh cần chèn:** Block runs gồm thời gian ingestion và `run_dbt_and_cleanup`; chọn một tháng 2024 hoặc 2025 và ghi rõ tháng.<br>
+> **Trạng thái:** CHỜ BACKFILL 24 THÁNG.
+
+> **Hình D5. dbt build và 15 batch tests thành công**<br>
+> **Ảnh cần chèn:** Log/artifact của đúng batch, thể hiện dbt build hoàn tất và 15/15 tests PASS.<br>
+> **Trạng thái:** CHỜ BACKFILL 24 THÁNG.
+
+> **Hình D6. Đối soát Source–Canonical–Fact–Quarantine**<br>
+> **Ảnh cần chèn:** Kết quả `dq.file_reconciliation` hoặc bảng history, có source/trusted row delta bằng 0 và các amount delta trong tolerance.<br>
+> **Trạng thái:** CHỜ BACKFILL 24 THÁNG.
+
+> **Hình D7. Batch SUCCESS và watermark sau tháng cuối**<br>
+> **Ảnh cần chèn:** Metadata cho thấy batch cuối SUCCESS, đủ required steps và watermark version tăng đúng số file đã commit.<br>
+> **Trạng thái:** CHỜ BACKFILL 24 THÁNG.
+
+> **Hình D8. Staging và classification đã được cleanup**<br>
+> **Ảnh cần chèn:** Kết quả đếm các bảng/vùng transient bằng 0 sau batch cuối; không chụp riêng thao tác xóa thủ công.<br>
+> **Trạng thái:** CHỜ BACKFILL 24 THÁNG.
+
+> **Hình D9. Dung lượng PostgreSQL và các quan hệ lớn sau 24 tháng**<br>
+> **Ảnh cần chèn:** Tổng database, Fact, DQ, indexes và các relation lớn nhất bằng `pg_total_relation_size`.<br>
+> **Trạng thái:** CHỜ BACKFILL 24 THÁNG.
+
+> **Hình D10. Tổng thời gian và dung lượng Docker sau 24 tháng**<br>
+> **Ảnh cần chèn:** Thời gian Source→DDS, dung lượng volume/VHDX trước và sau, kèm điều kiện máy chạy.<br>
+> **Trạng thái:** CHỜ BACKFILL 24 THÁNG.
+
+### D.1. Bảng số liệu sẽ điền sau backfill
+
+| Chỉ tiêu | Giá trị | Nguồn bằng chứng |
+|---|---:|---|
+| Số file/tháng SUCCESS | CHƯA ĐIỀN | `control.etl_backfill_file`, Mage runs |
+| Tổng thời gian Source → DDS → cleanup | CHƯA ĐIỀN | Mage run timestamps/log |
+| Thời gian trung vị và lớn nhất mỗi tháng | CHƯA ĐIỀN | Mage block runs |
+| Tổng raw/canonical/technical rows | CHƯA ĐIỀN | Reconciliation history |
+| Tổng Fact/business quarantine/duplicate | CHƯA ĐIỀN | DDS/DQ và reconciliation history |
+| Số batch tests PASS | CHƯA ĐIỀN | dbt artifacts theo batch |
+| Watermark version cuối | CHƯA ĐIỀN | `control.etl_watermark` |
+| Dung lượng database cuối | CHƯA ĐIỀN | PostgreSQL size query |
+| Peak Docker/VHDX trong lúc chạy | CHƯA ĐIỀN | Theo dõi host theo thời gian |
+| Staging/classification sau cleanup | CHƯA ĐIỀN | Count và cleanup checkpoints |
+
+Chỉ thay `CHƯA ĐIỀN` khi có truy vấn hoặc log tương ứng. Nếu một chỉ tiêu không đo được trong lượt chính thức, giữ nhãn `CHƯA ĐO` và ghi nguyên nhân thay vì nội suy từ hai tháng thử nghiệm.

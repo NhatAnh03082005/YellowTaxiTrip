@@ -6,7 +6,7 @@ Ngày cập nhật: 2026-11-28. Contract live: `slim-v2`.
 
 `docker compose up -d postgres mage` khởi động dịch vụ; hai script trong `docker/postgres/init` chỉ tạo extensions, schemas và grants. Database vừa xóa volume chưa có bảng control/staging hoặc migration slim, nên mở được UI không có nghĩa là chạy được ingestion.
 
-Với database trống, triển khai SQL theo thứ tự: control tables/indexes → stage tables/indexes/comments → control functions/seed watermarks → migrations006/007 →008 minimal DDS metadata →008 raw cast payload →009 slim →010 unified slim-v2. DDL base hiện đã chứa các đối tượng clean-build của005;005 là đường nâng cấp database cũ. Không áp lại009/010 lên database đã cài hoặc đang có batch/dữ liệu staging; giữ nguyên guards của migration.
+Với database trống, cách chuẩn là chạy `deployment/scripts/initialize_clean_database.ps1`. Script sinh và áp `sql/bootstrap/000_full_database_bootstrap.sql` theo thứ tự: control tables/indexes → stage tables/indexes/comments → control functions/seed watermarks → migrations006/007 →008 minimal DDS metadata →008 raw cast payload →009 slim →010 unified slim-v2. Các SQL nguồn riêng vẫn là nơi chỉnh sửa; sinh lại bundle bằng `deployment/scripts/build_database_bootstrap.ps1`, không sửa bundle trực tiếp. DDL base hiện đã chứa các đối tượng clean-build của005;005 là đường nâng cấp database cũ. Không áp lại009/010 lên database đã cài hoặc đang có batch/dữ liệu staging; giữ nguyên guards của migration.
 
 Sau khởi tạo, kiểm marker `stage.stage_storage_contract.storage_mode='slim-v2'`, watermark0 và không có batch active. Chạy `pl_database_connection_test`, sau đó `pl_reference_taxi_zone` (265lookup/263geometry), rồi mới chạy trips theo tháng đã chọn. Reference không tạo batch trips hoặc đẩy watermark.
 

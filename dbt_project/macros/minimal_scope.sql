@@ -118,18 +118,46 @@
     create table if not exists {{ this.schema }}.dbt_minimal_candidate_summary (
       batch_id bigint not null, file_version_id bigint not null,
       candidate_rows bigint not null, candidate_groups bigint not null,
+      classified_rows bigint not null default 0,
+      accepted_rows bigint not null default 0,
+      business_rows bigint not null default 0,
+      duplicate_rows bigint not null default 0,
       primary key(batch_id,file_version_id)
     );
-    insert into {{ this.schema }}.dbt_minimal_candidate_summary
+    alter table {{ this.schema }}.dbt_minimal_candidate_summary
+      add column if not exists classified_rows bigint not null default 0,
+      add column if not exists accepted_rows bigint not null default 0,
+      add column if not exists business_rows bigint not null default 0,
+      add column if not exists duplicate_rows bigint not null default 0;
+    insert into {{ this.schema }}.dbt_minimal_candidate_summary(
+      batch_id,file_version_id,candidate_rows,candidate_groups,
+      classified_rows,accepted_rows,business_rows,duplicate_rows)
     select {{ minimal_batch_id() }}, {{ minimal_version_id() }},
            count(*) filter(where has_in_file_candidate_match),
-           count(distinct candidate_trip_fingerprint) filter(where has_in_file_candidate_match)
+           count(distinct candidate_trip_fingerprint) filter(where has_in_file_candidate_match),
+           count(*),
+           count(*) filter(where primary_disposition in ('ACCEPTED','WARNING')),
+           count(*) filter(where primary_disposition='BUSINESS_QUARANTINE'),
+           count(*) filter(where primary_disposition='DUPLICATE')
     from {{ this }}
     on conflict(batch_id,file_version_id) do update set
-      candidate_rows=excluded.candidate_rows,candidate_groups=excluded.candidate_groups;
+      candidate_rows=excluded.candidate_rows,
+      candidate_groups=excluded.candidate_groups,
+      classified_rows=excluded.classified_rows,
+      accepted_rows=excluded.accepted_rows,
+      business_rows=excluded.business_rows,
+      duplicate_rows=excluded.duplicate_rows;
     analyze {{ this }};
   {% endset %}
   {{ return(sql) }}
+{% endmacro %}
+
+{% macro minimal_classification_reject_index() %}
+  {# Fact consumes most rows and appropriately uses a sequential scan. The
+     small quarantine branches need only a compact partial disposition index. #}
+  create index if not exists {{ adapter.quote(this.identifier ~ '_reject_disposition_idx') }}
+    on {{ this }} (primary_disposition)
+    where primary_disposition in ('BUSINESS_QUARANTINE','DUPLICATE')
 {% endmacro %}
 
 {% macro minimal_assert_workspace() %}

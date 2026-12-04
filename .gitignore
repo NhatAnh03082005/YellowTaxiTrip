@@ -24,6 +24,8 @@ dbt_project/data/work/**
 # Generated tool artifacts
 dbt_project/target/
 dbt_project/logs/
+/logs/
+*.local.md
 /tmp/
 /output/
 mage_project/.file_versions/

@@ -177,7 +177,27 @@
   {% set model_columns = run_query('select * from (' ~ sql ~ ') q limit 0').column_names %}
   {% set names=[] %}
   {% for name in model_columns %}{% do names.append(adapter.quote(name)) %}{% endfor %}
-  {% call statement('main') %}insert into {{ relation }} ({{ names | join(',') }}) {{ sql }}{% endcall %}
+  {% set skip_insert = false %}
+  {% if relation.identifier == 'duplicate_quarantine'
+        and var('minimal_zero_duplicate_fast_path', true) %}
+    {% set summary_relation = ref('int_taxi_trip_classified').schema ~ '.dbt_minimal_candidate_summary' %}
+    {% set duplicate_summary = run_query(
+      'select duplicate_rows from ' ~ summary_relation ~
+      ' where batch_id=' ~ minimal_batch_id() ~
+      ' and file_version_id=' ~ minimal_version_id()) %}
+    {% if duplicate_summary.rows | length != 1 %}
+      {{ exceptions.raise_compiler_error('Zero-duplicate fast path requires exactly one trusted batch summary row') }}
+    {% endif %}
+    {% if duplicate_summary.rows[0][0] | int == 0 %}
+      {% set skip_insert = true %}
+      {% do log('Zero-duplicate fast path: target scope cleared; duplicate insert scan skipped', info=true) %}
+    {% endif %}
+  {% endif %}
+  {% if not skip_insert %}
+    {% call statement('main') %}insert into {{ relation }} ({{ names | join(',') }}) {{ sql }}{% endcall %}
+  {% else %}
+    {% call statement('main') %}select 1 where false{% endcall %}
+  {% endif %}
   {% do run_query('analyze ' ~ relation) %}
   {{ run_hooks(post_hooks, inside_transaction=True) }}
   {% do adapter.commit() %}

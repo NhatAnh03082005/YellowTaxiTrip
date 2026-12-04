@@ -52,6 +52,15 @@ DECLARE
 BEGIN
     IF p_pipeline_name = 'pl_taxi_master' THEN
         PERFORM pg_advisory_xact_lock(hashtext('yellow_taxi_staging_writer'));
+        IF EXISTS (
+            SELECT 1
+            FROM control.etl_backfill_file f
+            JOIN control.etl_batch b USING (batch_id)
+            WHERE b.status = 'SUCCESS'
+              AND f.cleanup_status <> 'SUCCESS'
+        ) THEN
+            RAISE EXCEPTION 'A successful batch still has pending cleanup; retry cleanup before starting another batch';
+        END IF;
     END IF;
     IF p_run_type NOT IN ('BACKFILL', 'INCREMENTAL', 'RETRY', 'TEST') THEN
         RAISE EXCEPTION 'Unsupported run_type: %', p_run_type;

@@ -20,6 +20,7 @@ vars:
   full_audit_expected_file_count: null
   full_audit_file_names: []
   load_file_version_id: null
+  minimal_zero_duplicate_fast_path: true
   minimal_calendar_start: '2002-01-01'
   minimal_calendar_end: '2026-12-31'
   cbd_schema_start_month: '2025-01'

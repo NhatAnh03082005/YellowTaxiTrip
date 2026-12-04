@@ -96,7 +96,7 @@ Sau backfill 24 tháng + full audit DDS PASS:
 - Không bỏ reconciliation, quarantine, duplicate control hoặc tests bắt buộc; không commit watermark trước thành công.
 - Không đổi source key/hash serialization/rule/revenue âm thầm. Không “sửa” expected output để che sai dữ liệu.
 - Không dùng `--full-refresh` cho Fact hiện hữu; không dùng `--resume-dbt-select` để bỏ upstream chưa chứng minh thuộc đúng batch/version.
-- Không tăng RAM/work_mem/threads toàn cục hoặc tắt durability để che query chậm. UNLOGGED không thuộc thiết kế mặc định; chỉ xem xét workspace tái tạo được sau benchmark riêng.
+- Không tăng RAM/work_mem/threads toàn cục hoặc tắt durability để che query chậm. Sau benchmark riêng, chỉ classification workspace tái tạo được dùng `UNLOGGED`; Fact/DQ/metadata vẫn durable. Session dbt chốt64MiB/operation và2threads trên máy nghiệm thu, không đổi server-wide.
 - Không commit `.env`, password, profile có secret, dữ liệu trip lớn hoặc artifact có payload nhạy cảm.
 - Không coi parse PASS, fixture PASS hoặc mẫu nhỏ PASS là bằng chứng chạy đủ một tháng/hai năm.
 - Không sửa/xóa thay đổi của người dùng trong working tree; không switch/reset nhánh để so sánh code. Không merge/cherry-pick toàn bộ nhánh fix một cách máy móc.

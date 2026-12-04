@@ -24,10 +24,10 @@ import psycopg2
 from psycopg2.extras import RealDictCursor
 
 
-ROOT = Path(__file__).resolve().parents[2]
-MAGE_ROOT = ROOT / 'mage_project'
-DBT_ROOT = ROOT / 'dbt_project'
-DATA_ROOT = ROOT / 'data'
+ROOT = Path(os.environ.get('PROJECT_ROOT', str(Path(__file__).resolve().parents[2]))).resolve()
+MAGE_ROOT = Path(os.environ.get('MAGE_PROJECT_ROOT', str(ROOT / 'mage_project'))).resolve()
+DBT_ROOT = Path(os.environ.get('DBT_PROJECT_ROOT', str(ROOT / 'dbt_project'))).resolve()
+DATA_ROOT = Path(os.environ.get('DATA_ROOT', str(ROOT / 'data'))).resolve()
 WORK_ROOT = Path(os.environ.get('MAGE_WORK_ROOT', str(DATA_ROOT / 'work' / 'task_4_4')))
 CATALOG = DATA_ROOT / 'catalog' / 'yellow_taxi_2024_2025.csv'
 SCHEMA_REGISTRY = DATA_ROOT / 'catalog' / 'yellow_taxi_schema_registry.csv'
@@ -118,7 +118,7 @@ def dbt_executable() -> str:
 def dbt_environment() -> dict:
     """Bound sort/hash tuning to dbt child sessions, preserving Mage settings."""
     environment = os.environ.copy()
-    value = environment.get('DBT_WORK_MEM_MB', '32').strip()
+    value = environment.get('DBT_WORK_MEM_MB', '64').strip()
     if not value:
         environment.pop('DBT_WORK_MEM_MB', None)
         return environment
@@ -144,7 +144,9 @@ def run_dbt(arguments: list[str], batch_id: int, extra_vars=None) -> None:
         **(extra_vars or {}),
     })
     invocation = '{}-{}-{}'.format(batch_id, datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ'), arguments[0])
-    artifact_root = WORK_ROOT / 'dbt_artifacts' / invocation
+    # Keep artifacts inside the batch workspace so the approved post-SUCCESS
+    # cleanup removes logs/targets together with transient staging data.
+    artifact_root = WORK_ROOT / str(batch_id) / 'dbt_artifacts' / invocation
     target_path = artifact_root / 'target'
     log_path = artifact_root / 'logs'
     command = [
@@ -646,7 +648,7 @@ def require_safe_file_version(context: dict) -> None:
 
 def run_ingestion(month: str, replay_file_version_id=None,
                   replay_requested_by=None, replay_reason=None,
-                  run_type='BACKFILL') -> dict:
+                  run_type='BACKFILL', parent_batch_id=None) -> dict:
     if str(MAGE_ROOT) not in sys.path:
         sys.path.insert(0, str(MAGE_ROOT))
     from data_loaders.get_extraction_window import get_extraction_window
@@ -674,6 +676,7 @@ def run_ingestion(month: str, replay_file_version_id=None,
         prepare_mode=prepare_mode, stage_load_mode=stage_load_mode,
         stage_storage_mode=storage_mode,
         run_type=run_type,
+        parent_batch_id=parent_batch_id,
         triggered_by='scheduled_dds_runner' if run_type == 'INCREMENTAL' else 'backfill_controller',
     )
     context = discover_source_files(
@@ -826,6 +829,87 @@ def create_backfill_run(months: list[str]) -> int:
     return int(rows[0]['backfill_run_id'])
 
 
+def ensure_single_batch_backfill_tracking(batch_id: int) -> int:
+    """Bind a Mage-created staged batch to a durable one-file parent run.
+
+    The host backfill controller creates the parent before ingestion. A run
+    started from the Mage UI reaches this function after Staging, so it needs
+    an equivalent parent/file checkpoint before DDS commit and cleanup.
+    """
+    with connection() as conn:
+        with conn.cursor(cursor_factory=RealDictCursor) as cursor:
+            execute_cursor(cursor, "SELECT pg_advisory_xact_lock(hashtext('yellow_taxi_backfill_runner'))")
+            existing = execute_cursor(cursor, """
+                SELECT backfill_run_id
+                FROM control.etl_backfill_file
+                WHERE batch_id = %(batch)s
+                ORDER BY backfill_run_id DESC
+                LIMIT 1;
+            """, {'batch': batch_id}, fetch=True)
+            if existing:
+                return int(existing[0]['backfill_run_id'])
+
+            scope = execute_cursor(cursor, """
+                SELECT b.status, f.source_year_month, f.file_version_id
+                FROM control.etl_batch b
+                JOIN control.etl_file f USING (batch_id)
+                WHERE b.batch_id = %(batch)s
+                  AND f.file_status = 'STAGED'
+                  AND f.file_version_id IS NOT NULL
+                FOR UPDATE OF b, f;
+            """, {'batch': batch_id}, fetch=True)
+            if len(scope) != 1 or scope[0]['status'] not in ('STAGED', 'FAILED', 'DBT_RUNNING', 'RECONCILING', 'SUCCESS'):
+                raise RuntimeError(
+                    'Mage downstream requires exactly one immutable STAGED file for batch {}'.format(batch_id)
+                )
+            month = scope[0]['source_year_month']
+            created = execute_cursor(cursor, """
+                WITH parent AS (
+                    INSERT INTO control.etl_backfill_run (
+                        pipeline_name, source_name, source_month_from,
+                        source_month_to, expected_file_count
+                    ) VALUES (
+                        'pl_taxi_master', 'yellow_taxi_tripdata',
+                        %(month)s, %(month)s, 1
+                    ) RETURNING backfill_run_id
+                )
+                INSERT INTO control.etl_backfill_file (
+                    backfill_run_id, source_year_month, file_version_id,
+                    batch_id, status, cleanup_status
+                )
+                SELECT backfill_run_id, %(month)s, %(version)s,
+                       %(batch)s, 'RUNNING', 'PENDING'
+                FROM parent
+                RETURNING backfill_run_id;
+            """, {'batch': batch_id, 'month': month,
+                    'version': scope[0]['file_version_id']}, fetch=True)
+            return int(created[0]['backfill_run_id'])
+
+
+def finalize_single_batch_backfill(batch_id: int) -> int:
+    """Record DDS evidence and close the one-file Mage parent after cleanup."""
+    rows = execute("""
+        SELECT f.backfill_run_id, g.validated_file_count,
+               g.successful_child_count, g.cleanup_success_count,
+               g.required_step_failure_count, g.source_rows,
+               g.fact_rows, g.business_rows, g.duplicate_rows, g.is_balanced
+        FROM control.etl_backfill_file f
+        JOIN control.v_backfill_global_reconciliation g USING (backfill_run_id)
+        WHERE f.batch_id = %(batch)s;
+    """, {'batch': batch_id}, fetch=True)
+    if len(rows) != 1:
+        raise RuntimeError('Missing one-file reconciliation parent for batch {}'.format(batch_id))
+    evidence = dict(rows[0])
+    run_id = int(evidence.pop('backfill_run_id'))
+    execute("""
+        SELECT control.record_backfill_validation(
+            %(run)s, 'DDS', 'SUCCESS', 'mage_pipeline', %(evidence)s::jsonb
+        );
+    """, {'run': run_id, 'evidence': json.dumps(evidence, default=str)})
+    finalize_backfill(run_id, True)
+    return run_id
+
+
 def update_backfill_file(run_id: int, month: str, status: str,
                          batch_id=None, message=None) -> None:
     execute(
@@ -885,6 +969,140 @@ def finalize_backfill(run_id: int, success: bool, message=None) -> None:
         raise RuntimeError('Backfill run {} did not satisfy finalization gates'.format(run_id))
 
 
+def prepare_lost_staging_retry(parent_batch_id: int) -> tuple[int, str]:
+    """Fail an interrupted DDS batch whose UNLOGGED staging vanished after a crash.
+
+    The failed batch remains durable audit evidence. Its backfill child is reset
+    to PENDING so a new RETRY batch can be linked without rewriting any SUCCESS
+    child, watermark, DDS fact, or reconciliation history.
+    """
+    message = 'UNLOGGED staging was lost after host disk exhaustion; rebuilding from immutable Parquet'
+    with connection() as conn:
+        with conn.cursor(cursor_factory=RealDictCursor) as cursor:
+            execute_cursor(cursor, "SELECT pg_advisory_xact_lock(hashtext('yellow_taxi_staging_writer'))")
+            rows = execute_cursor(cursor, '''
+                SELECT b.status AS batch_status, b.error_code, f.backfill_run_id,
+                       f.source_year_month, f.status AS child_status,
+                       f.cleanup_status, f.file_version_id
+                FROM control.etl_batch b
+                JOIN control.etl_backfill_file f ON f.batch_id = b.batch_id
+                JOIN control.etl_backfill_run r USING (backfill_run_id)
+                WHERE b.batch_id = %(batch)s AND r.status = 'RUNNING'
+                FOR UPDATE OF b, f, r;
+            ''', {'batch': parent_batch_id}, fetch=True)
+            if len(rows) != 1:
+                raise RuntimeError('Lost-staging recovery requires one RUNNING backfill child')
+            state = rows[0]
+            active_statuses = ('STAGED', 'DBT_RUNNING', 'RECONCILING')
+            recoverable_failed_errors = (
+                'UNLOGGED_STAGING_LOST',
+                'LOST_STAGING_RETRY_FAILED',
+                'DOWNSTREAM_FAILED',
+                'DDS_RUN_FAILED',
+            )
+            already_prepared = (
+                state['batch_status'] == 'FAILED'
+                and state['error_code'] in recoverable_failed_errors
+            )
+            if state['batch_status'] not in active_statuses and not already_prepared:
+                raise RuntimeError('Batch {} is not an interrupted downstream batch'.format(parent_batch_id))
+            if state['child_status'] not in ('RUNNING', 'PENDING', 'FAILED') or state['cleanup_status'] != 'PENDING':
+                raise RuntimeError('Backfill child is not recoverable with PENDING cleanup')
+            safety = execute_cursor(cursor, '''
+                SELECT
+                  (SELECT count(*) FROM stage.yellow_taxi_raw)
+                    + (SELECT count(*) FROM stage.yellow_taxi_canonical) AS staging_rows,
+                  (SELECT count(*) FROM dds.int_taxi_trip_classified) AS classification_rows,
+                  (SELECT count(*) FROM dq.technical_quarantine WHERE batch_id = %(batch)s)
+                    + (SELECT count(*) FROM dq.business_quarantine WHERE batch_id = %(batch)s)
+                    + (SELECT count(*) FROM dq.duplicate_quarantine WHERE batch_id = %(batch)s) AS dq_rows,
+                  (SELECT count(*) FROM control.file_reconciliation_history
+                   WHERE successful_batch_id = %(batch)s) AS reconciliation_rows,
+                  (SELECT count(*)
+                   FROM stage.stage_file_batch marker
+                   JOIN control.etl_batch owner USING (batch_id)
+                   WHERE marker.file_version_id IS DISTINCT FROM %(version)s
+                      OR (marker.batch_id <> %(batch)s
+                          AND owner.status NOT IN ('FAILED', 'CANCELLED')))
+                    AS unsafe_marker_rows;
+            ''', {
+                'batch': parent_batch_id,
+                'version': state['file_version_id'],
+            }, fetch=True)[0]
+            if any(int(safety[key]) != 0 for key in safety):
+                raise RuntimeError('Lost-staging recovery refused: interrupted batch still owns durable rows')
+
+            if state['batch_status'] in active_statuses:
+                execute_cursor(cursor, '''
+                    SELECT control.fail_batch(%(batch)s, 'UNLOGGED_STAGING_LOST', %(message)s);
+                ''', {'batch': parent_batch_id, 'message': message})
+            execute_cursor(cursor, '''
+                DELETE FROM stage.stage_file_batch marker
+                USING control.etl_batch owner
+                WHERE owner.batch_id = marker.batch_id
+                  AND marker.file_version_id = %(version)s
+                  AND (marker.batch_id = %(batch)s
+                       OR owner.status IN ('FAILED', 'CANCELLED'));
+                UPDATE control.etl_step_run
+                SET status = 'FAILED', ended_at = clock_timestamp(), exit_code = 1,
+                    error_message = %(message)s
+                WHERE batch_id = %(batch)s AND status = 'RUNNING';
+                UPDATE control.etl_backfill_file
+                SET status = 'PENDING',
+                    completed_at = NULL, error_message = %(message)s,
+                    cleanup_status = 'PENDING', cleaned_at = NULL, cleanup_error = NULL
+                WHERE backfill_run_id = %(run)s AND source_year_month = %(month)s;
+            ''', {
+                'batch': parent_batch_id,
+                'run': int(state['backfill_run_id']),
+                'month': state['source_year_month'],
+                'version': state['file_version_id'],
+                'message': message,
+            })
+            return int(state['backfill_run_id']), state['source_year_month']
+
+
+def recover_lost_staging(parent_batch_id: int, enable_cleanup: bool) -> dict:
+    run_id, month = prepare_lost_staging_retry(parent_batch_id)
+    batch_id = None
+    try:
+        ingestion = run_ingestion(
+            month, run_type='RETRY', parent_batch_id=parent_batch_id,
+        )
+        batch_id = int(ingestion['batch_id'])
+        if ingestion['process_file_count'] == 0:
+            raise RuntimeError('Lost-staging retry cannot skip the interrupted file')
+        update_backfill_file(run_id, month, 'RUNNING', batch_id=batch_id)
+        result = run_downstream(batch_id)
+        if enable_cleanup:
+            clean_transient_storage(batch_id)
+        return {
+            'backfill_run_id': run_id,
+            'source_year_month': month,
+            'failed_parent_batch_id': parent_batch_id,
+            'retry_batch_id': batch_id,
+            'result': result,
+        }
+    except Exception as exception:
+        if batch_id is None:
+            attempts = execute('''
+                SELECT batch_id
+                FROM control.etl_batch
+                WHERE parent_batch_id = %(parent)s AND run_type = 'RETRY'
+                  AND status IN ('CREATED','RUNNING','STAGED','DBT_RUNNING','RECONCILING')
+                ORDER BY batch_id DESC LIMIT 1;
+            ''', {'parent': parent_batch_id}, fetch=True)
+            if attempts:
+                batch_id = int(attempts[0]['batch_id'])
+        if batch_id is not None:
+            execute('''SELECT control.fail_batch(batch_id, 'LOST_STAGING_RETRY_FAILED', %(error)s)
+                FROM control.etl_batch WHERE batch_id = %(batch)s
+                  AND status IN ('CREATED','RUNNING','STAGED','DBT_RUNNING','RECONCILING');''',
+                {'batch': batch_id, 'error': str(exception)[:2000]})
+            update_backfill_file(run_id, month, 'FAILED', batch_id=batch_id, message=exception)
+        raise
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument('--from-month', default='2024-01')
@@ -895,6 +1113,10 @@ def main() -> int:
     recovery.add_argument('--retry-cleanup', type=int)
     recovery.add_argument('--continue-run', type=int)
     recovery.add_argument('--finalize-run', type=int)
+    recovery.add_argument(
+        '--recover-lost-staging-parent', type=int,
+        help='Rebuild a crash-truncated UNLOGGED staging batch from its immutable Parquet file',
+    )
     parser.add_argument('--no-cleanup', action='store_true', help='Retain staging (required until cleanup gates pass)')
     parser.add_argument('--enable-cleanup', action='store_true', help='Use gated single-writer cleanup')
     parser.add_argument('--replay-file-version', type=int)
@@ -920,6 +1142,16 @@ def main() -> int:
     replay_values = (args.replay_file_version, args.replay_requested_by, args.replay_reason)
     if any(value is not None for value in replay_values) and not all(replay_values):
         parser.error('replay requires --replay-file-version, --replay-requested-by and --replay-reason')
+
+    if args.recover_lost_staging_parent:
+        with runner_lock():
+            require_no_pending_cleanup()
+            require_no_pending_replacement()
+            result = recover_lost_staging(
+                args.recover_lost_staging_parent, args.enable_cleanup,
+            )
+        print(json.dumps(result, default=str), flush=True)
+        return 0
 
     if args.resume_batch:
         with runner_lock():
