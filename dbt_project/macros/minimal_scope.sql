@@ -1,5 +1,9 @@
 {% macro minimal_batch_id() %}
   {% set value = var('load_batch_id', none) %}
+  {# dbt parses all enabled nodes even when the selector only reads persistent DDS. #}
+  {% if value is none and not execute and var('olap_reporting_enabled', false) %}
+    {{ return('null::bigint') }}
+  {% endif %}
   {% if value is none or value | string != (value | int) | string or value | int <= 0 %}
     {{ exceptions.raise_compiler_error('Minimal mode requires positive integer load_batch_id') }}
   {% endif %}
@@ -8,6 +12,10 @@
 
 {% macro minimal_version_id() %}
   {% set value = var('load_file_version_id', none) %}
+  {# dbt parses all enabled nodes even when the selector only reads persistent DDS. #}
+  {% if value is none and not execute and var('olap_reporting_enabled', false) %}
+    {{ return('null::bigint') }}
+  {% endif %}
   {% if value is none or value | string != (value | int) | string or value | int <= 0 %}
     {{ exceptions.raise_compiler_error('Minimal mode requires positive integer load_file_version_id') }}
   {% endif %}

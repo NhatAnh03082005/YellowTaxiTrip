@@ -38,3 +38,18 @@ selectors:
     definition:
       method: tag
       value: olap
+  - name: olap_reporting_build
+    description: Candidate reporting tables only; read persistent DDS without rebuilding its ancestors or running tests.
+    definition:
+      intersection:
+        - method: tag
+          value: olap_reporting
+          indirect_selection: empty
+        - method: resource_type
+          value: model
+  - name: olap_reporting_tests
+    description: Explicit scope and complete key/value parity tests after every candidate table is built.
+    definition:
+      method: tag
+      value: olap_reporting_test
+      indirect_selection: empty

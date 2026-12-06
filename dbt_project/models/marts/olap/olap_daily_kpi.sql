@@ -1,3 +1,9 @@
+{% if var('dbt_minimal_mode', false) %}
+{{ olap_reporting_config('olap_daily_kpi') }}
+{% if var('olap_reporting_enabled', false) %}
+{{ olap_reporting_expected('olap_daily_kpi') }}
+{% endif %}
+{% else %}
 {# Minimal affected-grain OLAP implementation is T07; never run legacy queries on slim Fact. #}
 {{ config(enabled=not var('dbt_minimal_mode', false)) }}
 {{ config(
@@ -36,3 +42,5 @@ join current_files c using (file_version_id)
 {% endif %}
 group by 1
 
+
+{% endif %}

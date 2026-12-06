@@ -2,9 +2,67 @@ version: 2
 
 models:
   - name: olap_monthly_zone_kpi
-    description: Compact monthly Pickup Zone aggregate for revenue, payment, vendor, rate and tip analysis.
+    description: >-
+      Minimal reporting: pickup calendar month (pickup_month_key YYYYMM), pickup_zone_key,
+      vendor_key, payment_type_key and rate_code_key. Stores additive sums and eligible
+      counts, plus monetary component sums/observed counts. Legacy mode retains its
+      original source-file-month behavior. Reporting filters by the explicit source
+      versions and visible event months; source month is never the business time axis.
   - name: olap_monthly_route_kpi
-    description: Monthly pickup/dropoff route aggregate for Top N route and map analysis.
+    description: >-
+      Minimal reporting: pickup_month_key, pickup_zone_key, dropoff_zone_key for directed
+      routes. Additive sufficient statistics allow roll-up without averaging averages.
+      Top N is applied by the consumer with a deterministic zone-key tie break.
+      Legacy source-month behavior remains available only in legacy mode.
   - name: olap_daily_kpi
-    description: Daily aggregate supporting time-series, MoM and YoY reporting.
+    description: >-
+      One row per pickup_date_key in the visible months across ALL selected DDS versions.
+      Minimal reporting is a complete candidate rebuild after staging cleanup; no
+      dependency on the current staging file. Missing days are represented by joining
+      the candidate dim_date. Ratios must use summed numerators and denominators.
+  - name: olap_hourly_revenue
+    description: >-
+      Pickup date, pickup hour (0-23), pickup zone and vendor. Join candidate dim_zone
+      for borough, allowing day/hour/borough/vendor analysis without losing zone detail.
+      Stores trip_count, total_revenue and revenue_eligible_trip_count only; monetary component and tip/speed statistics are in monthly zone.
+  - name: olap_event_activity
+    description: >-
+      Event role PICKUP or DROPOFF, event date, hour and zone. Each role uses its own
+      timestamp and visible-month filter; a midnight trip can enter different days.
+      Contains trip_count only. Never sum both roles and label that result unique trips.
+  - name: olap_passenger_profile
+    description: >-
+      Pickup month, rate code, passenger_group, distance_band and pickup_time_band.
+      Groups and band boundaries come from the DDS analysis view. LARGE_GROUP can
+      contain passenger counts over six; eligible passenger counts remain separate.
+      Payment/zone/vendor are not filter axes of this table.
+  - name: olap_source_file_coverage
+    description: >-
+      One row per requested immutable file_version_id, including versions with zero Fact
+      rows. Contains full-file counts/money and separate pickup/dropoff in-period and
+      outside-period counts. This is an audit table, not another visual Fact table.
+  - name: olap_source_month_audit
+    description: >-
+      Selected file version by pickup calendar month and dropoff calendar month, including
+      months outside the visible period. Boolean flags make the excluded visual coverage
+      explicit. Summing the audit recovers complete selected-source Fact counts/revenue.
+  - name: olap_dim_date
+    description: Snapshot of DDS Date business members in the visible months; alias dim_date.
+  - name: olap_dim_time
+    description: Snapshot of DDS minute-level Time including technical members; alias dim_time.
+  - name: olap_dim_zone
+    description: Snapshot of DDS Zone including Unknown, Not Applicable and TLC 264/265; alias dim_zone.
+  - name: olap_dim_vendor
+    description: Snapshot of DDS Vendor with stable code mappings; alias dim_vendor.
+  - name: olap_dim_payment_type
+    description: Snapshot of DDS Payment Type; business code 0 is distinct from technical key 0.
+  - name: olap_dim_rate_code
+    description: Snapshot of DDS Rate Code; business code 99 retains its positive surrogate key.
+  - name: olap_dim_month
+    description: >-
+      One row per requested visible YYYYMM, including months with zero trips. Columns
+      month_key, month_start, calendar_year, calendar_month, month_label and days_in_month.
+      Period comparisons must verify that the actual preceding calendar month exists.
+  - name: olap_dim_hour
+    description: One row per DDS business hour, hour_of_day 0-23 with time_band; alias dim_hour.
 
