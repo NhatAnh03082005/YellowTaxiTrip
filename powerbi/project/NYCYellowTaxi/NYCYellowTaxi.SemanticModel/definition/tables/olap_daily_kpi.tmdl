@@ -1,0 +1,47 @@
+table olap_daily_kpi
+	lineageTag: a2bc77ba-bf08-4491-9df2-2bcfa22f5f09
+
+	column pickup_date_key
+		dataType: int64
+		lineageTag: 350b7f5a-593a-4192-a840-97262fe8d0d5
+		summarizeBy: none
+		sourceColumn: pickup_date_key
+
+	column trip_count
+		dataType: int64
+		lineageTag: 6bbf181e-4b54-42f9-92d2-2108455f6e47
+		summarizeBy: none
+		sourceColumn: trip_count
+
+	column passenger_count
+		dataType: int64
+		lineageTag: 77c9edfc-02de-413c-a7ee-759f28c7e7ec
+		summarizeBy: none
+		sourceColumn: passenger_count
+
+	column passenger_eligible_trip_count
+		dataType: int64
+		lineageTag: f30105f8-4cfc-462a-95ca-6c04f2b58c01
+		summarizeBy: none
+		sourceColumn: passenger_eligible_trip_count
+
+	column total_revenue
+		dataType: double
+		lineageTag: 3d37dfb1-52b9-46c1-9739-575b8b86ac4d
+		summarizeBy: none
+		sourceColumn: total_revenue
+
+	column revenue_eligible_trip_count
+		dataType: int64
+		lineageTag: 090d0393-f910-4f75-b181-777d9a246bf6
+		summarizeBy: none
+		sourceColumn: revenue_eligible_trip_count
+
+	partition olap_daily_kpi = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(Server, Database, [CreateNavigationProperties=false]),
+				    Data = Source{[Schema=ReportingSchema,Item="olap_daily_kpi"]}[Data]
+				in Data
+

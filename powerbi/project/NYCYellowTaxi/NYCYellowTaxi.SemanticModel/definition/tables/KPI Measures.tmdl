@@ -1,0 +1,253 @@
+table 'KPI Measures'
+	lineageTag: 9ba814da-b0a8-4812-b833-a033f5577f39
+
+	measure Trips = SUM(olap_daily_kpi[trip_count])
+		formatString: #,0
+		lineageTag: 9f9f37ab-f7ba-4156-8121-dfdb45ca1a4f
+
+	measure Passengers = SUM(olap_daily_kpi[passenger_count])
+		formatString: #,0
+		lineageTag: 22ef1b46-604c-43f1-890d-bc54fc8a8dd4
+
+	measure 'Passenger Coverage' = DIVIDE(SUM(olap_daily_kpi[passenger_eligible_trip_count]),[Trips])
+		formatString: 0.0%
+		lineageTag: 98b39afe-bca8-40bf-9176-f785da595678
+
+	measure 'Gross Accepted Revenue' = SUM(olap_daily_kpi[total_revenue])
+		formatString: $#,0.00;($#,0.00);$0.00
+		lineageTag: a0a9f4e8-83a5-4b40-a984-117ce3602f32
+
+	measure 'Revenue per Trip' = DIVIDE([Gross Accepted Revenue],[Trips])
+		formatString: $#,0.00;($#,0.00);$0.00
+		lineageTag: c55843dc-40a6-4aa5-a110-9a281ff96e8e
+
+	measure 'Monthly Trips' = SUM(olap_monthly_zone_kpi[trip_count])
+		formatString: #,0
+		lineageTag: 84a72e4d-48fc-46e4-9a52-565163393c6f
+
+	measure 'Monthly Revenue' = SUM(olap_monthly_zone_kpi[total_revenue])
+		formatString: $#,0.00;($#,0.00);$0.00
+		lineageTag: 66fee6cd-9852-4a01-9781-a75b7014d407
+
+	measure 'Monthly Revenue per Trip' = DIVIDE([Monthly Revenue],[Monthly Trips])
+		formatString: $#,0.00;($#,0.00);$0.00
+		lineageTag: 1b0bac5e-5263-4b60-a231-e6bc6c7228c6
+
+	measure 'Hourly Revenue' = SUM(olap_hourly_revenue[total_revenue])
+		formatString: $#,0.00;($#,0.00);$0.00
+		lineageTag: b4c4b6c2-ff92-4577-b49f-4747d047b93a
+
+	measure 'Hourly Trips' = SUM(olap_hourly_revenue[trip_count])
+		formatString: #,0
+		lineageTag: a2807936-4e58-4623-a63a-ef2ace1c9e13
+
+	measure 'Event Count' = SUM(olap_event_activity[trip_count])
+		formatString: #,0
+		lineageTag: b8ee32d4-5c97-4308-a518-47fc034405c0
+
+	measure 'Pickup Events' = CALCULATE([Event Count],KEEPFILTERS(olap_event_activity[event_role]="PICKUP"))
+		formatString: #,0
+		lineageTag: 12f5dd86-a57d-405d-93d6-7eb6bb4c861a
+
+	measure 'Dropoff Events' = CALCULATE([Event Count],KEEPFILTERS(olap_event_activity[event_role]="DROPOFF"))
+		formatString: #,0
+		lineageTag: 8cd8438c-6aba-41f5-94b7-c2fb0109e327
+
+	measure 'Profile Trips' = SUM(olap_passenger_profile[trip_count])
+		formatString: #,0
+		lineageTag: 66a46d95-2658-4483-854c-51832db1a3c0
+
+	measure 'Route Trips' = SUM(olap_monthly_route_kpi[trip_count])
+		formatString: #,0
+		lineageTag: 15c65b15-66f1-4410-805e-d3df1154d98b
+
+	measure 'Route Revenue' = SUM(olap_monthly_route_kpi[total_revenue])
+		formatString: $#,0.00;($#,0.00);$0.00
+		lineageTag: 8f3c06f8-59a4-46fb-9208-1008f4fc6de4
+
+	measure 'Recorded Credit-card Tip Rate' = DIVIDE(SUM(olap_monthly_zone_kpi[recorded_tip_amount]),SUM(olap_monthly_zone_kpi[eligible_fare_amount]))
+		formatString: 0.0%
+		lineageTag: dc752d0c-c29b-4ea7-957e-1c7299ffd796
+
+	measure 'Speed mph' = DIVIDE(3600*SUM(olap_monthly_zone_kpi[speed_distance_miles]),SUM(olap_monthly_zone_kpi[speed_duration_seconds]))
+		formatString: 0.00
+		lineageTag: 28d7eb87-4d00-42e4-b7d5-18c9ca3f1853
+
+	measure 'Tip Eligible Trips' = SUM(olap_monthly_zone_kpi[tip_eligible_trip_count])
+		formatString: #,0
+		lineageTag: 54451e08-d9f8-46c0-ba7e-94e24c3fc98e
+
+	measure 'Speed Eligible Trips' = SUM(olap_monthly_zone_kpi[speed_eligible_trip_count])
+		formatString: #,0
+		lineageTag: da80ff00-c076-406b-a645-744403b25341
+
+	measure 'File Fact Trips' = SUM(olap_source_file_coverage[fact_trip_count])
+		formatString: #,0
+		lineageTag: e14bef09-a069-4df7-90df-375601cf3e43
+
+	measure 'Pickup Outside Calendar' = SUM(olap_source_file_coverage[pickup_outside_period_trip_count])
+		formatString: #,0
+		lineageTag: d31704e1-3074-4b31-8423-62d410f3739a
+
+	measure 'Dropoff Outside Calendar' = SUM(olap_source_file_coverage[dropoff_outside_period_trip_count])
+		formatString: #,0
+		lineageTag: c4893c78-d09c-484c-8675-5c1bab4062f9
+
+	measure 'Gross Accepted Revenue Prior MoM' = VAR P = DATEADD(Calendar[Date],-1,MONTH) VAR CurrentCovered=COUNTROWS(dim_date) VAR Covered = CALCULATE(COUNTROWS(dim_date),REMOVEFILTERS(Calendar),P) RETURN IF(CurrentCovered=COUNTROWS(Calendar) && COUNTROWS(P)>0 && Covered=COUNTROWS(P),CALCULATE([Gross Accepted Revenue],REMOVEFILTERS(Calendar),P))
+		formatString: $#,0.00;($#,0.00);$0.00
+		lineageTag: e90cac33-3cfe-4b3b-bb7c-b968fe8a136e
+
+	measure 'Gross Accepted Revenue MoM %' = VAR P=[Gross Accepted Revenue Prior MoM] RETURN IF(NOT ISBLANK(P),DIVIDE([Gross Accepted Revenue]-P,P))
+		formatString: 0.0%
+		lineageTag: 429079c3-16cf-4d28-908c-cdbbc2a76b88
+
+	measure 'Trips Prior MoM' = VAR P = DATEADD(Calendar[Date],-1,MONTH) VAR CurrentCovered=COUNTROWS(dim_date) VAR Covered = CALCULATE(COUNTROWS(dim_date),REMOVEFILTERS(Calendar),P) RETURN IF(CurrentCovered=COUNTROWS(Calendar) && COUNTROWS(P)>0 && Covered=COUNTROWS(P),CALCULATE([Trips],REMOVEFILTERS(Calendar),P))
+		formatString: #,0
+		lineageTag: bf94fde7-211c-4fa7-bee3-3919cdc06f71
+
+	measure 'Trips MoM %' = VAR P=[Trips Prior MoM] RETURN IF(NOT ISBLANK(P),DIVIDE([Trips]-P,P))
+		formatString: 0.0%
+		lineageTag: 4673e046-9bf3-4026-98dc-f026f2619796
+
+	measure 'Gross Accepted Revenue Prior YoY' = VAR P = DATEADD(Calendar[Date],-12,MONTH) VAR CurrentCovered=COUNTROWS(dim_date) VAR Covered = CALCULATE(COUNTROWS(dim_date),REMOVEFILTERS(Calendar),P) RETURN IF(CurrentCovered=COUNTROWS(Calendar) && COUNTROWS(P)>0 && Covered=COUNTROWS(P),CALCULATE([Gross Accepted Revenue],REMOVEFILTERS(Calendar),P))
+		formatString: $#,0.00;($#,0.00);$0.00
+		lineageTag: 4a0f0552-3a3a-4b24-86ed-18327cabf15d
+
+	measure 'Gross Accepted Revenue YoY %' = VAR P=[Gross Accepted Revenue Prior YoY] RETURN IF(NOT ISBLANK(P),DIVIDE([Gross Accepted Revenue]-P,P))
+		formatString: 0.0%
+		lineageTag: 0581aa4d-c337-41b6-8232-dc3c4200a938
+
+	measure 'Trips Prior YoY' = VAR P = DATEADD(Calendar[Date],-12,MONTH) VAR CurrentCovered=COUNTROWS(dim_date) VAR Covered = CALCULATE(COUNTROWS(dim_date),REMOVEFILTERS(Calendar),P) RETURN IF(CurrentCovered=COUNTROWS(Calendar) && COUNTROWS(P)>0 && Covered=COUNTROWS(P),CALCULATE([Trips],REMOVEFILTERS(Calendar),P))
+		formatString: #,0
+		lineageTag: 7aadd34c-4ea0-4860-ac74-3d5841836819
+
+	measure 'Trips YoY %' = VAR P=[Trips Prior YoY] RETURN IF(NOT ISBLANK(P),DIVIDE([Trips]-P,P))
+		formatString: 0.0%
+		lineageTag: 664adbe3-5f08-4267-a2b0-22b97cad4a8b
+
+	measure 'Coverage Notice' = IF(COUNTROWS(dim_date)<COUNTROWS(Calendar),"Selected calendar includes unloaded dates; comparisons are blank when prior coverage is missing.","Calendar coverage available")
+		lineageTag: 87485128-eec0-458a-9c29-138a2a07f9d3
+
+	measure 'Revenue A' = VAR S=SELECTEDVALUE('Period A'[Month Start]) VAR E=EOMONTH(S,0) VAR Dates=DATESBETWEEN(Calendar[Date],S,E) VAR Coverage=CALCULATE(COUNTROWS(dim_date),REMOVEFILTERS(Calendar),Dates) RETURN IF(NOT ISBLANK(S) && Coverage=DAY(E),CALCULATE([Gross Accepted Revenue],REMOVEFILTERS(Calendar),Dates))
+		formatString: $#,0.00;($#,0.00);$0.00
+		lineageTag: bfe519b5-fdae-4dbd-bf83-4ddf6ad3a997
+
+	measure 'Trips A' = VAR S=SELECTEDVALUE('Period A'[Month Start]) VAR E=EOMONTH(S,0) VAR Dates=DATESBETWEEN(Calendar[Date],S,E) VAR Coverage=CALCULATE(COUNTROWS(dim_date),REMOVEFILTERS(Calendar),Dates) RETURN IF(NOT ISBLANK(S) && Coverage=DAY(E),CALCULATE([Trips],REMOVEFILTERS(Calendar),Dates))
+		formatString: #,0
+		lineageTag: f4b70012-efb3-4ea0-8416-ff27647144bd
+
+	measure 'RPT A' = DIVIDE([Revenue A],[Trips A])
+		formatString: $#,0.00;($#,0.00);$0.00
+		lineageTag: 0b2e2362-44b0-44be-b14c-c98674710135
+
+	measure 'Revenue per Day A' = DIVIDE([Revenue A],DAY(EOMONTH(SELECTEDVALUE('Period A'[Month Start]),0)))
+		formatString: $#,0.00;($#,0.00);$0.00
+		lineageTag: 3d003ba4-8104-4522-b209-3f7a7e6c96f0
+
+	measure 'Revenue B' = VAR S=SELECTEDVALUE('Period B'[Month Start]) VAR E=EOMONTH(S,0) VAR Dates=DATESBETWEEN(Calendar[Date],S,E) VAR Coverage=CALCULATE(COUNTROWS(dim_date),REMOVEFILTERS(Calendar),Dates) RETURN IF(NOT ISBLANK(S) && Coverage=DAY(E),CALCULATE([Gross Accepted Revenue],REMOVEFILTERS(Calendar),Dates))
+		formatString: $#,0.00;($#,0.00);$0.00
+		lineageTag: 8d2bf674-049a-4c7e-a35b-269815b3157b
+
+	measure 'Trips B' = VAR S=SELECTEDVALUE('Period B'[Month Start]) VAR E=EOMONTH(S,0) VAR Dates=DATESBETWEEN(Calendar[Date],S,E) VAR Coverage=CALCULATE(COUNTROWS(dim_date),REMOVEFILTERS(Calendar),Dates) RETURN IF(NOT ISBLANK(S) && Coverage=DAY(E),CALCULATE([Trips],REMOVEFILTERS(Calendar),Dates))
+		formatString: #,0
+		lineageTag: e446c949-8ac7-4f47-bbd5-41c5eecbb206
+
+	measure 'RPT B' = DIVIDE([Revenue B],[Trips B])
+		formatString: $#,0.00;($#,0.00);$0.00
+		lineageTag: db9496c8-3afb-4571-8767-5589519fd450
+
+	measure 'Revenue per Day B' = DIVIDE([Revenue B],DAY(EOMONTH(SELECTEDVALUE('Period B'[Month Start]),0)))
+		formatString: $#,0.00;($#,0.00);$0.00
+		lineageTag: a199fa39-c932-4605-9ac5-b5a17913a8c8
+
+	measure 'Revenue Delta' = IF(NOT ISBLANK([Revenue A]) && NOT ISBLANK([Revenue B]),[Revenue B]-[Revenue A])
+		formatString: $#,0.00;($#,0.00);$0.00
+		lineageTag: 2ed0d646-7164-4233-b7f7-fc932466111e
+
+	measure 'Trips Delta %' = IF(NOT ISBLANK([Trips A]) && NOT ISBLANK([Trips B]),DIVIDE([Trips B]-[Trips A],[Trips A]))
+		formatString: 0.0%
+		lineageTag: 0efc45e3-a7de-44fc-a7cf-fb099e576636
+
+	measure 'Volume Contribution' = IF(NOT ISBLANK([Revenue Delta]),([Trips B]-[Trips A])*[RPT A])
+		formatString: $#,0.00;($#,0.00);$0.00
+		lineageTag: eaff73f1-b740-48d1-8204-c2b18cab6f47
+
+	measure 'RPT Contribution' = IF(NOT ISBLANK([Revenue Delta]),[Trips B]*([RPT B]-[RPT A]))
+		formatString: $#,0.00;($#,0.00);$0.00
+		lineageTag: ebc173fe-6ebe-402f-8ff2-0c7e03b8a065
+
+	measure 'Decomposition Residual' = IF(NOT ISBLANK([Revenue Delta]),[Revenue Delta]-[Volume Contribution]-[RPT Contribution])
+		formatString: $#,0.00;($#,0.00);$0.00
+		lineageTag: 2ed70a95-33f6-4a8a-9a9e-ff5fafbed6af
+
+	measure 'Comparison Notice' = IF(ISBLANK([Revenue Delta]),"Select one loaded month in Period A and Period B. Unloaded comparisons remain blank.","Observed decomposition: volume and revenue per trip; causal external factors are not measured.")
+		lineageTag: 6a9bd29f-610a-47fd-bc92-62a58ef97738
+
+	measure 'Top Route Trips' = VAR N=SELECTEDVALUE('Top N'[N],10) VAR Winners=TOPN(N,ALLSELECTED(Route),[Route Trips],DESC,Route[route_key],ASC) RETURN IF(ISINSCOPE(Route[Route]),IF(CONTAINS(Winners,Route[route_key],SELECTEDVALUE(Route[route_key])),[Route Trips]),SUMX(Winners,[Route Trips]))
+		formatString: #,0
+		lineageTag: bc1edc08-203b-459b-b1be-ea1d68c7e90a
+
+	measure 'Top Route Revenue' = VAR N=SELECTEDVALUE('Top N'[N],10) VAR Winners=TOPN(N,ALLSELECTED(Route),[Route Trips],DESC,Route[route_key],ASC) RETURN IF(ISINSCOPE(Route[Route]),IF(CONTAINS(Winners,Route[route_key],SELECTEDVALUE(Route[route_key])),[Route Revenue]),SUMX(Winners,[Route Revenue]))
+		formatString: $#,0.00;($#,0.00);$0.00
+		lineageTag: 1bdb86cb-b5e2-4df5-bc5e-bb4380e066c8
+
+	measure 'No Polygon Pickup' = CALCULATE([Pickup Events],FILTER(dim_zone,dim_zone[location_id]<1 || dim_zone[location_id]>263 || ISBLANK(dim_zone[location_id])))
+		formatString: #,0
+		lineageTag: 0a11f8fd-5e2d-4f26-afe3-d710bb438485
+
+	measure 'No Polygon Dropoff' = CALCULATE([Dropoff Events],FILTER(dim_zone,dim_zone[location_id]<1 || dim_zone[location_id]>263 || ISBLANK(dim_zone[location_id])))
+		formatString: #,0
+		lineageTag: 4be00b2e-5c84-49f9-9868-00a1fe0247a1
+
+	measure 'Observed Components' = SUM(olap_monthly_zone_kpi[calculated_total_amount_sum])
+		formatString: $#,0.00;($#,0.00);$0.00
+		lineageTag: 84cf22bc-d8da-4a98-9fba-072fda433d50
+
+	measure 'Reported Total' = SUM(olap_monthly_zone_kpi[total_amount_sum])
+		formatString: $#,0.00;($#,0.00);$0.00
+		lineageTag: 33328c1c-7bfc-476a-8718-ebc29759202a
+
+	measure 'Component Difference' = SUM(olap_monthly_zone_kpi[component_difference_sum])
+		formatString: $#,0.00;($#,0.00);$0.00
+		lineageTag: a5d8f219-e020-45ac-8a64-a5a0e3192f74
+
+	measure 'Component Reconcilable Trips' = SUM(olap_monthly_zone_kpi[component_reconcilable_trip_count])
+		formatString: #,0
+		lineageTag: da36317f-9392-42a5-8869-ded92c747ab7
+
+	measure 'Component Warning Trips' = SUM(olap_monthly_zone_kpi[component_warning_trip_count])
+		formatString: #,0
+		lineageTag: 5ecf7994-a431-4830-b553-0141c88c516d
+
+	measure 'CBD Fee Observed Trips' = SUM(olap_monthly_zone_kpi[cbd_congestion_fee_observed_count])
+		formatString: #,0
+		lineageTag: de0628de-0545-4bf2-99b5-8363d0b33eb5
+
+	measure 'Fare Amount' = SUM(olap_monthly_zone_kpi[fare_amount_sum])
+		formatString: $#,0.00;($#,0.00);$0.00
+		lineageTag: 93f9214d-a660-4926-b3cf-adc09fece741
+
+	measure 'Tip Amount' = SUM(olap_monthly_zone_kpi[tip_amount_sum])
+		formatString: $#,0.00;($#,0.00);$0.00
+		lineageTag: 3f9e732d-705a-4da4-bfad-f8d747246197
+
+	measure 'Tolls Amount' = SUM(olap_monthly_zone_kpi[tolls_amount_sum])
+		formatString: $#,0.00;($#,0.00);$0.00
+		lineageTag: 0a8c3d07-e43a-4731-894d-524d81613eed
+
+	measure 'Publication Status' = IF(COUNTROWS(Publication)=1,"Published snapshot matched","Selected schema is not the current publication; inspect snapshot before refresh acceptance")
+		lineageTag: 43b2b6c7-e9bb-4836-893b-63e75f7f50c1
+
+	measure 'Import Refreshed UTC' = FORMAT(MAX('Refresh'[UTC]),"yyyy-MM-dd HH:mm:ss")
+		lineageTag: c8821c06-e6d7-48a1-b04d-5df41c59408e
+
+	column Value
+		dataType: int64
+		isHidden
+		lineageTag: c6065013-5fcc-4408-9599-52c954ae69cc
+		sourceColumn: [Value]
+
+	partition 'KPI Measures' = calculated
+		mode: import
+		source = {1}
+

@@ -1,0 +1,44 @@
+table Route
+	lineageTag: 389f2d37-00f9-4a6e-a483-7b5bf7fab8d7
+
+	column route_key
+		dataType: int64
+		lineageTag: c85fd0ca-fc51-491f-ad48-01769a6b1c70
+		summarizeBy: none
+		sourceColumn: route_key
+
+	column pickup_zone_key
+		dataType: int64
+		lineageTag: 497f9004-719d-4ef6-b341-3e9dea93c1b4
+		summarizeBy: none
+		sourceColumn: pickup_zone_key
+
+	column dropoff_zone_key
+		dataType: int64
+		lineageTag: 86997a68-5538-4471-ad02-b2faffa5ada5
+		summarizeBy: none
+		sourceColumn: dropoff_zone_key
+
+	column Route
+		dataType: string
+		lineageTag: bffe07b6-27cf-4a4b-baf0-84cc193317d7
+		summarizeBy: none
+		sourceColumn: Route
+
+	partition Route = m
+		mode: import
+		source =
+				let
+				    DB = PostgreSQL.Database(Server,Database,[CreateNavigationProperties=false]),
+				    F = DB{[Schema=ReportingSchema,Item="olap_monthly_route_kpi"]}[Data],
+				    Z = DB{[Schema=ReportingSchema,Item="dim_zone"]}[Data],
+				    Keys = Table.Distinct(Table.SelectColumns(F,{"pickup_zone_key","dropoff_zone_key"})),
+				    P = Table.NestedJoin(Keys,{"pickup_zone_key"},Z,{"zone_key"},"P"),
+				    PE = Table.ExpandTableColumn(P,"P",{"zone_name"},{"Pickup"}),
+				    D = Table.NestedJoin(PE,{"dropoff_zone_key"},Z,{"zone_key"},"D"),
+				    DE = Table.ExpandTableColumn(D,"D",{"zone_name"},{"Dropoff"}),
+				    Label = Table.AddColumn(DE,"Route",each [Pickup] & " → " & [Dropoff],type text),
+				    K = Table.AddColumn(Label,"route_key",each ([pickup_zone_key]+10)*10000+[dropoff_zone_key]+10,Int64.Type),
+				    Result = Table.SelectColumns(K,{"route_key","pickup_zone_key","dropoff_zone_key","Route"})
+				in Result
+

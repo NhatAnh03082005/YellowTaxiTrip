@@ -1,0 +1,76 @@
+table olap_monthly_route_kpi
+	lineageTag: f1f1a472-4d5f-45e8-8cfd-06c1e2cb0d72
+
+	column pickup_month_key
+		dataType: int64
+		lineageTag: dceb20e1-e490-47d2-9925-f044a58d447a
+		summarizeBy: none
+		sourceColumn: pickup_month_key
+
+	column pickup_zone_key
+		dataType: int64
+		lineageTag: f333442c-59f7-4d38-be12-55a5f718cf7c
+		summarizeBy: none
+		sourceColumn: pickup_zone_key
+
+	column dropoff_zone_key
+		dataType: int64
+		lineageTag: efb3bc1a-e8d0-4be3-98f8-a8a296f5f65f
+		summarizeBy: none
+		sourceColumn: dropoff_zone_key
+
+	column trip_count
+		dataType: int64
+		lineageTag: b9876a9d-b195-40ac-bfac-64e74f77d9eb
+		summarizeBy: none
+		sourceColumn: trip_count
+
+	column total_revenue
+		dataType: double
+		lineageTag: c978245d-b99b-48bc-b511-84a8c5bda9c3
+		summarizeBy: none
+		sourceColumn: total_revenue
+
+	column revenue_eligible_trip_count
+		dataType: int64
+		lineageTag: 8762b897-6d63-47fa-b717-9a7eabd5e4d3
+		summarizeBy: none
+		sourceColumn: revenue_eligible_trip_count
+
+	column duration_seconds_sum
+		dataType: int64
+		lineageTag: dac7013d-700b-4fd4-8da9-bcf1656b2d3c
+		summarizeBy: none
+		sourceColumn: duration_seconds_sum
+
+	column duration_eligible_trip_count
+		dataType: int64
+		lineageTag: a39e3227-031c-4922-8577-57dff3e8a587
+		summarizeBy: none
+		sourceColumn: duration_eligible_trip_count
+
+	column trip_distance_miles_sum
+		dataType: double
+		lineageTag: 0360dbcf-c860-4be8-9d05-94c3274f4a46
+		summarizeBy: none
+		sourceColumn: trip_distance_miles_sum
+
+	column trip_distance_observed_count
+		dataType: int64
+		lineageTag: cbea0b33-aa31-4883-8dd4-6b4e502ed126
+		summarizeBy: none
+		sourceColumn: trip_distance_observed_count
+
+	column route_key = (olap_monthly_route_kpi[pickup_zone_key]+10)*10000+olap_monthly_route_kpi[dropoff_zone_key]+10
+		dataType: int64
+		isHidden
+		lineageTag: 153df081-999b-40bf-8e2e-e72b1cc87f4f
+
+	partition olap_monthly_route_kpi = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(Server, Database, [CreateNavigationProperties=false]),
+				    Data = Source{[Schema=ReportingSchema,Item="olap_monthly_route_kpi"]}[Data]
+				in Data
+

@@ -1,0 +1,57 @@
+table dim_zone
+	lineageTag: 9a09b6a2-d55f-4fcc-9944-7f854811ffd3
+
+	column zone_key
+		dataType: int64
+		lineageTag: e1ac57d7-4a57-4688-a5b6-4ce542f1413f
+		summarizeBy: none
+		sourceColumn: zone_key
+
+	column location_id
+		dataType: int64
+		lineageTag: 6c95b37c-58ab-44da-8348-47bfc1044a0e
+		summarizeBy: none
+		sourceColumn: location_id
+
+	column borough
+		dataType: string
+		lineageTag: c6c84793-2fe0-4ac8-8f2a-96c788dc5f61
+		summarizeBy: none
+		sourceColumn: borough
+
+	column zone_name
+		dataType: string
+		lineageTag: ab408cdf-f41e-4cdb-b464-fe1a34fa1702
+		summarizeBy: none
+		sourceColumn: zone_name
+
+	column service_zone
+		dataType: string
+		lineageTag: d4a4b09f-34f9-4bdd-8331-5c0dee9392dc
+		summarizeBy: none
+		sourceColumn: service_zone
+
+	column is_technical_member
+		dataType: boolean
+		lineageTag: 61e08f15-4b6e-454a-a2b5-a72f8494c5af
+		summarizeBy: none
+		sourceColumn: is_technical_member
+
+	column member_type
+		dataType: string
+		lineageTag: 3dd62632-d128-47a8-a65a-b9bb294e07e2
+		summarizeBy: none
+		sourceColumn: member_type
+
+	column LocationID = FORMAT(dim_zone[location_id],"0")
+		dataType: string
+		lineageTag: c8a7c89d-7461-408f-b398-eb4f8d972412
+
+	partition dim_zone = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(Server, Database, [CreateNavigationProperties=false]),
+				    Data = Source{[Schema=ReportingSchema,Item="dim_zone"]}[Data]
+				in Data
+

@@ -1,0 +1,23 @@
+table dim_hour
+	lineageTag: 0c95fe90-3b91-49f1-97a2-b246384be0c8
+
+	column hour_of_day
+		dataType: int64
+		lineageTag: a47d28eb-1e90-4e5a-9753-2a7eed4d3288
+		summarizeBy: none
+		sourceColumn: hour_of_day
+
+	column time_band
+		dataType: string
+		lineageTag: a43bc8d4-4dd3-40b4-8390-4967a0c2462e
+		summarizeBy: none
+		sourceColumn: time_band
+
+	partition dim_hour = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(Server, Database, [CreateNavigationProperties=false]),
+				    Data = Source{[Schema=ReportingSchema,Item="dim_hour"]}[Data]
+				in Data
+

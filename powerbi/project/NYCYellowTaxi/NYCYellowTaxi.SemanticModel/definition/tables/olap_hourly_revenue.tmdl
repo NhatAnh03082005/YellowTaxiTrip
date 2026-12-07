@@ -1,0 +1,53 @@
+table olap_hourly_revenue
+	lineageTag: 8af284eb-eeb9-48a0-9aea-4d62b6bbc383
+
+	column pickup_date_key
+		dataType: int64
+		lineageTag: 98dee8ce-7daf-496c-b52a-d2f4c0076e83
+		summarizeBy: none
+		sourceColumn: pickup_date_key
+
+	column pickup_hour
+		dataType: int64
+		lineageTag: d0ac83f0-9bc1-445d-b450-bdb8946c6f34
+		summarizeBy: none
+		sourceColumn: pickup_hour
+
+	column pickup_zone_key
+		dataType: int64
+		lineageTag: 96e7c552-8611-460c-9436-369adb5ecbd6
+		summarizeBy: none
+		sourceColumn: pickup_zone_key
+
+	column vendor_key
+		dataType: int64
+		lineageTag: bde22eb1-0eb5-4477-844e-ee2789db3316
+		summarizeBy: none
+		sourceColumn: vendor_key
+
+	column trip_count
+		dataType: int64
+		lineageTag: 32385c0a-eb12-4e4a-b5fd-e0bc2c7c81a9
+		summarizeBy: none
+		sourceColumn: trip_count
+
+	column total_revenue
+		dataType: double
+		lineageTag: a387b9f0-c769-42f0-b499-e10afe30a687
+		summarizeBy: none
+		sourceColumn: total_revenue
+
+	column revenue_eligible_trip_count
+		dataType: int64
+		lineageTag: 84d3eff0-7a39-4362-a21e-eacab0e53947
+		summarizeBy: none
+		sourceColumn: revenue_eligible_trip_count
+
+	partition olap_hourly_revenue = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(Server, Database, [CreateNavigationProperties=false]),
+				    Data = Source{[Schema=ReportingSchema,Item="olap_hourly_revenue"]}[Data]
+				in Data
+

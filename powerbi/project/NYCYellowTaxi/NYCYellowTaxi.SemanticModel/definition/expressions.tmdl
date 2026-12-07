@@ -1,0 +1,15 @@
+expression Server = "localhost:5433" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: fa21f683-2b54-42c0-9ae0-2fa31a6fa0f7
+
+	annotation PBI_ResultType = Text
+
+expression Database = "nyc_taxi" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: fb713930-e01e-4d53-9b95-6807ae5fd62a
+
+	annotation PBI_ResultType = Text
+
+expression ReportingSchema = "olap_run_20261207t055711_1328c03e80" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: a73d52a8-ff84-404c-9b68-b61a7443676b
+
+	annotation PBI_ResultType = Text
+

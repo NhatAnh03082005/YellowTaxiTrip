@@ -1,0 +1,32 @@
+table Publication
+	lineageTag: 9be352c9-c99b-46f9-8355-220e88e4daa4
+
+	column scope
+		dataType: string
+		lineageTag: cb09a7f1-ac2a-4c62-9df2-0cdef629d137
+		summarizeBy: none
+		sourceColumn: scope
+
+	column snapshot_schema
+		dataType: string
+		lineageTag: 28a79ea1-16ae-451c-acc0-70cb73fa7156
+		summarizeBy: none
+		sourceColumn: snapshot_schema
+
+	column published_at
+		dataType: dateTime
+		formatString: yyyy-MM-dd HH:mm:ss
+		lineageTag: d143b1d0-a15b-437e-9b85-7f3d36331e15
+		summarizeBy: none
+		sourceColumn: published_at
+
+	partition Publication = m
+		mode: import
+		source =
+				let
+				    DB = PostgreSQL.Database(Server,Database,[CreateNavigationProperties=false]),
+				    P = DB{[Schema="olap",Item="reporting_publication"]}[Data],
+				    Selected = Table.SelectRows(P,each Text.From([snapshot_schema])=ReportingSchema),
+				    Result = Table.SelectColumns(Selected,{"scope","snapshot_schema","published_at"})
+				in Result
+

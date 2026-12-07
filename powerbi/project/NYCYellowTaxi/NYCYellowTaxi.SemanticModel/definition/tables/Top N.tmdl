@@ -1,0 +1,13 @@
+table 'Top N'
+	lineageTag: 001866da-289f-4fd5-b14b-a98520be4354
+
+	column N
+		dataType: int64
+		lineageTag: 3590a561-f867-475d-ac03-3085c5e97cae
+		summarizeBy: none
+		sourceColumn: [N]
+
+	partition 'Top N' = calculated
+		mode: import
+		source = SELECTCOLUMNS(GENERATESERIES(1,50,1),"N",[Value])
+

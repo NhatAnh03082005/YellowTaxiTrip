@@ -1,0 +1,14 @@
+table Refresh
+	lineageTag: 30a62e6c-fef1-4961-854f-d5d441669974
+
+	column UTC
+		dataType: dateTime
+		formatString: yyyy-MM-dd HH:mm:ss
+		lineageTag: b5efaab7-b0d0-4ddb-ab42-d085f8a36e64
+		summarizeBy: none
+		sourceColumn: UTC
+
+	partition Refresh = m
+		mode: import
+		source = #table(type table [UTC=datetime],{{DateTimeZone.RemoveZone(DateTimeZone.FixedUtcNow())}})
+

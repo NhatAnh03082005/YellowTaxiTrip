@@ -1,0 +1,80 @@
+relationship 5b782f97-42d2-48e3-be03-13d8f8f072a3
+	fromColumn: olap_daily_kpi.pickup_date_key
+	toColumn: dim_date.date_key
+
+relationship 2e2ccb69-e27b-4eb1-b8b6-b0e0c42448d4
+	fromColumn: olap_event_activity.event_date_key
+	toColumn: dim_date.date_key
+
+relationship 884fcab6-db3b-4a19-8a1b-26411a81e57c
+	fromColumn: olap_event_activity.event_zone_key
+	toColumn: dim_zone.zone_key
+
+relationship 9b0dc1c8-2428-4115-a588-1a131b1c3b17
+	fromColumn: olap_event_activity.event_hour
+	toColumn: dim_hour.hour_of_day
+
+relationship 88c333e7-4274-4d87-a98d-5254ed3978c8
+	fromColumn: olap_hourly_revenue.pickup_date_key
+	toColumn: dim_date.date_key
+
+relationship ac0f3c2d-b8db-4794-ad32-109eb63f5afe
+	fromColumn: olap_hourly_revenue.pickup_zone_key
+	toColumn: 'Pickup Zone'.zone_key
+
+relationship 1414508e-c2a7-43aa-b2c8-02d1d102b60b
+	fromColumn: olap_hourly_revenue.vendor_key
+	toColumn: dim_vendor.vendor_key
+
+relationship 601f8127-7271-4abd-8a34-fd5541a2bc59
+	fromColumn: olap_hourly_revenue.pickup_hour
+	toColumn: dim_hour.hour_of_day
+
+relationship f3b2bd46-4112-48f6-940c-76549a78c9cc
+	fromColumn: olap_monthly_route_kpi.pickup_month_key
+	toColumn: dim_month.month_key
+
+relationship 1eadd12a-4c5d-4de3-92ef-b4b5a863c802
+	fromColumn: olap_monthly_route_kpi.pickup_zone_key
+	toColumn: 'Pickup Zone'.zone_key
+
+relationship 31bca89c-8dca-48df-a661-5cf69015a655
+	fromColumn: olap_monthly_route_kpi.dropoff_zone_key
+	toColumn: 'Dropoff Zone'.zone_key
+
+relationship 1a6b8f72-be20-4598-aeaf-4217f8d1b999
+	fromColumn: olap_monthly_zone_kpi.pickup_month_key
+	toColumn: dim_month.month_key
+
+relationship 589657c4-dfd4-40b7-ab81-01ab5a294392
+	fromColumn: olap_monthly_zone_kpi.pickup_zone_key
+	toColumn: 'Pickup Zone'.zone_key
+
+relationship 3ca6382d-7ad7-422f-a873-eb7934bdb733
+	fromColumn: olap_monthly_zone_kpi.vendor_key
+	toColumn: dim_vendor.vendor_key
+
+relationship 7f74c0e7-4c2c-4433-bf2c-af4e5c6ed427
+	fromColumn: olap_monthly_zone_kpi.payment_type_key
+	toColumn: dim_payment_type.payment_type_key
+
+relationship 736902df-ecf9-4b08-bc0e-cdadf50b1e92
+	fromColumn: olap_monthly_zone_kpi.rate_code_key
+	toColumn: dim_rate_code.rate_code_key
+
+relationship 162ae103-5829-4860-b43a-d7822defbc0c
+	fromColumn: olap_passenger_profile.pickup_month_key
+	toColumn: dim_month.month_key
+
+relationship e40d1dbd-7d21-49ce-b71f-aa1f67782d1b
+	fromColumn: olap_passenger_profile.rate_code_key
+	toColumn: dim_rate_code.rate_code_key
+
+relationship fa81d337-4c25-4f60-a956-d42f0c486ca4
+	fromColumn: dim_date.full_date
+	toColumn: Calendar.Date
+
+relationship 1e6ac80d-8dc9-4f19-a6d7-a65c463a2a0b
+	fromColumn: olap_monthly_route_kpi.route_key
+	toColumn: Route.route_key
+

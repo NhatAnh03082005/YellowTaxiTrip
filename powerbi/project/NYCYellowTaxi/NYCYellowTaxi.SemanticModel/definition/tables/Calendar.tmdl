@@ -1,0 +1,44 @@
+table Calendar
+	lineageTag: b42a7b00-7bc8-402c-89fa-e6663bba5332
+
+	column Date
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: dada092c-00cf-4db8-87ab-71fedad33ae4
+		sourceColumn: [Date]
+
+	column Year = YEAR(Calendar[Date])
+		dataType: int64
+		lineageTag: 27faf14a-dfd1-450a-9d5a-aad44b05fbce
+
+	column Quarter = QUARTER(Calendar[Date])
+		dataType: int64
+		lineageTag: e151e144-8f67-4771-b1d8-dc03c59fdb3b
+
+	column Month = FORMAT(Calendar[Date], "yyyy-MM")
+		dataType: string
+		lineageTag: 4d493424-8c6b-4d16-ab54-bb6575e2feff
+
+	hierarchy 'Reporting Calendar'
+		lineageTag: 165f524a-ff56-4d57-9ad1-04261c492519
+
+		level Year
+			lineageTag: 7a5eec75-e445-4738-ba59-4bb28bdff2e4
+			column: Year
+
+		level Quarter
+			lineageTag: 3c649b48-5eed-44cc-a041-d2b7438474fe
+			column: Quarter
+
+		level Month
+			lineageTag: 5964a452-12f8-45db-9694-0e6155865703
+			column: Month
+
+		level Date
+			lineageTag: 80d228f7-4da8-4389-8d2b-9ebe89aee6e0
+			column: Date
+
+	partition Calendar = calculated
+		mode: import
+		source = CALENDAR(DATE(2024,1,1),DATE(2025,12,31))
+
