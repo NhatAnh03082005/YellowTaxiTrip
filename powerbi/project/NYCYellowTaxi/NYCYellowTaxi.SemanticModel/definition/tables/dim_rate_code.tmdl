@@ -1,0 +1,41 @@
+table dim_rate_code
+	lineageTag: 5952fec2-0588-4f9f-a891-0156af9a0ae1
+
+	column rate_code_key
+		dataType: int64
+		lineageTag: 050b08fe-9e59-40b9-8f7c-85ecbd789fe5
+		summarizeBy: none
+		sourceColumn: rate_code_key
+
+	column rate_code_id
+		dataType: int64
+		lineageTag: 19274146-f856-47b1-b86a-939264316179
+		summarizeBy: none
+		sourceColumn: rate_code_id
+
+	column rate_code_name
+		dataType: string
+		lineageTag: 5ae23210-b317-453c-9974-46af3aaa9063
+		summarizeBy: none
+		sourceColumn: rate_code_name
+
+	column is_technical_member
+		dataType: boolean
+		lineageTag: cceee00e-3984-4ba9-b107-b0cf84f7e39f
+		summarizeBy: none
+		sourceColumn: is_technical_member
+
+	column member_type
+		dataType: string
+		lineageTag: dfaf3b29-ba3c-49b5-be37-289e6a19a95c
+		summarizeBy: none
+		sourceColumn: member_type
+
+	partition dim_rate_code = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(Server, Database, [CreateNavigationProperties=false]),
+				    Data = Source{[Schema=ReportingSchema,Item="dim_rate_code"]}[Data]
+				in Data
+

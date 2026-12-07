@@ -1,0 +1,71 @@
+table olap_passenger_profile
+	lineageTag: 6dd4ef37-d869-45c2-8f32-141dc56ffa64
+
+	column pickup_month_key
+		dataType: int64
+		lineageTag: b8412f43-82bc-43f7-bab4-0d3bf280967d
+		summarizeBy: none
+		sourceColumn: pickup_month_key
+
+	column rate_code_key
+		dataType: int64
+		lineageTag: f67c9131-1089-4624-b043-fba0a6ec592e
+		summarizeBy: none
+		sourceColumn: rate_code_key
+
+	column passenger_group
+		dataType: string
+		lineageTag: 66e5a4dc-3511-4be7-adc7-89dfc68b8420
+		summarizeBy: none
+		sourceColumn: passenger_group
+
+	column distance_band
+		dataType: string
+		lineageTag: d1143076-65a7-4737-af21-97855baf8b3e
+		summarizeBy: none
+		sourceColumn: distance_band
+
+	column pickup_time_band
+		dataType: string
+		lineageTag: 80ee058f-d281-4d5e-86ca-dbb7d9d7ac58
+		summarizeBy: none
+		sourceColumn: pickup_time_band
+
+	column trip_count
+		dataType: int64
+		lineageTag: 7f4222ab-110c-42c0-b7e3-58b91088bc58
+		summarizeBy: none
+		sourceColumn: trip_count
+
+	column passenger_count
+		dataType: int64
+		lineageTag: c1f05e66-57b7-4792-afe7-c01dd6155526
+		summarizeBy: none
+		sourceColumn: passenger_count
+
+	column passenger_eligible_trip_count
+		dataType: int64
+		lineageTag: b9d69a0f-af42-49a4-b2af-ac1124382ede
+		summarizeBy: none
+		sourceColumn: passenger_eligible_trip_count
+
+	column total_revenue
+		dataType: double
+		lineageTag: 8b0a7367-71cf-44ab-990b-3bc489adf2b0
+		summarizeBy: none
+		sourceColumn: total_revenue
+
+	column revenue_eligible_trip_count
+		dataType: int64
+		lineageTag: 1c88ad62-485f-40f2-bfa6-a35294f5afbd
+		summarizeBy: none
+		sourceColumn: revenue_eligible_trip_count
+
+	partition olap_passenger_profile = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(Server, Database, [CreateNavigationProperties=false]),
+				    Data = Source{[Schema=ReportingSchema,Item="olap_passenger_profile"]}[Data]
+				in Data
+

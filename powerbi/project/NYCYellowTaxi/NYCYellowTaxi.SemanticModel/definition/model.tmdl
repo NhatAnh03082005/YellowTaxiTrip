@@ -1,0 +1,44 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_ProTooling = ["DevMode"]
+
+annotation PBI_QueryOrder = ["dim_date","dim_hour","dim_month","dim_payment_type","dim_rate_code","dim_time","dim_vendor","dim_zone","olap_daily_kpi","olap_event_activity","olap_hourly_revenue","olap_monthly_route_kpi","olap_monthly_zone_kpi","olap_passenger_profile","olap_source_file_coverage","olap_source_month_audit","Pickup Zone","Dropoff Zone","Server","Database","ReportingSchema","Publication","Refresh","Route"]
+
+ref table dim_date
+ref table dim_hour
+ref table dim_month
+ref table dim_payment_type
+ref table dim_rate_code
+ref table dim_time
+ref table dim_vendor
+ref table dim_zone
+ref table olap_daily_kpi
+ref table olap_event_activity
+ref table olap_hourly_revenue
+ref table olap_monthly_route_kpi
+ref table olap_monthly_zone_kpi
+ref table olap_passenger_profile
+ref table olap_source_file_coverage
+ref table olap_source_month_audit
+ref table 'Pickup Zone'
+ref table 'Dropoff Zone'
+ref table Calendar
+ref table 'KPI Measures'
+ref table 'Period A'
+ref table 'Period B'
+ref table 'Top N'
+ref table Publication
+ref table Refresh
+ref table Route
+
+ref cultureInfo en-US
+

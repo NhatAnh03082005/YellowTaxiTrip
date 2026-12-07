@@ -1,0 +1,89 @@
+table olap_source_file_coverage
+	lineageTag: 79d97cf2-53b1-440f-8871-e36e2e2efe0d
+
+	column file_version_id
+		dataType: int64
+		lineageTag: 83743f40-73b6-4a3f-b1c6-3bebdb76a9be
+		summarizeBy: none
+		sourceColumn: file_version_id
+
+	column source_file
+		dataType: string
+		lineageTag: 16db532a-9305-4168-922e-12d4f9abc1a5
+		summarizeBy: none
+		sourceColumn: source_file
+
+	column source_year_month
+		dataType: string
+		lineageTag: 22b0e3c1-0739-4fac-8912-d8e06bb796a8
+		summarizeBy: none
+		sourceColumn: source_year_month
+
+	column source_file_sha256
+		dataType: string
+		lineageTag: edcc6cc4-43b9-4e5f-8328-d3ab24780c87
+		summarizeBy: none
+		sourceColumn: source_file_sha256
+
+	column fact_trip_count
+		dataType: int64
+		lineageTag: 4288ff27-b3b8-483c-81bf-5c9c35c930e0
+		summarizeBy: none
+		sourceColumn: fact_trip_count
+
+	column pickup_in_period_trip_count
+		dataType: int64
+		lineageTag: 9b86fdff-8856-4daf-9ab6-2612b70fb7ed
+		summarizeBy: none
+		sourceColumn: pickup_in_period_trip_count
+
+	column pickup_outside_period_trip_count
+		dataType: int64
+		lineageTag: 71d1de2c-91ac-4fda-9c4f-194856e6487b
+		summarizeBy: none
+		sourceColumn: pickup_outside_period_trip_count
+
+	column dropoff_in_period_trip_count
+		dataType: int64
+		lineageTag: 24f0ec53-f462-44de-8741-70ea7a7ad3ef
+		summarizeBy: none
+		sourceColumn: dropoff_in_period_trip_count
+
+	column dropoff_outside_period_trip_count
+		dataType: int64
+		lineageTag: fcd822aa-be86-4369-a99b-d0141f501c3e
+		summarizeBy: none
+		sourceColumn: dropoff_outside_period_trip_count
+
+	column fare_amount_sum
+		dataType: double
+		lineageTag: 85792db3-100a-48f0-8340-96abc23f8d77
+		summarizeBy: none
+		sourceColumn: fare_amount_sum
+
+	column tip_amount_sum
+		dataType: double
+		lineageTag: a17f7724-40f6-4d78-abf9-50ba79de2724
+		summarizeBy: none
+		sourceColumn: tip_amount_sum
+
+	column total_amount_sum
+		dataType: double
+		lineageTag: a9b8114c-7af1-4b19-84dc-72da1865a06e
+		summarizeBy: none
+		sourceColumn: total_amount_sum
+
+	column total_revenue
+		dataType: double
+		lineageTag: 92bc8fb0-42b9-4bac-bcef-3a721b44e86e
+		summarizeBy: none
+		sourceColumn: total_revenue
+
+	partition olap_source_file_coverage = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(Server, Database, [CreateNavigationProperties=false]),
+				    Data = Source{[Schema=ReportingSchema,Item="olap_source_file_coverage"]}[Data]
+				in Data
+

@@ -1,0 +1,53 @@
+table 'Dropoff Zone'
+	lineageTag: 3808ebf9-7a3c-4a26-8b15-5d808f19d00d
+
+	column zone_key
+		dataType: int64
+		lineageTag: 9370f9b6-a6bc-49c0-af4a-7b0590f521c3
+		summarizeBy: none
+		sourceColumn: zone_key
+
+	column location_id
+		dataType: int64
+		lineageTag: e6bccad8-bca0-49bc-9c73-fc3c488c23f2
+		summarizeBy: none
+		sourceColumn: location_id
+
+	column borough
+		dataType: string
+		lineageTag: 37cdcf6d-6796-48d0-a81f-5bcf43bcf4f0
+		summarizeBy: none
+		sourceColumn: borough
+
+	column zone_name
+		dataType: string
+		lineageTag: 5051f1e8-e68e-4e9e-a7a2-6f05a2bac6dd
+		summarizeBy: none
+		sourceColumn: zone_name
+
+	column service_zone
+		dataType: string
+		lineageTag: b3c8f4ad-d69e-4d43-a3f8-d32dbdec9bfc
+		summarizeBy: none
+		sourceColumn: service_zone
+
+	column is_technical_member
+		dataType: boolean
+		lineageTag: f5d860b6-9e9e-4830-b221-712c06095800
+		summarizeBy: none
+		sourceColumn: is_technical_member
+
+	column member_type
+		dataType: string
+		lineageTag: fcb82506-95d0-46bc-aa36-0833412741c5
+		summarizeBy: none
+		sourceColumn: member_type
+
+	partition 'Dropoff Zone' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(Server, Database, [CreateNavigationProperties=false]),
+				    Data = Source{[Schema=ReportingSchema,Item="dim_zone"]}[Data]
+				in Data
+

@@ -1,0 +1,287 @@
+table olap_monthly_zone_kpi
+	lineageTag: 2f88d377-17bd-4914-a9a6-6722ea312386
+
+	column pickup_month_key
+		dataType: int64
+		lineageTag: d4bbd713-218d-4106-a658-618d809bdd9c
+		summarizeBy: none
+		sourceColumn: pickup_month_key
+
+	column pickup_zone_key
+		dataType: int64
+		lineageTag: 05087d0a-9f8c-4300-a6e8-936c3a5062cd
+		summarizeBy: none
+		sourceColumn: pickup_zone_key
+
+	column vendor_key
+		dataType: int64
+		lineageTag: 3cfec172-80b4-4548-a31c-199e5a89b323
+		summarizeBy: none
+		sourceColumn: vendor_key
+
+	column payment_type_key
+		dataType: int64
+		lineageTag: 9a199799-2a4f-43df-b81b-46e565d77de4
+		summarizeBy: none
+		sourceColumn: payment_type_key
+
+	column rate_code_key
+		dataType: int64
+		lineageTag: 3d855da0-fad9-4768-8446-a735ecabb6a4
+		summarizeBy: none
+		sourceColumn: rate_code_key
+
+	column trip_count
+		dataType: int64
+		lineageTag: 7220ae47-c7bc-414a-88ba-6198f1b76ef6
+		summarizeBy: none
+		sourceColumn: trip_count
+
+	column passenger_count
+		dataType: int64
+		lineageTag: c6667da1-3b15-4429-8698-ecd3ad0b34c8
+		summarizeBy: none
+		sourceColumn: passenger_count
+
+	column passenger_eligible_trip_count
+		dataType: int64
+		lineageTag: 0249e152-06b7-4f4e-86d6-353c6967dc53
+		summarizeBy: none
+		sourceColumn: passenger_eligible_trip_count
+
+	column total_revenue
+		dataType: double
+		lineageTag: a89486eb-d355-4e6e-80e5-f064ce4c3793
+		summarizeBy: none
+		sourceColumn: total_revenue
+
+	column revenue_eligible_trip_count
+		dataType: int64
+		lineageTag: 44d458a0-cb28-4e7d-a779-9e396b7cab5a
+		summarizeBy: none
+		sourceColumn: revenue_eligible_trip_count
+
+	column recorded_tip_amount
+		dataType: double
+		lineageTag: 78aa8be6-20c4-496c-91f9-21232c7c1660
+		summarizeBy: none
+		sourceColumn: recorded_tip_amount
+
+	column eligible_fare_amount
+		dataType: double
+		lineageTag: 5fd87220-8709-4f48-b327-02bb9f85339e
+		summarizeBy: none
+		sourceColumn: eligible_fare_amount
+
+	column tip_eligible_trip_count
+		dataType: int64
+		lineageTag: 7e11a56a-6fed-42a0-a26f-6fa5f8c9dc95
+		summarizeBy: none
+		sourceColumn: tip_eligible_trip_count
+
+	column speed_distance_miles
+		dataType: double
+		lineageTag: ea4cec18-24a4-4fae-b327-8d7fd7571109
+		summarizeBy: none
+		sourceColumn: speed_distance_miles
+
+	column speed_duration_seconds
+		dataType: int64
+		lineageTag: e8c69ab3-4894-49c7-9d5c-6bf322f0257e
+		summarizeBy: none
+		sourceColumn: speed_duration_seconds
+
+	column speed_eligible_trip_count
+		dataType: int64
+		lineageTag: f3ecddd0-baf2-489f-8e19-990725490437
+		summarizeBy: none
+		sourceColumn: speed_eligible_trip_count
+
+	column duration_seconds_sum
+		dataType: int64
+		lineageTag: 854de63c-6e36-4e39-908a-f37817aa8854
+		summarizeBy: none
+		sourceColumn: duration_seconds_sum
+
+	column duration_eligible_trip_count
+		dataType: int64
+		lineageTag: ad1aa519-535d-43fd-806a-ec955ebd3b98
+		summarizeBy: none
+		sourceColumn: duration_eligible_trip_count
+
+	column trip_distance_miles_sum
+		dataType: double
+		lineageTag: 85e9716f-204c-440a-8933-63ce9d2624bd
+		summarizeBy: none
+		sourceColumn: trip_distance_miles_sum
+
+	column trip_distance_observed_count
+		dataType: int64
+		lineageTag: ee879f42-db15-46bc-8bfc-f0f24eff99ba
+		summarizeBy: none
+		sourceColumn: trip_distance_observed_count
+
+	column fare_amount_sum
+		dataType: double
+		lineageTag: 203b0825-56c8-4649-ab13-99a2dc58b2f7
+		summarizeBy: none
+		sourceColumn: fare_amount_sum
+
+	column fare_amount_observed_count
+		dataType: int64
+		lineageTag: 341c819e-39a1-4445-bab1-40b98a617dbb
+		summarizeBy: none
+		sourceColumn: fare_amount_observed_count
+
+	column extra_sum
+		dataType: double
+		lineageTag: a7f228fc-f53b-424b-8712-617c46f41685
+		summarizeBy: none
+		sourceColumn: extra_sum
+
+	column extra_observed_count
+		dataType: int64
+		lineageTag: eaf3ad95-c9e1-4991-8449-6aeeabbf309c
+		summarizeBy: none
+		sourceColumn: extra_observed_count
+
+	column mta_tax_sum
+		dataType: double
+		lineageTag: 60695db1-fb29-4657-b19f-1b58229a853b
+		summarizeBy: none
+		sourceColumn: mta_tax_sum
+
+	column mta_tax_observed_count
+		dataType: int64
+		lineageTag: 65b0642f-d5e0-4dd2-b23f-da47d961dd2a
+		summarizeBy: none
+		sourceColumn: mta_tax_observed_count
+
+	column tip_amount_sum
+		dataType: double
+		lineageTag: bff0281e-fb3c-4b38-bb15-234092a6d763
+		summarizeBy: none
+		sourceColumn: tip_amount_sum
+
+	column tip_amount_observed_count
+		dataType: int64
+		lineageTag: 7b27d531-ea70-49e3-8932-e294497f7cdb
+		summarizeBy: none
+		sourceColumn: tip_amount_observed_count
+
+	column tolls_amount_sum
+		dataType: double
+		lineageTag: e44f6adf-9c51-4739-a753-d9283bfc7800
+		summarizeBy: none
+		sourceColumn: tolls_amount_sum
+
+	column tolls_amount_observed_count
+		dataType: int64
+		lineageTag: f860feb1-94c6-488e-b34a-0e55a63de65a
+		summarizeBy: none
+		sourceColumn: tolls_amount_observed_count
+
+	column improvement_surcharge_sum
+		dataType: double
+		lineageTag: 1dc680bd-093a-48f6-8470-cbd9210cb817
+		summarizeBy: none
+		sourceColumn: improvement_surcharge_sum
+
+	column improvement_surcharge_observed_count
+		dataType: int64
+		lineageTag: 74231224-ce49-4e73-96e8-6545e79616db
+		summarizeBy: none
+		sourceColumn: improvement_surcharge_observed_count
+
+	column total_amount_sum
+		dataType: double
+		lineageTag: 836fca3e-b534-4fe5-8f3d-bfb9e172be52
+		summarizeBy: none
+		sourceColumn: total_amount_sum
+
+	column total_amount_observed_count
+		dataType: int64
+		lineageTag: bd3fd4e3-7742-427a-9d50-563c1b37040e
+		summarizeBy: none
+		sourceColumn: total_amount_observed_count
+
+	column congestion_surcharge_sum
+		dataType: double
+		lineageTag: bc56f51a-d7da-4939-b45e-4af0a7fc2e95
+		summarizeBy: none
+		sourceColumn: congestion_surcharge_sum
+
+	column congestion_surcharge_observed_count
+		dataType: int64
+		lineageTag: 41110c4b-d792-4517-a848-2486d8650e16
+		summarizeBy: none
+		sourceColumn: congestion_surcharge_observed_count
+
+	column airport_fee_sum
+		dataType: double
+		lineageTag: 7cbd8760-5181-478d-a5db-a0921ff16cda
+		summarizeBy: none
+		sourceColumn: airport_fee_sum
+
+	column airport_fee_observed_count
+		dataType: int64
+		lineageTag: 13a9b934-8123-463a-90e0-6c9fd06042a3
+		summarizeBy: none
+		sourceColumn: airport_fee_observed_count
+
+	column cbd_congestion_fee_sum
+		dataType: double
+		lineageTag: 3ec2a557-fb75-4fc2-b0d4-5f750811ddbf
+		summarizeBy: none
+		sourceColumn: cbd_congestion_fee_sum
+
+	column cbd_congestion_fee_observed_count
+		dataType: int64
+		lineageTag: 99447429-8411-4608-b251-b388f48047bc
+		summarizeBy: none
+		sourceColumn: cbd_congestion_fee_observed_count
+
+	column calculated_total_amount_sum
+		dataType: double
+		lineageTag: 47b734ab-59c7-4cfb-8eec-14844f513c36
+		summarizeBy: none
+		sourceColumn: calculated_total_amount_sum
+
+	column calculated_total_amount_observed_count
+		dataType: int64
+		lineageTag: 53e631fa-1c5a-4f35-843d-8c76968a0aef
+		summarizeBy: none
+		sourceColumn: calculated_total_amount_observed_count
+
+	column component_difference_sum
+		dataType: double
+		lineageTag: d4195fce-cba5-4d71-9117-9863675be29b
+		summarizeBy: none
+		sourceColumn: component_difference_sum
+
+	column component_reconcilable_trip_count
+		dataType: int64
+		lineageTag: 0d896907-ae82-4a2a-bad1-6b4a47523c27
+		summarizeBy: none
+		sourceColumn: component_reconcilable_trip_count
+
+	column component_warning_trip_count
+		dataType: int64
+		lineageTag: 646f7247-14d0-468b-9895-4f56d0a67975
+		summarizeBy: none
+		sourceColumn: component_warning_trip_count
+
+	column warning_trip_count
+		dataType: int64
+		lineageTag: 02aa3f7f-d7e5-4ed9-bb47-1c6c7fea6fc0
+		summarizeBy: none
+		sourceColumn: warning_trip_count
+
+	partition olap_monthly_zone_kpi = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(Server, Database, [CreateNavigationProperties=false]),
+				    Data = Source{[Schema=ReportingSchema,Item="olap_monthly_zone_kpi"]}[Data]
+				in Data
+

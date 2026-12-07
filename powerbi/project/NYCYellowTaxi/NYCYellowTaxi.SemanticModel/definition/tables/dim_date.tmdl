@@ -1,0 +1,68 @@
+table dim_date
+	lineageTag: 66c72d76-5dd5-43d6-88c2-924fe8d5845a
+
+	column date_key
+		dataType: int64
+		lineageTag: 9b4dca08-d346-435b-a5f0-2c5d2c46b76c
+		summarizeBy: none
+		sourceColumn: date_key
+
+	column full_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 68f7151e-409e-46e6-9fca-5fbb95151022
+		summarizeBy: none
+		sourceColumn: full_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column calendar_year
+		dataType: int64
+		lineageTag: 88144fe9-5779-49f1-9b56-272b50405d13
+		summarizeBy: none
+		sourceColumn: calendar_year
+
+	column calendar_quarter
+		dataType: int64
+		lineageTag: 68bf3189-61d7-47ec-a5e5-683b1f5fea55
+		summarizeBy: none
+		sourceColumn: calendar_quarter
+
+	column calendar_month
+		dataType: int64
+		lineageTag: ab123ae2-1167-4f52-9339-7ce085fbef92
+		summarizeBy: none
+		sourceColumn: calendar_month
+
+	column day_of_month
+		dataType: int64
+		lineageTag: f1b408cc-1bb7-4517-949d-a05a4a495382
+		summarizeBy: none
+		sourceColumn: day_of_month
+
+	column iso_day_of_week
+		dataType: int64
+		lineageTag: 0a35dba7-6b9a-4a03-af0a-d4ab920705ca
+		summarizeBy: none
+		sourceColumn: iso_day_of_week
+
+	column is_technical_member
+		dataType: boolean
+		lineageTag: 18cee37e-9fa4-479b-aee3-8b3f797aa342
+		summarizeBy: none
+		sourceColumn: is_technical_member
+
+	column member_type
+		dataType: string
+		lineageTag: ab1f86e4-a7a2-4158-adab-34c5b4b19be8
+		summarizeBy: none
+		sourceColumn: member_type
+
+	partition dim_date = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(Server, Database, [CreateNavigationProperties=false]),
+				    Data = Source{[Schema=ReportingSchema,Item="dim_date"]}[Data]
+				in Data
+

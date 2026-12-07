@@ -1,0 +1,19 @@
+table 'Period B'
+	lineageTag: 65e88777-ba97-4369-a7a5-6759a6093755
+
+	column 'Month Start'
+		dataType: dateTime
+		lineageTag: b01b9d43-372d-4b64-95d8-abf1f8815dc7
+		summarizeBy: none
+		sourceColumn: [Month Start]
+
+	column Month
+		dataType: string
+		lineageTag: 1421dc8a-4beb-45ba-a2bc-9c22756d8d86
+		summarizeBy: none
+		sourceColumn: [Month]
+
+	partition 'Period B' = calculated
+		mode: import
+		source = SELECTCOLUMNS(FILTER(CALENDAR(DATE(2024,1,1),DATE(2025,12,31)),DAY([Date])=1),"Month Start",[Date],"Month",FORMAT([Date],"yyyy-MM"))
+

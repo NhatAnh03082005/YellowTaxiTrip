@@ -1,0 +1,64 @@
+table dim_time
+	lineageTag: be85c885-f266-45a4-9808-0c9eda72c2cc
+
+	column time_key
+		dataType: int64
+		lineageTag: 7bf45b19-1f13-4f30-bafc-08e2d66d76b5
+		summarizeBy: none
+		sourceColumn: time_key
+
+	column time_of_day
+		dataType: dateTime
+		formatString: Long Time
+		lineageTag: 15d2ec72-8b50-4661-a21f-db2158f0418e
+		summarizeBy: none
+		sourceColumn: time_of_day
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Time
+
+	column hour_of_day
+		dataType: int64
+		lineageTag: 3065e7f8-37aa-4353-891c-5142bef9e6ef
+		summarizeBy: none
+		sourceColumn: hour_of_day
+
+	column minute_of_hour
+		dataType: int64
+		lineageTag: 94b614e7-f397-4862-a35e-d43890c14085
+		summarizeBy: none
+		sourceColumn: minute_of_hour
+
+	column minute_of_day
+		dataType: int64
+		lineageTag: d616dce1-09bd-4986-87c3-cdc1a662d754
+		summarizeBy: none
+		sourceColumn: minute_of_day
+
+	column time_band
+		dataType: string
+		lineageTag: dae45ef5-84b1-4598-a3be-3ab1fdb41b9f
+		summarizeBy: none
+		sourceColumn: time_band
+
+	column is_technical_member
+		dataType: boolean
+		lineageTag: 68528473-bf02-4a80-97b7-f4d99bdf799f
+		summarizeBy: none
+		sourceColumn: is_technical_member
+
+	column member_type
+		dataType: string
+		lineageTag: 967ac29b-162a-46d3-a641-ce2010a5e58a
+		summarizeBy: none
+		sourceColumn: member_type
+
+	partition dim_time = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(Server, Database, [CreateNavigationProperties=false]),
+				    Data = Source{[Schema=ReportingSchema,Item="dim_time"]}[Data]
+				in Data
+

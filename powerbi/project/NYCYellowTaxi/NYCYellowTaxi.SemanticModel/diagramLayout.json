@@ -1,0 +1,334 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 2381.24466132001,
+            "y": 547.82177374502453
+          },
+          "nodeIndex": "KPI Measures",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 339.85110512102472,
+            "y": 210.35653916310889
+          },
+          "nodeIndex": "Calendar",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 624.24374573346267,
+            "y": 600.56486991086331
+          },
+          "nodeIndex": "dim_date",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 335.70957702137861,
+            "y": 689.88809386649007
+          },
+          "nodeIndex": "dim_hour",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2092.2348475025374,
+            "y": 280.05519240159924
+          },
+          "nodeIndex": "dim_month",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1457.3682962217963,
+            "y": 32.931003593859714
+          },
+          "nodeIndex": "dim_payment_type",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1803.0392957274537,
+            "y": 305.78267289074006
+          },
+          "nodeIndex": "dim_rate_code",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2665.24466132001,
+            "y": 561.82177374502453
+          },
+          "nodeIndex": "dim_time",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1167.2510955480971,
+            "y": 218.00627082518986
+          },
+          "nodeIndex": "dim_vendor",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 135.84066269088362,
+            "y": 1097.6435474900491
+          },
+          "nodeIndex": "dim_zone",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1894.925488113176,
+            "y": 918.41807435618648
+          },
+          "nodeIndex": "Dropoff Zone",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 548.35863618351368
+          },
+          "nodeIndex": "olap_daily_kpi",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 425.78945182508494,
+            "y": 952.78695960130415
+          },
+          "nodeIndex": "olap_event_activity",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 877.24023049991717,
+            "y": 297.82507250669482
+          },
+          "nodeIndex": "olap_hourly_revenue",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1748.1112395492955,
+            "y": 561.64856412354538
+          },
+          "nodeIndex": "olap_monthly_route_kpi",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1746.4522335255492,
+            "y": -50
+          },
+          "nodeIndex": "olap_monthly_zone_kpi",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2147.2446613200095,
+            "y": 560.150099872574
+          },
+          "nodeIndex": "olap_passenger_profile",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2949.24466132001,
+            "y": 547.82177374502453
+          },
+          "nodeIndex": "olap_source_file_coverage",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3233.24466132001,
+            "y": 573.82177374502453
+          },
+          "nodeIndex": "olap_source_month_audit",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1460.1154722126998,
+            "y": 652.58730372909076
+          },
+          "nodeIndex": "Pickup Zone",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3467.24466132001,
+            "y": 633.82177374502453
+          },
+          "nodeIndex": "Period A",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3751.24466132001,
+            "y": 633.82177374502453
+          },
+          "nodeIndex": "Period B",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 4035.24466132001,
+            "y": 621.82177374502453
+          },
+          "nodeIndex": "Publication",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 4319.24466132001,
+            "y": 645.82177374502453
+          },
+          "nodeIndex": "Refresh",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 4603.24466132001,
+            "y": 609.82177374502453
+          },
+          "nodeIndex": "Route",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 4887.24466132001,
+            "y": 597.82177374502453
+          },
+          "nodeIndex": "Top N",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

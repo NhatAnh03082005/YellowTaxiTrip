@@ -1,0 +1,59 @@
+table olap_source_month_audit
+	lineageTag: f7e3f835-b013-4f19-902e-421bf773796d
+
+	column file_version_id
+		dataType: int64
+		lineageTag: 5c167ba3-f8ba-4991-a614-3957d7559962
+		summarizeBy: none
+		sourceColumn: file_version_id
+
+	column pickup_month
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 267021bb-0921-4d24-a5cc-cc732dec1f78
+		summarizeBy: none
+		sourceColumn: pickup_month
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column dropoff_month
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: be4987ba-d02b-4106-95d0-b72bd7f30887
+		summarizeBy: none
+		sourceColumn: dropoff_month
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column pickup_in_period
+		dataType: boolean
+		lineageTag: c0c4f4ca-7f85-4032-bf6a-bfaa822d0840
+		summarizeBy: none
+		sourceColumn: pickup_in_period
+
+	column dropoff_in_period
+		dataType: boolean
+		lineageTag: 7311f266-8a1b-4c6e-ae01-ab4c61b2d0d1
+		summarizeBy: none
+		sourceColumn: dropoff_in_period
+
+	column trip_count
+		dataType: int64
+		lineageTag: 8c3b0f53-307b-4140-af74-4afc7c9639af
+		summarizeBy: none
+		sourceColumn: trip_count
+
+	column total_revenue
+		dataType: double
+		lineageTag: e92febb7-5aa5-45db-87fc-029f65030272
+		summarizeBy: none
+		sourceColumn: total_revenue
+
+	partition olap_source_month_audit = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(Server, Database, [CreateNavigationProperties=false]),
+				    Data = Source{[Schema=ReportingSchema,Item="olap_source_month_audit"]}[Data]
+				in Data
+

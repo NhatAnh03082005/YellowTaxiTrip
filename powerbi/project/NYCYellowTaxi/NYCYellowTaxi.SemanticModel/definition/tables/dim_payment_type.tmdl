@@ -1,0 +1,41 @@
+table dim_payment_type
+	lineageTag: 21ce3b78-310e-4f8e-8799-9b028466c4c0
+
+	column payment_type_key
+		dataType: int64
+		lineageTag: af7aefe4-84b6-4c9e-b4b4-81372a1b0c31
+		summarizeBy: none
+		sourceColumn: payment_type_key
+
+	column payment_type_id
+		dataType: int64
+		lineageTag: 57ae121b-767b-472c-99eb-5f2592fd6919
+		summarizeBy: none
+		sourceColumn: payment_type_id
+
+	column payment_type_name
+		dataType: string
+		lineageTag: 8631578f-20dd-42bf-82a5-8df6ee0d9f21
+		summarizeBy: none
+		sourceColumn: payment_type_name
+
+	column is_technical_member
+		dataType: boolean
+		lineageTag: a2dd7dbe-9d92-4dd1-9a6a-0f587b2b45a8
+		summarizeBy: none
+		sourceColumn: is_technical_member
+
+	column member_type
+		dataType: string
+		lineageTag: f7aef91f-6c6d-418a-a04d-2e07568795f7
+		summarizeBy: none
+		sourceColumn: member_type
+
+	partition dim_payment_type = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(Server, Database, [CreateNavigationProperties=false]),
+				    Data = Source{[Schema=ReportingSchema,Item="dim_payment_type"]}[Data]
+				in Data
+

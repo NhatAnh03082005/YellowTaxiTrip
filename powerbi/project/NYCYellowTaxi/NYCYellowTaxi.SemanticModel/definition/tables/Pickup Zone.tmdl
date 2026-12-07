@@ -1,0 +1,53 @@
+table 'Pickup Zone'
+	lineageTag: dec9082f-4a5f-426d-9e75-e70a52e5371f
+
+	column zone_key
+		dataType: int64
+		lineageTag: fa4eafe0-81ea-42e1-8f8d-d5d1a426db6b
+		summarizeBy: none
+		sourceColumn: zone_key
+
+	column location_id
+		dataType: int64
+		lineageTag: 7148476a-71e2-4242-a907-18d4a1c328d8
+		summarizeBy: none
+		sourceColumn: location_id
+
+	column borough
+		dataType: string
+		lineageTag: dbea8ff4-8dff-4552-ab6f-20d574f05c58
+		summarizeBy: none
+		sourceColumn: borough
+
+	column zone_name
+		dataType: string
+		lineageTag: b6ed7207-129e-4263-91dd-aaf92755483f
+		summarizeBy: none
+		sourceColumn: zone_name
+
+	column service_zone
+		dataType: string
+		lineageTag: ab199b74-48b9-47ef-a712-0f238c2323c4
+		summarizeBy: none
+		sourceColumn: service_zone
+
+	column is_technical_member
+		dataType: boolean
+		lineageTag: 492edbd9-5559-4d73-b0dd-d13ce1a38b6f
+		summarizeBy: none
+		sourceColumn: is_technical_member
+
+	column member_type
+		dataType: string
+		lineageTag: c0b81dde-29a5-44e9-9aab-7a5ed0719f59
+		summarizeBy: none
+		sourceColumn: member_type
+
+	partition 'Pickup Zone' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(Server, Database, [CreateNavigationProperties=false]),
+				    Data = Source{[Schema=ReportingSchema,Item="dim_zone"]}[Data]
+				in Data
+

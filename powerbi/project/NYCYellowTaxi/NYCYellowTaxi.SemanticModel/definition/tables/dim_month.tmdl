@@ -1,0 +1,50 @@
+table dim_month
+	lineageTag: d640bbe4-8f70-4b56-a114-8fdaf7d92d57
+
+	column month_key
+		dataType: int64
+		lineageTag: dcb7b96f-0cc7-4f96-b775-449339b41e3e
+		summarizeBy: none
+		sourceColumn: month_key
+
+	column month_start
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 989156ea-a67d-47d2-8fca-47e0809e4afb
+		summarizeBy: none
+		sourceColumn: month_start
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column calendar_year
+		dataType: int64
+		lineageTag: 79efcffc-9b92-4d9e-bb65-2e388241101b
+		summarizeBy: none
+		sourceColumn: calendar_year
+
+	column calendar_month
+		dataType: int64
+		lineageTag: afdb52f9-607f-42c8-8802-ab99e641f263
+		summarizeBy: none
+		sourceColumn: calendar_month
+
+	column month_label
+		dataType: string
+		lineageTag: 37612f97-d670-4394-b7de-e5921d4bd0fa
+		summarizeBy: none
+		sourceColumn: month_label
+
+	column days_in_month
+		dataType: int64
+		lineageTag: 4efaf507-dcd6-4da4-97ee-40391f93731c
+		summarizeBy: none
+		sourceColumn: days_in_month
+
+	partition dim_month = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(Server, Database, [CreateNavigationProperties=false]),
+				    Data = Source{[Schema=ReportingSchema,Item="dim_month"]}[Data]
+				in Data
+
