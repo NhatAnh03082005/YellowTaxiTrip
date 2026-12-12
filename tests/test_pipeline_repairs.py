@@ -14,6 +14,28 @@ sys.path.insert(0, str(ROOT / 'mage_project'))
 
 
 class PipelineRepairOffline(unittest.TestCase):
+    def test_catalog_errors_fail_discovery_and_its_owned_batch(self):
+        discovery = importlib.import_module('transformers.discover_source_files')
+        with tempfile.TemporaryDirectory() as directory:
+            missing = Path(directory) / 'missing.csv'
+            malformed = Path(directory) / 'malformed.csv'
+            malformed.write_text('file_name\nfixture.parquet\n', encoding='utf-8')
+            for catalog, error in ((missing, FileNotFoundError), (malformed, ValueError)):
+                with self.subTest(catalog=catalog.name), \
+                     patch.object(discovery, 'execute') as execute, \
+                     patch.object(discovery, 'fetch_one') as discover_file:
+                    with self.assertRaises(error):
+                        discovery.discover_source_files(
+                            {'batch_id': 42}, catalog_path=catalog,
+                            source_year_month_from='2024-06', source_year_month_to='2024-06',
+                        )
+                    discover_file.assert_not_called()
+                    self.assertEqual(execute.call_count, 2)
+                    self.assertIn('control.start_step', execute.call_args_list[0].args[0])
+                    self.assertIn("'DISCOVERY', 'FAILED'", execute.call_args.args[0])
+                    self.assertIn("'DISCOVERY_FAILED'", execute.call_args.args[0])
+                    self.assertEqual(execute.call_args.args[1]['batch_id'], 42)
+
     def test_failure_before_ingestion_return_uses_durable_child(self):
         runner = load_runner()
         options = SimpleNamespace(continue_run=None, replay_file_version=None, replay_requested_by=None,
@@ -111,6 +133,19 @@ class PipelineRepairOffline(unittest.TestCase):
         with patch.object(block, 'execute') as execute, self.assertRaises(ValueError):
             block.filter_incremental({'batch_id': 42, 'files': []})
         execute.assert_not_called()
+
+    def test_rejected_noop_closes_the_running_attempt_as_failed(self):
+        block = importlib.import_module('transformers.filter_incremental')
+        context = {'batch_id': 42, 'files': [{'action': 'SKIP_ALREADY_PROCESSED'}]}
+        for reason in ('reconciliation history missing', 'prior cleanup incomplete'):
+            with self.subTest(reason=reason), patch.object(
+                block, 'execute', side_effect=[RuntimeError(reason), None]
+            ) as execute:
+                with self.assertRaisesRegex(RuntimeError, reason):
+                    block.filter_incremental(context)
+                self.assertIn('close_verified_noop', execute.call_args_list[0].args[0])
+                self.assertIn("'NOOP_VALIDATION_FAILED'", execute.call_args.args[0])
+                self.assertEqual(execute.call_args.args[1], {'batch': 42, 'error': reason})
 
 
 if __name__ == '__main__':

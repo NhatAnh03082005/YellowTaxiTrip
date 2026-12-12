@@ -351,12 +351,14 @@ def run_downstream(batch_id: int) -> dict:
                   f.file_version_id, f.source_file_sha256
            FROM control.etl_batch b
            LEFT JOIN control.etl_replacement r USING (batch_id)
-           LEFT JOIN control.etl_file f USING (batch_id)
+           LEFT JOIN control.etl_file f ON f.batch_id=b.batch_id AND f.file_status='STAGED'
            WHERE b.batch_id = %(batch)s;''',
         {'batch': batch_id}, fetch=True,
     )
     if not state:
         raise RuntimeError('Batch {} does not exist'.format(batch_id))
+    if len(state) != 1:
+        raise RuntimeError('Batch {} has more than one staged file'.format(batch_id))
     replacement = state[0].get('replacement', False)
     if state[0]['status'] == 'SUCCESS':
         return {'batch_id': batch_id, 'already_committed': True}
@@ -809,6 +811,38 @@ def create_backfill_run(months: list[str]) -> int:
         fetch=True,
     )
     return int(rows[0]['backfill_run_id'])
+
+
+def bind_mage_approved_replacement(batch_id: int) -> None:
+    """Apply the host controller's approval gate before a native Mage DDS run."""
+    rows = execute('''
+        SELECT b.status,r.batch_id IS NOT NULL AS replacement,f.etl_file_id,
+               f.source_file AS file_name,f.file_version_id,f.source_file_sha256
+        FROM control.etl_batch b JOIN control.etl_file f USING(batch_id)
+        LEFT JOIN control.etl_replacement r USING(batch_id)
+        WHERE b.batch_id=%(batch)s AND f.file_status='STAGED';
+    ''', {'batch': batch_id}, fetch=True)
+    if len(rows) != 1 or rows[0]['status'] not in ('STAGED','FAILED','DBT_RUNNING','RECONCILING','SUCCESS'):
+        raise RuntimeError('Mage downstream requires exactly one immutable STAGED file')
+    row = rows[0]
+    if row['status'] == 'SUCCESS' or row['replacement']:
+        return
+    context = {'batch_id': batch_id, 'files': [row]}
+    require_safe_file_version(context)
+    approval = context.get('replacement_approval_file_id')
+    if approval is None:
+        return
+    if row['status'] != 'STAGED':
+        raise RuntimeError('Approved replacement binding requires its STAGED attempt; use the reviewed controller recovery')
+    try:
+        execute('SELECT control.bind_approved_replacement(%(batch)s,%(approval)s);',
+                {'batch': batch_id, 'approval': approval})
+    except Exception as exception:
+        execute('''SELECT control.fail_batch(%(batch)s,'DOWNSTREAM_FAILED',%(error)s)
+                   WHERE EXISTS (SELECT 1 FROM control.etl_batch
+                                 WHERE batch_id=%(batch)s AND status='STAGED');''',
+                {'batch': batch_id, 'error': str(exception)[:2000]})
+        raise
 
 
 def ensure_single_batch_backfill_tracking(batch_id: int) -> int:

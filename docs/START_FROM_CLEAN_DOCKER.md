@@ -79,7 +79,9 @@ source_year_month_from: 2024-01
 source_year_month_to: 2024-01
 ```
 
-Block cuối `run_dbt_and_cleanup` chỉ trả SUCCESS khi DDS, 15 tests, reconciliation, watermark và cleanup cùng đạt. Không bấm chạy tháng sau nếu block cuối lỗi; retry block lỗi hoặc xử lý đúng batch theo metadata.
+Block cuối `run_dbt_and_cleanup` trả `SUCCESS` khi DDS, 15 tests, reconciliation, watermark và cleanup cùng đạt. Lượt lặp đã được xác minh trả `SKIPPED` và giữ watermark. Nếu một block lỗi, xử lý batch theo metadata trước khi chuyển sang tháng sau.
+
+Catalog mặc định chứa các file 2024–2025, còn phạm vi mặc định của DAG là 05/2024. Với demo4, đặt hai cận bằng nhau rồi chạy lần lượt `2024-05`, `2024-06`, `2025-05` và `2025-06`. DAG kiểm file trong từng tháng; bộ điều khiển chạy nhiều tháng theo thứ tự. [Hướng dẫn chạy lại và phục hồi batch](etl_design/PIPELINE_REPAIR_HANDOVER.md)
 
 ## 6. Cấu hình PowerShell cho controller
 

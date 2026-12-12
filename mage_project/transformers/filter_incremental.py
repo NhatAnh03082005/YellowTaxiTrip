@@ -19,7 +19,15 @@ def filter_incremental(validation_context, *args, **kwargs):
     if not process_files:
         if not skipped or len(skipped) != len(validation_context['files']):
             raise ValueError('Empty or incomplete validation is not a legitimate no-op')
-        execute('SELECT control.close_verified_noop(%(batch)s);', {'batch': int(validation_context['batch_id'])})
+        batch_id = int(validation_context['batch_id'])
+        try:
+            execute('SELECT control.close_verified_noop(%(batch)s);', {'batch': batch_id})
+        except Exception as exception:
+            execute('''
+                SELECT control.fail_batch(%(batch)s, 'NOOP_VALIDATION_FAILED', %(error)s)
+                WHERE EXISTS (SELECT 1 FROM control.etl_batch WHERE batch_id=%(batch)s AND status='RUNNING');
+            ''', {'batch': batch_id, 'error': str(exception)[:2000]})
+            raise
         return {**validation_context, 'status': 'SKIPPED', 'files': [],
                 'process_file_count': 0, 'skipped_file_count': len(skipped),
                 'skipped_file': skipped[0], 'dds_committed': False, 'staging_cleaned': False}

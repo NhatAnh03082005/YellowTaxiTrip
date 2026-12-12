@@ -33,6 +33,7 @@ def run_dbt_and_cleanup(stage_result, *args, **kwargs):
     batch_id = int(stage_result['batch_id'])
     controller = _controller()
 
+    controller.bind_mage_approved_replacement(batch_id)
     backfill_run_id = controller.ensure_single_batch_backfill_tracking(batch_id)
     downstream = controller.run_downstream(batch_id)
     controller.clean_transient_storage(batch_id)

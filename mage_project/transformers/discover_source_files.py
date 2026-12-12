@@ -16,28 +16,30 @@ def discover_source_files(batch_context, *args, **kwargs):
     catalog_path = Path(kwargs.get(
         'catalog_path', '/home/src/data/catalog/yellow_taxi_2024_2025.csv'
     ))
-    catalog = pd.read_csv(catalog_path, dtype='string')
     month_from = kwargs.get('source_year_month_from', '2024-01')
     month_to = kwargs.get('source_year_month_to', '2025-12')
-    catalog = catalog[
-        (catalog['source_year_month'] >= month_from)
-        & (catalog['source_year_month'] <= month_to)
-    ].copy()
-    if catalog.empty:
-        raise ValueError('Catalog scope is empty: {}..{}'.format(month_from, month_to))
-    required = ['file_name','source_year_month','sha256','schema_fingerprint','schema_version',
-                'content_length','last_modified','local_path','source_url','validation_status']
-    if (any(key not in catalog.columns for key in required) or catalog[required].isna().any().any()
-            or (catalog[required].apply(lambda col: col.str.strip()) == '').any().any()
-            or not catalog['validation_status'].eq('VALIDATED').all()
-            or catalog['source_year_month'].duplicated().any() or catalog['file_name'].duplicated().any()):
-        raise ValueError('Incomplete, unvalidated or ambiguous catalog scope')
-    if set(catalog['source_year_month']) != {month_from} or month_from != month_to:
-        raise ValueError('Native ingestion requires exactly the requested source month')
-    expected_count = len(catalog)
     execute("SELECT control.start_step(%(batch_id)s, 'DISCOVERY');", {'batch_id': batch_id})
     selected_files = []
     try:
+        catalog = pd.read_csv(catalog_path, dtype='string')
+        required = ['file_name','source_year_month','sha256','schema_fingerprint','schema_version',
+                    'content_length','last_modified','local_path','source_url','validation_status']
+        if any(key not in catalog.columns for key in required):
+            raise ValueError('Incomplete catalog columns')
+        catalog = catalog[
+            (catalog['source_year_month'] >= month_from)
+            & (catalog['source_year_month'] <= month_to)
+        ].copy()
+        if catalog.empty:
+            raise ValueError('Catalog scope is empty: {}..{}'.format(month_from, month_to))
+        if (catalog[required].isna().any().any()
+                or (catalog[required].apply(lambda col: col.str.strip()) == '').any().any()
+                or not catalog['validation_status'].eq('VALIDATED').all()
+                or catalog['source_year_month'].duplicated().any() or catalog['file_name'].duplicated().any()):
+            raise ValueError('Incomplete, unvalidated or ambiguous catalog scope')
+        if set(catalog['source_year_month']) != {month_from} or month_from != month_to:
+            raise ValueError('Native ingestion requires exactly the requested source month')
+        expected_count = len(catalog)
         for record in catalog.to_dict(orient='records'):
             file_row = fetch_one(
                 """

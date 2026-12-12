@@ -215,7 +215,7 @@ type: python
 uuid: pl_yellow_taxi_ingestion
 variables:
   canonical_batch_size: 50000
-  catalog_path: /home/src/data/catalog/yellow_taxi_selected_2_months.csv
+  catalog_path: /home/src/data/catalog/yellow_taxi_2024_2025.csv
   prepare_mode: streaming
   run_type: BACKFILL
   source_batch_size: 50000

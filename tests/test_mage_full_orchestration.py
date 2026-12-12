@@ -41,6 +41,7 @@ class MageFullOrchestrationContract(unittest.TestCase):
         controller.run_downstream.return_value = {'totals': {'fact_rows': 10}}
         controller.finalize_single_batch_backfill.return_value = 9
         parent = MagicMock()
+        parent.attach_mock(controller.bind_mage_approved_replacement, 'bind_replacement')
         parent.attach_mock(controller.ensure_single_batch_backfill_tracking, 'track')
         parent.attach_mock(controller.run_downstream, 'downstream')
         parent.attach_mock(controller.clean_transient_storage, 'cleanup')
@@ -53,7 +54,7 @@ class MageFullOrchestrationContract(unittest.TestCase):
         self.assertEqual(result['reconciliation_totals'], {'fact_rows': 10})
         self.assertEqual(
             [item[0] for item in parent.mock_calls],
-            ['track', 'downstream', 'cleanup', 'finalize'],
+            ['bind_replacement', 'track', 'downstream', 'cleanup', 'finalize'],
         )
 
     def test_block_refuses_unverified_staging(self):

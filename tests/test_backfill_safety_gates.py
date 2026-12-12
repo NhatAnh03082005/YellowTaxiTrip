@@ -214,6 +214,40 @@ class BackfillSafetyGates(unittest.TestCase):
             runner.run_downstream(123)
 
         self.assertTrue(any('resume_failed_downstream' in sql for sql in calls))
+        self.assertIn("f.file_status='STAGED'", calls[0])
+
+    def test_downstream_refuses_ambiguous_staged_files_before_resume(self):
+        runner = load_runner()
+        staged = [
+            {'status': 'STAGED', 'file_version_id': 77},
+            {'status': 'STAGED', 'file_version_id': 78},
+        ]
+        with patch.object(runner, 'execute', return_value=staged) as execute:
+            with self.assertRaisesRegex(RuntimeError, 'more than one staged file'):
+                runner.run_downstream(123)
+        execute.assert_called_once()
+
+    def test_mage_binds_only_the_validated_replacement_approval(self):
+        runner = load_runner()
+        row = {'status': 'STAGED', 'replacement': False, 'file_version_id': 77}
+
+        def approved(context):
+            self.assertEqual(context['files'], [row])
+            context['replacement_approval_file_id'] = 33
+
+        with patch.object(runner, 'execute', side_effect=[[row], None]) as execute, \
+             patch.object(runner, 'require_safe_file_version', side_effect=approved):
+            runner.bind_mage_approved_replacement(123)
+        self.assertIn('bind_approved_replacement', execute.call_args.args[0])
+        self.assertEqual(execute.call_args.args[1], {'batch': 123, 'approval': 33})
+
+    def test_mage_keeps_existing_replacement_binding_on_retry(self):
+        runner = load_runner()
+        with patch.object(runner, 'execute', return_value=[{'status': 'FAILED', 'replacement': True}]) as execute, \
+             patch.object(runner, 'require_safe_file_version') as validation:
+            runner.bind_mage_approved_replacement(123)
+        validation.assert_not_called()
+        execute.assert_called_once()
 
     def test_commit_failure_exits_reconciliation_transaction_with_error(self):
         runner = load_runner()
