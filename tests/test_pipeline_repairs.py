@@ -99,7 +99,7 @@ class PipelineRepairOffline(unittest.TestCase):
                 for package, name in block_names:
                     block = importlib.import_module(package + '.' + name)
                     # Incomplete context would fail immediately if a block body ran.
-                    context = getattr(block, name)(context)
+                    context = getattr(block, name)(context, context={'pipeline_uuid': 'native-runtime'})
             self.assertEqual(context['status'], 'SKIPPED')
             self.assertFalse(context['dds_committed'])
             self.assertFalse(context['staging_cleaned'])

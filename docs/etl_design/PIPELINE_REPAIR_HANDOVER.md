@@ -1,5 +1,7 @@
 # Durable ingestion and recovery handover
 
+Follow-up [isolated acceptance evidence](PIPELINE_REPAIR_ACCEPTANCE.md) now covers actual original-A staging/DDS/commit/cleanup, host mixed/repeat paths, populated pre-011 upgrade and two real native Mage graph executions. It also documents the graph-only `context` keyword bug found and fixed after this original handover.
+
 This branch retains the range-discovery commits `ca79cb1` and `952dbaa` and repairs three lifecycle boundaries. No demo database was changed. No real month or full24 load was executed.
 
 ## Changed contracts
