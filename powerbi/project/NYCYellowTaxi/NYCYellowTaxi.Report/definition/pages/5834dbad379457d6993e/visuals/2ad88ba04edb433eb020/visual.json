@@ -43,7 +43,7 @@
               },
               "queryRef": "KPI Measures.Reported Total",
               "nativeQueryRef": "Reported Total",
-              "displayName": "Reported Total"
+              "displayName": "Reported total / observed"
             },
             {
               "field": {
@@ -58,7 +58,7 @@
               },
               "queryRef": "KPI Measures.Observed Components",
               "nativeQueryRef": "Observed Components",
-              "displayName": "Observed Components"
+              "displayName": "Components / available"
             },
             {
               "field": {
@@ -73,7 +73,7 @@
               },
               "queryRef": "KPI Measures.Component Difference",
               "nativeQueryRef": "Component Difference",
-              "displayName": "Component Difference"
+              "displayName": "Difference / paired trips"
             },
             {
               "field": {
@@ -88,7 +88,7 @@
               },
               "queryRef": "KPI Measures.Component Reconcilable Trips",
               "nativeQueryRef": "Component Reconcilable Trips",
-              "displayName": "Reconcilable trips"
+              "displayName": "Paired trips"
             },
             {
               "field": {
@@ -103,7 +103,7 @@
               },
               "queryRef": "KPI Measures.Component Warning Trips",
               "nativeQueryRef": "Component Warning Trips",
-              "displayName": "Warning trips"
+              "displayName": "Paired warning trips"
             },
             {
               "field": {
@@ -1126,7 +1126,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Money reconciliation: missing CBD fees are unobserved, not measured zeros'"
+                  "Value": "'Money populations: difference is calculated on paired values only'"
                 }
               }
             },

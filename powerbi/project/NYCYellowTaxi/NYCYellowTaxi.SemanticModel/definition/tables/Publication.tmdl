@@ -20,6 +20,13 @@ table Publication
 		summarizeBy: none
 		sourceColumn: published_at
 
+	column data_kind
+		dataType: string
+		isHidden
+		lineageTag: d390ce31-9bec-4cc9-abbd-f6fd4fc99996
+		summarizeBy: none
+		sourceColumn: data_kind
+
 	partition Publication = m
 		mode: import
 		source =
@@ -27,6 +34,9 @@ table Publication
 				    DB = PostgreSQL.Database(Server,Database,[CreateNavigationProperties=false]),
 				    P = DB{[Schema="olap",Item="reporting_publication"]}[Data],
 				    Selected = Table.SelectRows(P,each Text.From([snapshot_schema])=ReportingSchema),
-				    Result = Table.SelectColumns(Selected,{"scope","snapshot_schema","published_at"})
+				    WithKind = Table.AddColumn(Selected, "data_kind", each
+				        let Metadata = try (if Value.Is([manifest], type record) then [manifest] else Json.Document([manifest])) otherwise null
+				        in if Value.Is(Metadata, type record) then Record.FieldOrDefault(Metadata, "data_kind") else null, type nullable text),
+				    Result = Table.SelectColumns(WithKind,{"scope","snapshot_schema","published_at","data_kind"})
 				in Result
 

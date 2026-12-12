@@ -93,7 +93,29 @@ table 'KPI Measures'
 		formatString: #,0
 		lineageTag: c4893c78-d09c-484c-8675-5c1bab4062f9
 
-	measure 'Gross Accepted Revenue Prior MoM' = VAR P = DATEADD(Calendar[Date],-1,MONTH) VAR CurrentCovered=COUNTROWS(dim_date) VAR Covered = CALCULATE(COUNTROWS(dim_date),REMOVEFILTERS(Calendar),P) RETURN IF(CurrentCovered=COUNTROWS(Calendar) && COUNTROWS(P)>0 && Covered=COUNTROWS(P),CALCULATE([Gross Accepted Revenue],REMOVEFILTERS(Calendar),P))
+	measure 'MoM Complete Calendar Months' =
+			VAR Months = VALUES(Calendar[Month Start])
+			VAR ExpectedDays = SUMX(Months, DAY(EOMONTH(Calendar[Month Start], 0)))
+			VAR PreviousMonths = SELECTCOLUMNS(Months, "__MonthStart", EDATE(Calendar[Month Start], -1))
+			VAR PreviousExpectedDays = SUMX(PreviousMonths, DAY(EOMONTH([__MonthStart], 0)))
+			VAR PreviousCoveredDays = CALCULATE(COUNTROWS(dim_date), REMOVEFILTERS(Calendar), TREATAS(PreviousMonths, Calendar[Month Start]))
+			RETURN COUNTROWS(Months) > 0 && COUNTROWS(Calendar) = ExpectedDays && COUNTROWS(dim_date) = ExpectedDays && PreviousCoveredDays = PreviousExpectedDays
+		isHidden
+		lineageTag: 4d9a4cd7-a522-4c72-829f-94e11abf508a
+
+	measure 'YoY Complete Calendar Months' =
+			VAR Months = VALUES(Calendar[Month Start])
+			VAR ExpectedDays = SUMX(Months, DAY(EOMONTH(Calendar[Month Start], 0)))
+			VAR PreviousMonths = SELECTCOLUMNS(Months, "__MonthStart", EDATE(Calendar[Month Start], -12))
+			VAR PreviousExpectedDays = SUMX(PreviousMonths, DAY(EOMONTH([__MonthStart], 0)))
+			VAR PreviousCoveredDays = CALCULATE(COUNTROWS(dim_date), REMOVEFILTERS(Calendar), TREATAS(PreviousMonths, Calendar[Month Start]))
+			RETURN COUNTROWS(Months) > 0 && COUNTROWS(Calendar) = ExpectedDays && COUNTROWS(dim_date) = ExpectedDays && PreviousCoveredDays = PreviousExpectedDays
+		isHidden
+		lineageTag: 8d5b3ad8-622b-4623-babc-3d1b76f62f10
+
+	measure 'Gross Accepted Revenue Prior MoM' =
+			VAR PreviousMonths = SELECTCOLUMNS(VALUES(Calendar[Month Start]), "__MonthStart", EDATE(Calendar[Month Start], -1))
+			RETURN IF([MoM Complete Calendar Months], CALCULATE([Gross Accepted Revenue], REMOVEFILTERS(Calendar), TREATAS(PreviousMonths, Calendar[Month Start])))
 		formatString: $#,0.00;($#,0.00);$0.00
 		lineageTag: e90cac33-3cfe-4b3b-bb7c-b968fe8a136e
 
@@ -101,7 +123,9 @@ table 'KPI Measures'
 		formatString: 0.0%
 		lineageTag: 429079c3-16cf-4d28-908c-cdbbc2a76b88
 
-	measure 'Trips Prior MoM' = VAR P = DATEADD(Calendar[Date],-1,MONTH) VAR CurrentCovered=COUNTROWS(dim_date) VAR Covered = CALCULATE(COUNTROWS(dim_date),REMOVEFILTERS(Calendar),P) RETURN IF(CurrentCovered=COUNTROWS(Calendar) && COUNTROWS(P)>0 && Covered=COUNTROWS(P),CALCULATE([Trips],REMOVEFILTERS(Calendar),P))
+	measure 'Trips Prior MoM' =
+			VAR PreviousMonths = SELECTCOLUMNS(VALUES(Calendar[Month Start]), "__MonthStart", EDATE(Calendar[Month Start], -1))
+			RETURN IF([MoM Complete Calendar Months], CALCULATE([Trips], REMOVEFILTERS(Calendar), TREATAS(PreviousMonths, Calendar[Month Start])))
 		formatString: #,0
 		lineageTag: bf94fde7-211c-4fa7-bee3-3919cdc06f71
 
@@ -109,7 +133,9 @@ table 'KPI Measures'
 		formatString: 0.0%
 		lineageTag: 4673e046-9bf3-4026-98dc-f026f2619796
 
-	measure 'Gross Accepted Revenue Prior YoY' = VAR P = DATEADD(Calendar[Date],-12,MONTH) VAR CurrentCovered=COUNTROWS(dim_date) VAR Covered = CALCULATE(COUNTROWS(dim_date),REMOVEFILTERS(Calendar),P) RETURN IF(CurrentCovered=COUNTROWS(Calendar) && COUNTROWS(P)>0 && Covered=COUNTROWS(P),CALCULATE([Gross Accepted Revenue],REMOVEFILTERS(Calendar),P))
+	measure 'Gross Accepted Revenue Prior YoY' =
+			VAR PreviousMonths = SELECTCOLUMNS(VALUES(Calendar[Month Start]), "__MonthStart", EDATE(Calendar[Month Start], -12))
+			RETURN IF([YoY Complete Calendar Months], CALCULATE([Gross Accepted Revenue], REMOVEFILTERS(Calendar), TREATAS(PreviousMonths, Calendar[Month Start])))
 		formatString: $#,0.00;($#,0.00);$0.00
 		lineageTag: 4a0f0552-3a3a-4b24-86ed-18327cabf15d
 
@@ -117,7 +143,9 @@ table 'KPI Measures'
 		formatString: 0.0%
 		lineageTag: 0581aa4d-c337-41b6-8232-dc3c4200a938
 
-	measure 'Trips Prior YoY' = VAR P = DATEADD(Calendar[Date],-12,MONTH) VAR CurrentCovered=COUNTROWS(dim_date) VAR Covered = CALCULATE(COUNTROWS(dim_date),REMOVEFILTERS(Calendar),P) RETURN IF(CurrentCovered=COUNTROWS(Calendar) && COUNTROWS(P)>0 && Covered=COUNTROWS(P),CALCULATE([Trips],REMOVEFILTERS(Calendar),P))
+	measure 'Trips Prior YoY' =
+			VAR PreviousMonths = SELECTCOLUMNS(VALUES(Calendar[Month Start]), "__MonthStart", EDATE(Calendar[Month Start], -12))
+			RETURN IF([YoY Complete Calendar Months], CALCULATE([Trips], REMOVEFILTERS(Calendar), TREATAS(PreviousMonths, Calendar[Month Start])))
 		formatString: #,0
 		lineageTag: 7aadd34c-4ea0-4860-ac74-3d5841836819
 
@@ -235,8 +263,25 @@ table 'KPI Measures'
 		formatString: $#,0.00;($#,0.00);$0.00
 		lineageTag: 0a8c3d07-e43a-4731-894d-524d81613eed
 
-	measure 'Publication Status' = IF(COUNTROWS(Publication)=1,"Published snapshot matched","Selected schema is not the current publication; inspect snapshot before refresh acceptance")
+	measure 'Publication Status' = SWITCH(TRUE(), COUNTROWS(Publication)<>1, "No current publication matches this schema. Verify ReportingSchema before using these figures.", SELECTEDVALUE(Publication[data_kind])<>"dds", "Publication is not verified DDS. Check the snapshot provenance.", "Published DDS snapshot (" & SELECTEDVALUE(Publication[scope]) & ")")
 		lineageTag: 43b2b6c7-e9bb-4836-893b-63e75f7f50c1
+
+	measure 'Reporting Coverage' =
+			VAR Months = FILTER(ALL(dim_month[month_start]), NOT ISBLANK(dim_month[month_start]))
+			VAR MonthCount = COUNTROWS(Months)
+			VAR FirstMonth = MINX(Months, dim_month[month_start])
+			VAR LastMonth = MAXX(Months, dim_month[month_start])
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			        ISEMPTY(Months), "No reporting months in this snapshot.",
+			        MonthCount = 1, "Loaded month: " & FORMAT(FirstMonth, "yyyy-MM"),
+			        MonthCount = DATEDIFF(FirstMonth, LastMonth, MONTH) + 1,
+			            "Loaded months (" & MonthCount & "): " & FORMAT(FirstMonth, "yyyy-MM") & " to " & FORMAT(LastMonth, "yyyy-MM"),
+			        "Loaded months (" & MonthCount & "): " &
+			            CONCATENATEX(Months, FORMAT(dim_month[month_start], "yyyy-MM"), ", ", dim_month[month_start], ASC)
+			    )
+		lineageTag: 4bd40335-cba9-4600-9e1e-fb008bb09be8
 
 	measure 'Import Refreshed UTC' = FORMAT(MAX('Refresh'[UTC]),"yyyy-MM-dd HH:mm:ss")
 		lineageTag: c8821c06-e6d7-48a1-b04d-5df41c59408e

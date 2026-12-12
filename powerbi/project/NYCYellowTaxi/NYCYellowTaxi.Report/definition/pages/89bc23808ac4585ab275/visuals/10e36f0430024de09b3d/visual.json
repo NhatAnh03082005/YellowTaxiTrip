@@ -73,7 +73,7 @@
               },
               "queryRef": "Calendar.Reporting Calendar.Month",
               "nativeQueryRef": "Month",
-              "active": false
+              "active": true
             },
             {
               "field": {
@@ -93,9 +93,10 @@
               },
               "queryRef": "Calendar.Reporting Calendar.Date",
               "nativeQueryRef": "Date",
-              "active": true
+              "active": false
             }
-          ]
+          ],
+          "showAll": true
         },
         "Y": {
           "projections": [
@@ -208,6 +209,21 @@
         }
       ]
     },
-    "drillFilterOtherVisuals": true
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "categoryAxis": [
+        {
+          "properties": {
+            "axisType": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Categorical'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
   }
 }

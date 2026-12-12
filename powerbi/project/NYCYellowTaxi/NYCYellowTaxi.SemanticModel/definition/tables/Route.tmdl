@@ -29,15 +29,25 @@ table Route
 		mode: import
 		source =
 				let
+				    ZoneLabel = (name as text, location as nullable number, zoneKey as number) as text =>
+				        let
+				            ID = if location = null then "key " & Text.From(zoneKey,"en-US") else Text.From(location,"en-US")
+				        in
+				            name & " [" & ID & "]",
 				    DB = PostgreSQL.Database(Server,Database,[CreateNavigationProperties=false]),
 				    F = DB{[Schema=ReportingSchema,Item="olap_monthly_route_kpi"]}[Data],
 				    Z = DB{[Schema=ReportingSchema,Item="dim_zone"]}[Data],
 				    Keys = Table.Distinct(Table.SelectColumns(F,{"pickup_zone_key","dropoff_zone_key"})),
 				    P = Table.NestedJoin(Keys,{"pickup_zone_key"},Z,{"zone_key"},"P"),
-				    PE = Table.ExpandTableColumn(P,"P",{"zone_name"},{"Pickup"}),
+				    PE = Table.ExpandTableColumn(P,"P",{"zone_name","location_id"},{"Pickup","PickupID"}),
 				    D = Table.NestedJoin(PE,{"dropoff_zone_key"},Z,{"zone_key"},"D"),
-				    DE = Table.ExpandTableColumn(D,"D",{"zone_name"},{"Dropoff"}),
-				    Label = Table.AddColumn(DE,"Route",each [Pickup] & " → " & [Dropoff],type text),
+				    DE = Table.ExpandTableColumn(D,"D",{"zone_name","location_id"},{"Dropoff","DropoffID"}),
+				    Label = Table.AddColumn(
+				        DE,
+				        "Route",
+				        each ZoneLabel([Pickup],[PickupID],[pickup_zone_key]) & " → " & ZoneLabel([Dropoff],[DropoffID],[dropoff_zone_key]),
+				        type text
+				    ),
 				    K = Table.AddColumn(Label,"route_key",each ([pickup_zone_key]+10)*10000+[dropoff_zone_key]+10,Int64.Type),
 				    Result = Table.SelectColumns(K,{"route_key","pickup_zone_key","dropoff_zone_key","Route"})
 				in Result

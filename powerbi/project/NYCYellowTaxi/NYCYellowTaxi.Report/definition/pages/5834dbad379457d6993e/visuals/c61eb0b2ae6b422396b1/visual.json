@@ -828,7 +828,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Components by rate'"
+                  "Value": "'Observed fare components and eligible revenue by rate'"
                 }
               }
             },

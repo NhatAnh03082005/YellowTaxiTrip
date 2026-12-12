@@ -37,7 +37,7 @@ All eight basic and five advanced questions have the following visual mapping. S
 | 05 | Pickup month, rate, passenger group, distance band | No vendor/payment/zone filtering at this grain |
 | 06 | Pickup month, pickup borough, dropoff borough, N | Directed pickup → dropoff; ties resolved by ordered zone keys |
 | 07 | Event month, event borough | Separate pickup and dropoff choropleths; nonpolygon counters included |
-| 08 | Calendar year/month | Incomplete current or prior calendar coverage suppresses comparison |
+| 08 | Calendar year/month | Every selected month and its shifted comparison month must have complete daily coverage. Totals with only some eligible pairs stay blank. |
 | 09 | One baseline month and one comparison month | Independent selectors; unloaded periods stay BLANK; no saved demo selections |
 | 10 | Pickup month, rate, pickup borough, vendor | Ratio of eligible sums; cash tips are incompletely recorded |
 | 11 | Publication/file-version metadata | No unsupported ETL slicers or fabricated step-duration values |
@@ -55,7 +55,7 @@ Vendor names follow the actual published dimension: vendor 2 is Curb Mobility, L
 
 ## Limits and follow-up
 
-Only May/June 2024 is loaded. Calendar and two-month selectors span 2024–2025, but actual YoY numeric parity requires the later full24 publication. Change ReportingSchema and refresh after the coordinator accepts that publication; no full24 load was triggered here. Server, Database and ReportingSchema are Power Query parameters; credentials remain local to Desktop.
+The 07 December PBIX contains May/June 2024. The editable PBIP uses the configured reporting snapshot. The demo4 scope supports matched YoY checks for May and June 2025 against the same months in 2024. For the two-year submission, select the coordinator's accepted full24 ReportingSchema and check publication status and loaded months after refresh. Server, Database and ReportingSchema are Power Query parameters. Credentials remain local to Desktop.
 
 Publication and immutable file-version audit are supported. The sixteen-table reporting snapshot does not expose batch/step duration or source/quarantine reconciliation metadata, so those are explicitly marked unavailable on page 11. Any new reporting views belong to a separately approved backend task; none were created here.
 

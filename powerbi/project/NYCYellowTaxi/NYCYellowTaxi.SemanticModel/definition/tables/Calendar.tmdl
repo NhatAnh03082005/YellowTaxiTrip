@@ -19,6 +19,12 @@ table Calendar
 		dataType: string
 		lineageTag: 4d493424-8c6b-4d16-ab54-bb6575e2feff
 
+	column 'Month Start' = DATE(YEAR(Calendar[Date]), MONTH(Calendar[Date]), 1)
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-MM-dd
+		lineageTag: 9e1aedb7-c6cc-4f8d-af82-f7e66adbcd53
+
 	hierarchy 'Reporting Calendar'
 		lineageTag: 165f524a-ff56-4d57-9ad1-04261c492519
 
