@@ -16,7 +16,7 @@ Parquet + catalog/checksum + schema registry
 DDS được nghiệm thu → job reporting/OLAP riêng → Power BI
 ```
 
-Điểm điều phối Source → DDS: [run_24_month_backfill.py](deployment/scripts/run_24_month_backfill.py). Script gọi các hàm block Mage và điều phối dbt; không phải master DAG/scheduler Mage đã được nghiệm thu live. Entry point incremental: [run_dds_incremental.py](deployment/scripts/run_dds_incremental.py).
+Điểm điều phối Source → DDS: [run_24_month_backfill.py](deployment/scripts/run_24_month_backfill.py). Script gọi các hàm block Mage và điều phối dbt; không phải master DAG/scheduler Mage đã được nghiệm thu live. Entry point incremental: [run_dds_incremental.py](deployment/scripts/run_dds_incremental.py). Scheduler quét catalog VALIDATED trong khoảng tháng cấu hình; xem [lệnh plan, scheduling và recovery](docs/etl_design/INCREMENTAL_DISCOVERY.md).
 
 Nhánh tích hợp lấy Mage từ `origin/main` (`5c456e7`): `direct + streaming + slim-v2`, một bảng vật lý unified và hai view Raw/Canonical. [Mage stage contract](docs/etl_design/MAGE_STAGE_CONTRACT.md). DDS cập nhật thống kê và cleanup theo physical storage contract; giữ riêng các gate tests/reconciliation/watermark của DDS.
 

@@ -49,7 +49,7 @@ $env:MAGE_BATCH_SIZE = '50000'
 
 Lượt `INCREMENTAL` hoàn tất parent sau batch gates. Nếu file cùng checksum đã SUCCESS, lệnh trên kiểm chứng skip, không phải phép đo nạp mới. Để đo initial load, dùng database QA mới đã chuẩn bị đúng contract; không xóa trạng thái SUCCESS/watermark hoặc ép replay để gọi đó là initial load.
 
-`run_dds_incremental.py` chọn tháng VALIDATED mới nhất từ catalog cho scheduler, dùng `DDS_EXPECTED_PEAK_BYTES` và tùy chọn `DDS_CATALOG_PATH`. Chỉ dùng một scheduler/writer. Cấu hình scheduler live là bước triển khai riêng.
+`run_dds_incremental.py` quét mọi file VALIDATED trong khoảng `DDS_FROM_MONTH`..`DDS_TO_MONTH` (mặc định 2024-01..2025-12), dùng `DDS_EXPECTED_PEAK_BYTES` và tùy chọn `DDS_CATALOG_PATH`. CLI có `--from-month`, `--to-month`, `--plan`; checksum đổi hoặc batch chưa phục hồi trả attention exit 2. Xem [hướng dẫn scheduling/recovery và giới hạn catalog](../docs/etl_design/INCREMENTAL_DISCOVERY.md). Chỉ dùng một scheduler/writer. Cấu hình scheduler live là bước triển khai riêng.
 
 `--run-type BACKFILL` dùng cho danh sách nhiều file và cần cleanup theo file. Parent backfill chờ full audit/validation; không gọi finalize để bỏ qua gate. Nạp đủ24 file còn cần approval riêng của controller.
 
