@@ -1,3 +1,4 @@
+from utils.lifecycle import bypass_verified_noop
 from utils.profiling import profiled, phase
 from importlib import reload
 
@@ -12,6 +13,7 @@ if 'data_exporter' not in globals():
 
 @data_exporter
 @profiled
+@bypass_verified_noop
 def load_stage(ingestion_context, *args, **kwargs):
     # Mage keeps utility imports cached between manual block reruns. Reload the
     # module so operational fixes are used without rebuilding upstream outputs.

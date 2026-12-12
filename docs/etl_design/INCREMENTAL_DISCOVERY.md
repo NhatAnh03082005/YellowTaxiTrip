@@ -1,5 +1,7 @@
 # Scheduled DDS catalog discovery
 
+For the subsequent durable ownership, original-identity recovery and native Mage no-op repairs, including isolated PostgreSQL evidence and four-month examples, see [pipeline repair handover](PIPELINE_REPAIR_HANDOVER.md).
+
 `deployment/scripts/run_dds_incremental.py` scans VALIDATED catalog files within an inclusive source-month range. Defaults remain 2024-01 through 2025-12; configure both bounds for a different catalog horizon. It finds missing older months even when the newest month succeeded. Explicit old-month processing, backfill, recovery, and approved replacement already existed; this entry point improves periodic discovery only.
 
 Range precedence is explicit CLI bounds, then existing process environment, then repository `.env`, then built-in defaults. The controller dotenv loader runs before the trigger resolves environment defaults and preserves existing process variables.

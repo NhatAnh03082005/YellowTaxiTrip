@@ -1,3 +1,4 @@
+from utils.lifecycle import bypass_verified_noop
 from utils.profiling import profiled
 if 'transformer' not in globals():
     from utils.decorators import transformer
@@ -5,6 +6,7 @@ if 'transformer' not in globals():
 
 @transformer
 @profiled
+@bypass_verified_noop
 def standardize_and_validate(ingestion_context, *args, **kwargs):
     if ingestion_context.get('prepare_mode')=='streaming':
         return ingestion_context

@@ -1,3 +1,4 @@
+from utils.lifecycle import bypass_verified_noop
 from utils.profiling import profiled
 from pathlib import Path
 import shutil
@@ -13,6 +14,7 @@ if 'transformer' not in globals():
 
 @transformer
 @profiled
+@bypass_verified_noop
 def canonicalize_schema(ingestion_context, *args, **kwargs):
     if ingestion_context.get('prepare_mode')=='streaming':
         return ingestion_context

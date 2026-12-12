@@ -1,3 +1,4 @@
+from utils.lifecycle import bypass_verified_noop
 from utils.profiling import profiled
 from utils.database import execute, fetch_one
 
@@ -145,6 +146,7 @@ def validate_unified_file_stage(params, chunks, reader=None, stage='stage', dq='
 
 @transformer
 @profiled
+@bypass_verified_noop
 def verify_stage(ingestion_context, *args, **kwargs):
     try:
         if ingestion_context.get('direct_stage_published'):

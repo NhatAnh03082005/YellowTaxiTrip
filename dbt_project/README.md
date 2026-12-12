@@ -106,6 +106,8 @@ Với slim-v2, ANALYZE nhắm bảng unified và metadata thật thay vì view. 
 
 ## Retry, lỗi và log
 
+Sau sửa lifecycle, production Mage cần migration `011_durable_ingestion_ownership.sql` trước khi dùng API tạo batch mới. Xem [bàn giao ownership/recovery/no-op và demo bốn tháng](../docs/etl_design/PIPELINE_REPAIR_HANDOVER.md); migration chưa được áp dụng lên demo database trong lần sửa này.
+
 - Lỗi trước commit: batch không SUCCESS/watermark không tiến. `--resume-batch <id> --enable-cleanup` kiểm staging và dựng lại DDS của đúng version; chỉ dùng khi nguồn còn đầy đủ.
 - Cleanup lỗi sau commit: dùng `--retry-cleanup <id>`, không nạp lại file đã thành công.
 - Replacement checksum/version cần approval tường minh; không tự xóa dữ liệu cũ vì checksum đổi.
