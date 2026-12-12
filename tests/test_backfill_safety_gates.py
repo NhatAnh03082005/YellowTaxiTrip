@@ -116,16 +116,22 @@ class BackfillSafetyGates(unittest.TestCase):
     def test_lost_staging_recovery_reingests_retry_then_runs_cleanup(self):
         runner = load_runner()
         ingestion = {'batch_id': 25, 'process_file_count': 1}
+        identity = {'file_version_id': 77, 'file_name': 'fixture.parquet'}
         with patch.object(runner, 'prepare_lost_staging_retry',
                           return_value=(1, '2025-12')) as prepare, \
+             patch.object(runner, 'recovery_identity', return_value=identity), \
              patch.object(runner, 'run_ingestion', return_value=ingestion) as ingest, \
              patch.object(runner, 'update_backfill_file') as update, \
              patch.object(runner, 'run_downstream', return_value={'batch_id': 25}) as downstream, \
              patch.object(runner, 'clean_transient_storage') as cleanup:
             result = runner.recover_lost_staging(24, True)
 
-        prepare.assert_called_once_with(24)
-        ingest.assert_called_once_with('2025-12', run_type='RETRY', parent_batch_id=24)
+        prepare.assert_called_once_with(24, identity)
+        self.assertEqual(ingest.call_args.args, ('2025-12',))
+        self.assertEqual(ingest.call_args.kwargs['expected_identity'], identity)
+        self.assertEqual(ingest.call_args.kwargs['backfill_run_id'], 1)
+        self.assertEqual(ingest.call_args.kwargs['parent_batch_id'], 24)
+        self.assertEqual(ingest.call_args.kwargs['run_type'], 'RETRY')
         update.assert_called_once_with(1, '2025-12', 'RUNNING', batch_id=25)
         downstream.assert_called_once_with(25)
         cleanup.assert_called_once_with(25)

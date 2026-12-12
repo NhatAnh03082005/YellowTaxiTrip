@@ -1,3 +1,4 @@
+from utils.lifecycle import bypass_verified_noop
 from utils.profiling import profiled
 from pathlib import Path
 import shutil
@@ -14,6 +15,7 @@ if 'transformer' not in globals():
 
 @transformer
 @profiled
+@bypass_verified_noop
 def load_source_files(ingestion_context, *args, **kwargs):
     mode=kwargs.get('prepare_mode',ingestion_context.get('prepare_mode','disk'))
     if mode not in ('disk','streaming'): raise ValueError('Unknown prepare_mode')

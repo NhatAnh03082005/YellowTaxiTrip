@@ -12,6 +12,10 @@ if 'test' not in globals():
 def get_extraction_window(*args, **kwargs):
     run_type = kwargs.get('run_type', 'BACKFILL').upper()
     parent_batch_id = kwargs.get('parent_batch_id')
+    month_from = kwargs.get('source_year_month_from')
+    month_to = kwargs.get('source_year_month_to', month_from)
+    if not month_from or month_from != month_to:
+        raise ValueError('Production ingestion requires one explicit source month; use controller for multiple months')
     if run_type not in {'BACKFILL', 'INCREMENTAL', 'RETRY', 'TEST'}:
         raise ValueError('Unsupported run_type: {}'.format(run_type))
     if run_type == 'RETRY' and parent_batch_id is None:
@@ -33,15 +37,16 @@ def get_extraction_window(*args, **kwargs):
         raise RuntimeError('Slim staging migration is not installed; no batch was created')
     row = fetch_one(
         """
-        SELECT batch_id, lset, cet
-        FROM control.start_batch(
-            %(pipeline_name)s, %(source_name)s, %(run_type)s,
-            %(initial_lset)s::timestamptz, %(parent_batch_id)s,
+        SELECT batch_id, lset, cet, backfill_run_id
+        FROM control.start_owned_batch(
+            %(backfill_run_id)s, %(source_month)s, %(run_type)s, %(parent_batch_id)s,
             %(triggered_by)s, %(worker_id)s
         );
         """,
         {
             'pipeline_name': 'pl_taxi_master',
+            'backfill_run_id': kwargs.get('backfill_run_id'),
+            'source_month': month_from,
             'source_name': 'yellow_taxi_tripdata',
             'run_type': run_type,
             'initial_lset': '1970-01-01 00:00:00+00',
@@ -54,6 +59,7 @@ def get_extraction_window(*args, **kwargs):
         raise RuntimeError('control.start_batch returned no context')
     return {
         'batch_id': int(row['batch_id']), 'lset': row['lset'], 'cet': row['cet'],
+        'backfill_run_id': int(row['backfill_run_id']),
         'run_type': run_type, 'pipeline_name': 'pl_taxi_master',
         'source_name': 'yellow_taxi_tripdata',
     }

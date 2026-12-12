@@ -16,6 +16,7 @@ def load_block():
     decorators.data_exporter = lambda function: function
     decorators.test = lambda function: function
     utils = types.ModuleType('utils')
+    utils.__path__ = [str(ROOT / 'mage_project/utils')]
     utils.decorators = decorators
     path = ROOT / 'mage_project/data_exporters/run_dbt_and_cleanup.py'
     with patch.dict(sys.modules, {'utils': utils, 'utils.decorators': decorators}):

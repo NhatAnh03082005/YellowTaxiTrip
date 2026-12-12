@@ -1,3 +1,4 @@
+from utils.lifecycle import bypass_verified_noop
 from utils.profiling import profiled, phase
 import pandas as pd
 
@@ -11,6 +12,7 @@ if 'data_exporter' not in globals():
 
 @data_exporter
 @profiled
+@bypass_verified_noop
 def write_technical_quarantine(ingestion_context, *args, **kwargs):
     mode = kwargs.get('stage_load_mode', ingestion_context.get('stage_load_mode','upsert'))
     if mode not in ('upsert','direct'):

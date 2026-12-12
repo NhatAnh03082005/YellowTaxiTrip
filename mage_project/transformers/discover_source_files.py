@@ -25,26 +25,20 @@ def discover_source_files(batch_context, *args, **kwargs):
     ].copy()
     if catalog.empty:
         raise ValueError('Catalog scope is empty: {}..{}'.format(month_from, month_to))
+    required = ['file_name','source_year_month','sha256','schema_fingerprint','schema_version',
+                'content_length','last_modified','local_path','source_url','validation_status']
+    if (any(key not in catalog.columns for key in required) or catalog[required].isna().any().any()
+            or (catalog[required].apply(lambda col: col.str.strip()) == '').any().any()
+            or not catalog['validation_status'].eq('VALIDATED').all()
+            or catalog['source_year_month'].duplicated().any() or catalog['file_name'].duplicated().any()):
+        raise ValueError('Incomplete, unvalidated or ambiguous catalog scope')
+    if set(catalog['source_year_month']) != {month_from} or month_from != month_to:
+        raise ValueError('Native ingestion requires exactly the requested source month')
     expected_count = len(catalog)
     execute("SELECT control.start_step(%(batch_id)s, 'DISCOVERY');", {'batch_id': batch_id})
     selected_files = []
     try:
         for record in catalog.to_dict(orient='records'):
-            selected = fetch_one(
-                """
-                SELECT control.should_discover_file(
-                    %(batch_id)s, %(source_file)s,
-                    %(source_last_modified)s::timestamptz, %(sha256)s
-                ) AS selected;
-                """,
-                {
-                    'batch_id': batch_id, 'source_file': record['file_name'],
-                    'source_last_modified': record['last_modified'],
-                    'sha256': record['sha256'],
-                },
-            )
-            if not selected['selected']:
-                continue
             file_row = fetch_one(
                 """
                 SELECT control.discover_file(

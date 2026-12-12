@@ -21,7 +21,8 @@ $sourceFiles = @(
     'sql/migrations/008_minimal_dds_metadata.sql',
     'sql/migrations/008_mage_raw_cast_payload.sql',
     'sql/migrations/009_slim_stage_optin.sql',
-    'sql/migrations/010_slim_v2_unified_stage.sql'
+    'sql/migrations/010_slim_v2_unified_stage.sql',
+    'sql/migrations/011_durable_ingestion_ownership.sql'
 )
 
 $header = @'

@@ -17,6 +17,7 @@ from pathlib import Path
 import shutil
 import subprocess
 import sys
+import tempfile
 import time
 from datetime import datetime, timezone
 
@@ -648,7 +649,8 @@ def require_safe_file_version(context: dict) -> None:
 
 def run_ingestion(month: str, replay_file_version_id=None,
                   replay_requested_by=None, replay_reason=None,
-                  run_type='BACKFILL', parent_batch_id=None) -> dict:
+                  run_type='BACKFILL', parent_batch_id=None, backfill_run_id=None,
+                  expected_identity=None, catalog_path=None) -> dict:
     if str(MAGE_ROOT) not in sys.path:
         sys.path.insert(0, str(MAGE_ROOT))
     from data_loaders.get_extraction_window import get_extraction_window
@@ -677,45 +679,25 @@ def run_ingestion(month: str, replay_file_version_id=None,
         stage_storage_mode=storage_mode,
         run_type=run_type,
         parent_batch_id=parent_batch_id,
+        backfill_run_id=backfill_run_id, source_year_month_from=month, source_year_month_to=month,
         triggered_by='scheduled_dds_runner' if run_type == 'INCREMENTAL' else 'backfill_controller',
     )
     context = discover_source_files(
-        context, catalog_path=str(CATALOG), source_year_month_from=month,
+        context, catalog_path=str(catalog_path or CATALOG), source_year_month_from=month,
         source_year_month_to=month,
     )
-    if run_type == 'INCREMENTAL' and context['files_selected'] == 0:
-        try:
-            from utils.parquet_utils import calculate_file_sha256
-            from utils.paths import resolve_data_path
-            with CATALOG.open(newline='', encoding='utf-8') as stream:
-                rows = [row for row in csv.DictReader(stream)
-                        if row['source_year_month'] == month]
-            if len(rows) != 1:
-                raise RuntimeError('Incremental skip requires exactly one catalog file')
-            row = rows[0]
-            path = resolve_data_path(row['local_path'], data_root=str(DATA_ROOT))
-            actual_sha = calculate_file_sha256(path)
-            if actual_sha != row['sha256'].lower():
-                raise RuntimeError('Incremental skip checksum mismatch for {}'.format(row['file_name']))
-            versions = execute('''SELECT f.file_version_id FROM control.etl_file f
-                JOIN control.etl_batch b USING(batch_id)
-                WHERE f.source_file = %(file)s AND f.source_year_month = %(month)s
-                  AND f.source_file_sha256 = %(sha)s AND f.file_status = 'STAGED'
-                  AND b.status = 'SUCCESS' ORDER BY b.batch_id DESC LIMIT 1''',
-                {'file': row['file_name'], 'month': month, 'sha': actual_sha}, fetch=True)
-            if not versions:
-                raise RuntimeError('Incremental skip has no successful matching file version')
-            return {'batch_id': context['batch_id'], 'process_file_count': 0,
-                    'skipped_file': {'file_name': row['file_name'],
-                                     'source_file_sha256': actual_sha,
-                                     'file_version_id': versions[0]['file_version_id']}}
-        except Exception as exception:
-            execute("SELECT control.fail_batch(%(batch)s, 'INCREMENTAL_SKIP_FAILED', %(error)s)",
-                    {'batch': context['batch_id'], 'error': str(exception)[:2000]})
-            raise
+    if expected_identity is not None:
+        if len(context['files']) != 1 or any(
+                str(context['files'][0].get(key)) != str(expected_identity[key])
+                for key in ('file_name','source_year_month','sha256','schema_fingerprint','schema_version')):
+            raise RuntimeError('Recovery expected identity differs from discovery')
     context = verify_checksum(
         context, schema_registry_path=str(SCHEMA_REGISTRY), data_root=str(DATA_ROOT),
+        recovery_identity=expected_identity,
     )
+    if expected_identity is not None and (len(context['files']) != 1 or
+            int(context['files'][0]['file_version_id']) != int(expected_identity['file_version_id'])):
+        raise RuntimeError('Recovery file_version_id mismatch')
     if replay_file_version_id is not None:
         context = authorize_replay(
             context, replay_file_version_id, replay_requested_by, replay_reason,
@@ -928,7 +910,8 @@ def update_backfill_file(run_id: int, month: str, status: str,
                 THEN clock_timestamp() ELSE NULL END,
             error_message = %(message)s
         WHERE f.backfill_run_id = %(run)s
-          AND f.source_year_month = %(month)s;
+          AND f.source_year_month = %(month)s AND f.status <> 'SUCCESS'
+          AND (%(batch)s IS NULL OR f.batch_id IS NULL OR f.batch_id=%(batch)s);
         UPDATE control.etl_backfill_run r
         SET completed_file_count = (
             SELECT count(*) FROM control.etl_backfill_file f
@@ -969,7 +952,46 @@ def finalize_backfill(run_id: int, success: bool, message=None) -> None:
         raise RuntimeError('Backfill run {} did not satisfy finalization gates'.format(run_id))
 
 
-def prepare_lost_staging_retry(parent_batch_id: int) -> tuple[int, str]:
+def recovery_identity(parent_batch_id: int, recovery_file=None) -> dict:
+    """Read and verify original immutable bytes before any recovery mutation."""
+    if str(MAGE_ROOT) not in sys.path:
+        sys.path.insert(0, str(MAGE_ROOT))
+    from utils.parquet_utils import calculate_file_sha256, inspect_parquet
+    from utils.paths import resolve_data_path
+    rows = execute('''SELECT v.*, f.backfill_run_id
+        FROM control.etl_backfill_file f JOIN control.etl_batch b USING(batch_id)
+        JOIN control.etl_file a ON a.batch_id=b.batch_id AND a.file_version_id=f.file_version_id
+        JOIN control.source_file_version v ON v.file_version_id=a.file_version_id
+        WHERE b.batch_id=%(batch)s AND b.pipeline_name='pl_taxi_master'
+          AND b.source_name='yellow_taxi_tripdata' AND a.file_status='STAGED'
+          AND a.source_file_sha256=v.source_file_sha256 AND a.source_year_month=v.source_year_month;''',
+        {'batch': parent_batch_id}, fetch=True)
+    if len(rows) != 1:
+        raise RuntimeError('Recovery requires exactly one original immutable staged identity')
+    identity = dict(rows[0])
+    if recovery_file:
+        path = Path(recovery_file).resolve()
+    else:
+        with CATALOG.open(newline='', encoding='utf-8') as stream:
+            candidates = [r for r in csv.DictReader(stream) if r['file_name'] == identity['source_file']]
+        if len(candidates) != 1:
+            raise RuntimeError('Original recovery file location ambiguous; supply --recovery-file')
+        path = resolve_data_path(candidates[0]['local_path'], data_root=str(DATA_ROOT))
+    if (not path.is_file() or path.stat().st_size != int(identity['content_length'])
+            or calculate_file_sha256(path) != identity['source_file_sha256']):
+        raise RuntimeError('Original recovery bytes unavailable or changed; provide verified A with --recovery-file; B requires replacement approval')
+    metadata = inspect_parquet(path)
+    if metadata['schema_fingerprint'] != identity['schema_fingerprint']:
+        raise RuntimeError('Original recovery schema mismatch')
+    identity.update(file_name=identity['source_file'], sha256=identity['source_file_sha256'],
+                    local_path=str(path), validation_status='VALIDATED',
+                    source_url=identity.get('source_url') or path.as_uri(),
+                    last_modified=str(identity['source_last_modified'] or
+                        datetime.fromtimestamp(path.stat().st_mtime, timezone.utc)))
+    return identity
+
+
+def prepare_lost_staging_retry(parent_batch_id: int, expected_identity=None) -> tuple[int, str]:
     """Fail an interrupted DDS batch whose UNLOGGED staging vanished after a crash.
 
     The failed batch remains durable audit evidence. Its backfill child is reset
@@ -977,6 +999,8 @@ def prepare_lost_staging_retry(parent_batch_id: int) -> tuple[int, str]:
     child, watermark, DDS fact, or reconciliation history.
     """
     message = 'UNLOGGED staging was lost after host disk exhaustion; rebuilding from immutable Parquet'
+    if expected_identity is None:
+        expected_identity = recovery_identity(parent_batch_id)
     with connection() as conn:
         with conn.cursor(cursor_factory=RealDictCursor) as cursor:
             execute_cursor(cursor, "SELECT pg_advisory_xact_lock(hashtext('yellow_taxi_staging_writer'))")
@@ -986,13 +1010,24 @@ def prepare_lost_staging_retry(parent_batch_id: int) -> tuple[int, str]:
                        f.cleanup_status, f.file_version_id
                 FROM control.etl_batch b
                 JOIN control.etl_backfill_file f ON f.batch_id = b.batch_id
-                JOIN control.etl_backfill_run r USING (backfill_run_id)
+                JOIN control.etl_backfill_run r ON r.backfill_run_id=f.backfill_run_id
                 WHERE b.batch_id = %(batch)s AND r.status = 'RUNNING'
                 FOR UPDATE OF b, f, r;
             ''', {'batch': parent_batch_id}, fetch=True)
             if len(rows) != 1:
                 raise RuntimeError('Lost-staging recovery requires one RUNNING backfill child')
             state = rows[0]
+            if int(state['file_version_id'] or 0) != int(expected_identity['file_version_id']):
+                raise RuntimeError('Original recovery identity changed before preparation')
+            immutable = execute_cursor(cursor, '''SELECT file_version_id FROM control.source_file_version
+                WHERE file_version_id=%(version)s AND source_file=%(file)s
+                  AND source_file_sha256=%(sha)s AND schema_fingerprint=%(schema)s
+                  AND schema_version=%(schema_version)s AND content_length=%(length)s FOR SHARE;''',
+                {'version': expected_identity['file_version_id'], 'file': expected_identity['source_file'],
+                 'sha': expected_identity['sha256'], 'schema': expected_identity['schema_fingerprint'],
+                 'schema_version': expected_identity['schema_version'], 'length': expected_identity['content_length']}, fetch=True)
+            if len(immutable) != 1:
+                raise RuntimeError('Original immutable recovery metadata changed')
             active_statuses = ('STAGED', 'DBT_RUNNING', 'RECONCILING')
             recoverable_failed_errors = (
                 'UNLOGGED_STAGING_LOST',
@@ -1031,6 +1066,13 @@ def prepare_lost_staging_retry(parent_batch_id: int) -> tuple[int, str]:
             }, fetch=True)[0]
             if any(int(safety[key]) != 0 for key in safety):
                 raise RuntimeError('Lost-staging recovery refused: interrupted batch still owns durable rows')
+            conflict = execute_cursor(cursor, '''SELECT count(*) AS conflicts
+                FROM dds.fact_taxi_trip fact
+                JOIN control.source_file_version v USING(file_version_id)
+                WHERE v.source_file=%(file)s AND v.file_version_id<>%(version)s;''',
+                {'file': expected_identity['source_file'], 'version': expected_identity['file_version_id']}, fetch=True)[0]
+            if int(conflict['conflicts']):
+                raise RuntimeError('Lost-staging recovery refuses mixed/current different Fact version; use reviewed replacement recovery')
 
             if state['batch_status'] in active_statuses:
                 execute_cursor(cursor, '''
@@ -1062,13 +1104,21 @@ def prepare_lost_staging_retry(parent_batch_id: int) -> tuple[int, str]:
             return int(state['backfill_run_id']), state['source_year_month']
 
 
-def recover_lost_staging(parent_batch_id: int, enable_cleanup: bool) -> dict:
-    run_id, month = prepare_lost_staging_retry(parent_batch_id)
+def recover_lost_staging(parent_batch_id: int, enable_cleanup: bool, recovery_file=None) -> dict:
+    identity = recovery_identity(parent_batch_id, recovery_file)
+    run_id, month = prepare_lost_staging_retry(parent_batch_id, identity)
     batch_id = None
     try:
-        ingestion = run_ingestion(
-            month, run_type='RETRY', parent_batch_id=parent_batch_id,
-        )
+        with tempfile.TemporaryDirectory(prefix='dds_recovery_') as directory:
+            snapshot = Path(directory) / 'catalog.csv'
+            with snapshot.open('w', newline='', encoding='utf-8') as stream:
+                writer = csv.DictWriter(stream, fieldnames=list(identity))
+                writer.writeheader()
+                writer.writerow(identity)
+            ingestion = run_ingestion(
+                month, run_type='RETRY', parent_batch_id=parent_batch_id,
+                backfill_run_id=run_id, expected_identity=identity, catalog_path=snapshot,
+            )
         batch_id = int(ingestion['batch_id'])
         if ingestion['process_file_count'] == 0:
             raise RuntimeError('Lost-staging retry cannot skip the interrupted file')
@@ -1086,12 +1136,11 @@ def recover_lost_staging(parent_batch_id: int, enable_cleanup: bool) -> dict:
     except Exception as exception:
         if batch_id is None:
             attempts = execute('''
-                SELECT batch_id
-                FROM control.etl_batch
-                WHERE parent_batch_id = %(parent)s AND run_type = 'RETRY'
-                  AND status IN ('CREATED','RUNNING','STAGED','DBT_RUNNING','RECONCILING')
-                ORDER BY batch_id DESC LIMIT 1;
-            ''', {'parent': parent_batch_id}, fetch=True)
+                SELECT b.batch_id FROM control.etl_backfill_file f
+                JOIN control.etl_batch b USING(batch_id)
+                WHERE f.backfill_run_id=%(run)s AND f.source_year_month=%(month)s
+                  AND b.parent_batch_id=%(parent)s AND b.run_type='RETRY';
+            ''', {'parent': parent_batch_id, 'run': run_id, 'month': month}, fetch=True)
             if attempts:
                 batch_id = int(attempts[0]['batch_id'])
         if batch_id is not None:
@@ -1124,6 +1173,7 @@ def main() -> int:
     parser.add_argument('--replay-reason')
     parser.add_argument('--expected-peak-bytes', type=int)
     parser.add_argument('--v2-approval-file')
+    parser.add_argument('--recovery-file', help='Verified original immutable Parquet for lost-staging recovery')
     args = parser.parse_args()
     load_dotenv()
     if args.finalize_run:
@@ -1149,6 +1199,7 @@ def main() -> int:
             require_no_pending_replacement()
             result = recover_lost_staging(
                 args.recover_lost_staging_parent, args.enable_cleanup,
+                recovery_file=args.recovery_file,
             )
         print(json.dumps(result, default=str), flush=True)
         return 0
@@ -1213,6 +1264,7 @@ def run_files(args, months):
                     month, args.replay_file_version,
                     args.replay_requested_by, args.replay_reason,
                     run_type=getattr(args, 'run_type', 'BACKFILL'),
+                    backfill_run_id=run_id,
                 )
             batch_id = int(ingestion['batch_id'])
             update_backfill_file(run_id, month, 'RUNNING', batch_id=batch_id)
@@ -1224,6 +1276,12 @@ def run_files(args, months):
                 with timed_phase('CLEANUP', batch_id):
                     clean_transient_storage(batch_id)
         except Exception as exception:
+            if batch_id is None:
+                owned = execute('''SELECT batch_id FROM control.etl_backfill_file
+                    WHERE backfill_run_id=%(run)s AND source_year_month=%(month)s;''',
+                    {'run': run_id, 'month': month}, fetch=True)
+                if owned and owned[0]['batch_id'] is not None:
+                    batch_id = int(owned[0]['batch_id'])
             if batch_id is not None:
                 execute('''SELECT control.fail_batch(%(batch)s, 'DDS_RUN_FAILED', %(error)s)
                     WHERE EXISTS (SELECT 1 FROM control.etl_batch

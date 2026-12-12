@@ -47,6 +47,12 @@ def _resume_successful_validation(discovery_context, data_root=None):
             )
         path = resolve_data_path(context['local_path'], data_root=data_root)
         metadata = inspect_parquet(path)
+        if (calculate_file_sha256(path) != file_row['source_file_sha256'].strip()
+                or metadata['schema_fingerprint'] != file_row['schema_fingerprint'].strip()
+                or path.stat().st_size != int(file_row['content_length'])
+                or context.get('sha256') != file_row['source_file_sha256'].strip()
+                or context.get('schema_version') != file_row['schema_version']):
+            raise RuntimeError('Previously validated immutable bytes changed; start a reviewed new attempt')
         validated.append({
             **context,
             'resolved_path': str(path),
@@ -101,7 +107,7 @@ def verify_checksum(discovery_context, *args, **kwargs):
             etl_file_id = int(context['etl_file_id'])
             path = resolve_data_path(
                 context['local_path'], data_root=kwargs.get('data_root')
-            )
+            ) if kwargs.get('recovery_identity') is None else Path(kwargs['recovery_identity']['local_path'])
             execute('SELECT control.mark_file_downloading(%(id)s);', {'id': etl_file_id})
             if not path.is_file():
                 raise FileNotFoundError('Parquet not found: {}'.format(path))
@@ -109,11 +115,16 @@ def verify_checksum(discovery_context, *args, **kwargs):
             metadata = inspect_parquet(path)
             if sha256 != context['sha256'].lower():
                 raise ValueError('SHA-256 mismatch for {}'.format(context['file_name']))
+            if (metadata['schema_fingerprint'] != context['schema_fingerprint']
+                    or path.stat().st_size != int(context['content_length'])):
+                raise ValueError('Catalog immutable metadata mismatch')
             schema_version = versions.get(metadata['schema_fingerprint'])
             if schema_version is None:
                 raise ValueError('Unregistered schema fingerprint: {}'.format(
                     metadata['schema_fingerprint']
                 ))
+            if schema_version != context['schema_version']:
+                raise ValueError('Catalog schema version differs from registered immutable schema')
             action = fetch_one(
                 """
                 SELECT control.validate_file(

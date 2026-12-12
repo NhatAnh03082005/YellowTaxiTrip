@@ -7,6 +7,7 @@ reconciliation, watermark and cleanup gates.
 
 import os
 import sys
+from utils.lifecycle import bypass_verified_noop
 from pathlib import Path
 
 if 'data_exporter' not in globals():
@@ -25,6 +26,7 @@ def _controller():
 
 
 @data_exporter
+@bypass_verified_noop
 def run_dbt_and_cleanup(stage_result, *args, **kwargs):
     if stage_result.get('status') != 'STAGED':
         raise RuntimeError('DDS orchestration requires a verified STAGED result')
@@ -52,6 +54,9 @@ def run_dbt_and_cleanup(stage_result, *args, **kwargs):
 @test
 def test_output(output, *args):
     assert output['batch_id'] > 0
+    if output['status'] == 'SKIPPED':
+        assert output['dds_committed'] is False
+        return
     assert output['backfill_run_id'] > 0
     assert output['status'] == 'SUCCESS'
     assert output['dds_committed'] is True

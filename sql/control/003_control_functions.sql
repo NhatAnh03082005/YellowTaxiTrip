@@ -564,25 +564,23 @@ BEGIN
         v_file.source_last_modified, p_content_length
     )
     ON CONFLICT (source_file, source_file_sha256) DO UPDATE
-    SET source_url = EXCLUDED.source_url,
-        source_year_month = EXCLUDED.source_year_month,
-        schema_fingerprint = EXCLUDED.schema_fingerprint,
-        schema_version = EXCLUDED.schema_version,
-        source_last_modified = EXCLUDED.source_last_modified,
-        content_length = EXCLUDED.content_length,
-        verified_at = clock_timestamp()
+    SET verified_at = clock_timestamp()
+    WHERE source_file_version.source_year_month=EXCLUDED.source_year_month
+      AND source_file_version.schema_fingerprint=EXCLUDED.schema_fingerprint
+      AND source_file_version.schema_version=EXCLUDED.schema_version
+      AND source_file_version.content_length=EXCLUDED.content_length
     RETURNING file_version_id INTO v_file_version_id;
 
-    IF EXISTS (
-        SELECT 1
-        FROM control.etl_file f
-        JOIN control.etl_batch b ON b.batch_id = f.batch_id
-        WHERE f.source_file = v_file.source_file
-          AND b.pipeline_name = v_pipeline_name
-          AND b.source_name = v_source_name
-          AND f.source_file_sha256 = p_source_file_sha256
-          AND f.file_status = 'STAGED'
-          AND b.status = 'SUCCESS'
+    IF v_file_version_id IS NULL THEN
+        RAISE EXCEPTION 'Immutable source identity metadata conflict';
+    END IF;
+
+    IF p_source_file_sha256 = (
+        SELECT f.source_file_sha256 FROM control.etl_file f
+        JOIN control.etl_batch b USING(batch_id)
+        WHERE f.source_file=v_file.source_file AND b.pipeline_name=v_pipeline_name
+          AND b.source_name=v_source_name AND f.file_status='STAGED' AND b.status='SUCCESS'
+        ORDER BY b.ended_at DESC NULLS LAST,b.batch_id DESC LIMIT 1
     ) THEN
         v_action := 'SKIP_ALREADY_PROCESSED';
     ELSE
