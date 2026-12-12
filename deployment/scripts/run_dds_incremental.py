@@ -129,13 +129,13 @@ def plan(rows, successful):
 
 
 def trigger(argv=None):
+    runner.load_dotenv()
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--from-month', default=os.environ.get('DDS_FROM_MONTH', '2024-01'))
     parser.add_argument('--to-month', default=os.environ.get('DDS_TO_MONTH', '2025-12'))
     parser.add_argument('--plan', action='store_true', help='Read-only DB/catalog plan; exit 2 if attention required')
     parser.add_argument('--v2-approval-file', help='Existing controller approval gate for 24 eligible files')
     args = parser.parse_args(argv)
-    runner.load_dotenv()
     catalog = Path(os.environ.get('DDS_CATALOG_PATH', runner.CATALOG)).resolve()
     content = catalog.read_text(encoding='utf-8-sig')
     rows = read_catalog(content, args.from_month, args.to_month)

@@ -2,6 +2,8 @@
 
 `deployment/scripts/run_dds_incremental.py` scans VALIDATED catalog files within an inclusive source-month range. Defaults remain 2024-01 through 2025-12; configure both bounds for a different catalog horizon. It finds missing older months even when the newest month succeeded. Explicit old-month processing, backfill, recovery, and approved replacement already existed; this entry point improves periodic discovery only.
 
+Range precedence is explicit CLI bounds, then existing process environment, then repository `.env`, then built-in defaults. The controller dotenv loader runs before the trigger resolves environment defaults and preserves existing process variables.
+
 From the repository root, with the controller Python environment and database connection configured:
 
 ```powershell
@@ -40,4 +42,4 @@ Run one production scheduler/writer. Independent Mage clients must follow the ex
 
 This fix does not crawl upstream or discover source revisions itself. Operators must refresh and validate the catalog against authoritative source bytes and metadata before scheduling. A revision absent from the validated catalog cannot be detected by comparison. No upstream checksum is invented. No schema migration, shared database reset, reporting/OLAP, or Power BI changes are included.
 
-Validation: `python -m unittest tests.test_incremental_discovery tests.test_mage_full_orchestration tests.test_backfill_safety_gates` runs offline mocks and contract tests. These do not demonstrate real PostgreSQL concurrency, power-loss recovery, or end-to-end production execution.
+Validation: `python -m unittest tests.test_incremental_discovery tests.test_mage_full_orchestration tests.test_backfill_safety_gates` runs offline mocks and contract tests. The blocker query predicate is additionally executed against synthetic in-memory SQLite tables with only bind syntax adapted, covering scope, unresolved attempts, and complete versus partial supersession. Real PostgreSQL query behavior, concurrency, power-loss recovery, and end-to-end production execution remain unverified.

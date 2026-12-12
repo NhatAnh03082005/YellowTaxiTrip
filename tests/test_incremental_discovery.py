@@ -2,6 +2,7 @@
 import csv
 import importlib.util
 import io
+import sqlite3
 from pathlib import Path
 import sys
 import tempfile
@@ -95,6 +96,86 @@ class IncrementalDiscovery(unittest.TestCase):
         self.assertEqual(params, {'pipeline': 'pl_taxi_master', 'source': 'yellow_taxi_tripdata'})
         self.assertIn('b.pipeline_name = %(pipeline)s', sql)
         self.assertIn('b.source_name = %(source)s', sql)
+
+    def test_blockers_scoping_and_supersession_offline_sql(self):
+        # Execute the production predicate in SQLite, adapting only bind syntax.
+        # This verifies relational cases, not PostgreSQL locking/type behavior.
+        with sqlite3.connect(':memory:') as database:
+            database.execute("ATTACH DATABASE ':memory:' AS control")
+            database.execute('CREATE TABLE control.etl_batch '
+                             '(batch_id INTEGER, pipeline_name TEXT, source_name TEXT, status TEXT)')
+            database.execute('CREATE TABLE control.etl_file '
+                             '(batch_id INTEGER, source_file TEXT, file_status TEXT)')
+
+            def batch(identifier, status, files=(), pipeline='pl_taxi_master', source='yellow_taxi_tripdata'):
+                database.execute('INSERT INTO control.etl_batch VALUES (?,?,?,?)',
+                                 (identifier, pipeline, source, status))
+                database.executemany('INSERT INTO control.etl_file VALUES (?,?,?)',
+                                     [(identifier, name, state) for name, state in files])
+
+            batch(1, 'FAILED')  # No file evidence: unresolved.
+            batch(2, 'FAILED', [('superseded', 'FAILED')])
+            batch(3, 'SUCCESS', [('superseded', 'STAGED')])
+            batch(4, 'FAILED', [('part_a', 'FAILED'), ('part_b', 'FAILED')])
+            batch(5, 'SUCCESS', [('part_a', 'STAGED')])  # Partial supersession still blocks.
+            batch(6, 'FAILED', [('wrong_pipeline', 'FAILED')])
+            batch(7, 'SUCCESS', [('wrong_pipeline', 'STAGED')], pipeline='other')
+            batch(8, 'FAILED', [('wrong_source', 'FAILED')])
+            batch(9, 'SUCCESS', [('wrong_source', 'STAGED')], source='other')
+            batch(10, 'FAILED', [('not_staged', 'FAILED')])
+            batch(11, 'SUCCESS', [('not_staged', 'VALIDATED')])
+            batch(12, 'FAILED', [('failed_again', 'FAILED')])
+            batch(13, 'FAILED', [('failed_again', 'STAGED')])
+            batch(14, 'SUCCESS', [('older_success', 'STAGED')])
+            batch(15, 'FAILED', [('older_success', 'FAILED')])
+            batch(16, 'CANCELLED')
+            batch(17, 'RUNNING', pipeline='other')
+            batch(18, 'FAILED', source='other')
+            for identifier, status in enumerate(
+                    ('CREATED', 'RUNNING', 'STAGED', 'DBT_RUNNING', 'RECONCILING', 'STALE'), 20):
+                batch(identifier, status, [('superseded', 'STAGED')])
+            batch(30, 'SUCCESS', [('superseded', 'STAGED')])  # Active is never superseded.
+
+            def execute(sql, params, fetch):
+                self.assertTrue(fetch)
+                self.assertEqual(params, {'pipeline': 'pl_taxi_master', 'source': 'yellow_taxi_tripdata'})
+                sql = sql.replace('%(pipeline)s', ':pipeline').replace('%(source)s', ':source')
+                return [{'batch_id': identifier, 'status': status}
+                        for identifier, status in database.execute(sql, params)]
+
+            with patch.object(self.module.runner, 'execute', side_effect=execute):
+                result = self.module.blockers()
+            self.assertEqual([item['batch_id'] for item in result],
+                             [1, 4, 6, 8, 10, 12, 13, 15, 20, 21, 22, 23, 24, 25])
+
+    def test_range_precedence_dotenv_process_cli_and_builtin(self):
+        m = self.module
+        for process, dotenv, cli, expected in (
+                ({}, {}, [], ('2024-01', '2025-12')),
+                ({}, {'DDS_FROM_MONTH': '2024-02', 'DDS_TO_MONTH': '2024-06'}, [],
+                 ('2024-02', '2024-06')),
+                ({'DDS_FROM_MONTH': '2024-03', 'DDS_TO_MONTH': '2024-07'},
+                 {'DDS_FROM_MONTH': '2024-02', 'DDS_TO_MONTH': '2024-06'}, [],
+                 ('2024-03', '2024-07')),
+                ({'DDS_FROM_MONTH': '2024-03', 'DDS_TO_MONTH': '2024-07'},
+                 {'DDS_FROM_MONTH': '2024-02', 'DDS_TO_MONTH': '2024-06'},
+                 ['--from-month', '2024-04', '--to-month', '2024-05'], ('2024-04', '2024-05'))):
+            with self.subTest(expected=expected), tempfile.TemporaryDirectory() as directory:
+                root = Path(directory)
+                (root / '.env').write_text('\n'.join(key + '=' + value for key, value in dotenv.items()),
+                                           encoding='utf-8')
+                path = root / 'catalog.csv'
+                path.write_text(catalog([row()]), encoding='utf-8')
+                # Use the real dotenv loader, with synthetic files and no DB connection.
+                with patch.dict(m.os.environ, {**process, 'DDS_CATALOG_PATH': str(path)}, clear=True), \
+                     patch.object(m.runner, 'ROOT', root), \
+                     patch.object(m, 'read_catalog', return_value=[]) as read, \
+                     patch.object(m.runner, 'runner_lock', return_value=nullcontext()), \
+                     patch.object(m, 'history', return_value=[]), patch.object(m, 'blockers', return_value=[]), \
+                     patch.object(m.runner, 'require_no_pending_cleanup'), \
+                     patch.object(m.runner, 'require_no_pending_replacement'):
+                    self.assertEqual(m.trigger(['--plan'] + cli), 0)
+                    self.assertEqual(read.call_args.args[1:], expected)
 
     def run_trigger(self, successful=(), blocked=(), gate_error=None, dispatch_error=None, plan=False):
         m = self.module
