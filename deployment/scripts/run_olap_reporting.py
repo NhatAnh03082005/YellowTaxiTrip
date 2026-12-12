@@ -241,17 +241,26 @@ def verify_dds_manifest(cursor, manifest):
         verify_fact_reconciliation(row, totals)
 
 
-def dbt_snapshot(executable, artifacts, schema, manifest, environment):
+def reporting_profiles(artifacts):
     profiles = artifacts / 'profiles'
     profiles.mkdir()
     shutil.copyfile(ROOT / 'dbt_project/profiles.yml.example', profiles / 'profiles.yml')
-    variables = {
+    return profiles
+
+
+def reporting_variables(schema, manifest):
+    return {
         'dbt_minimal_mode': True,
         'olap_reporting_enabled': True,
         'olap_reporting_schema': schema,
         'olap_file_version_ids': [row['file_version_id'] for row in manifest],
         'olap_source_months': [row['source_year_month'] for row in manifest],
     }
+
+
+def dbt_snapshot(executable, artifacts, schema, manifest, environment):
+    profiles = reporting_profiles(artifacts)
+    variables = reporting_variables(schema, manifest)
     counts = {}
     for operation, selector in (('run', 'olap_reporting_build'), ('test', 'olap_reporting_tests')):
         target = artifacts / f'{operation}_target'
@@ -359,6 +368,197 @@ def write_json(path, value):
     path.write_text(json.dumps(value, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
 
 
+def manifest_sources(manifest):
+    return [{key: row[key] for key in (
+        'source_file', 'source_year_month', 'source_file_sha256', 'file_version_id',
+        'batch_id', 'schema_version', 'schema_fingerprint', 'content_length',
+        'source_rows', 'fact_rows',
+    )} for row in manifest]
+
+
+def checkpoint_definition_digest():
+    project = ROOT / 'dbt_project'
+    files = [Path(__file__).resolve(), project / 'dbt_project.yml', project / 'profiles.yml.example',
+             project / 'selectors.yml', project / 'tests/singular/olap_reporting_scope.sql',
+             project / 'tests/singular/olap_reporting_parity.sql']
+    files.extend(path for directory in ('macros', 'models')
+                 for path in (project / directory).rglob('*')
+                 if path.is_file() and path.suffix in ('.sql', '.yml', '.yaml'))
+    digest = hashlib.sha256()
+    for path in sorted(files):
+        digest.update(path.relative_to(ROOT).as_posix().encode())
+        digest.update(b'\0')
+        digest.update(hashlib.sha256(path.read_bytes()).digest())
+    return digest.hexdigest()
+
+
+def read_checkpoint(cursor, name):
+    cursor.execute("SELECT to_regclass('olap.reporting_checkpoint') AS relation")
+    if cursor.fetchone()['relation'] is None:
+        return None
+    cursor.execute("""
+        SELECT snapshot_schema, completed_months, source_digest, definition_digest,
+               published_at
+        FROM olap.reporting_checkpoint WHERE checkpoint_name = %s
+    """, (name,))
+    return cursor.fetchone()
+
+
+def checkpoint_progress(name, state):
+    months = MONTHS['full24']
+    completed = state['completed_months'] if state else []
+    if completed != list(months[:len(completed)]) or len(completed) > len(months):
+        raise RuntimeError('Invalid checkpoint month sequence')
+    published = state is not None and state['published_at'] is not None
+    if published != (len(completed) == len(months)):
+        raise RuntimeError('Checkpoint publication and month sequence disagree')
+    return {
+        'checkpoint': name,
+        'snapshot_schema': state['snapshot_schema'] if state else None,
+        'completed': len(completed),
+        'total': len(months),
+        'last_completed': completed[-1] if completed else None,
+        'next_month': months[len(completed)] if len(completed) < len(months) else None,
+        'published': published,
+    }
+
+
+def compile_checkpoint(executable, artifacts, schema, manifest, source, environment):
+    variables = reporting_variables(schema, manifest)
+    variables.update(olap_checkpoint_month=source['source_year_month'],
+                     olap_checkpoint_file_version_id=source['file_version_id'])
+    profiles = reporting_profiles(artifacts)
+    target = artifacts / 'compile_target'
+    subprocess.run([
+        executable, '--log-path', str(artifacts / 'compile_logs'),
+        'compile', '--select', 'tag:olap_reporting', 'tag:olap_reporting_test',
+        '--indirect-selection', 'empty', '--target-path', str(target),
+        '--project-dir', str(ROOT / 'dbt_project'), '--profiles-dir', str(profiles),
+        '--vars', json.dumps(variables),
+    ], cwd=ROOT, env=environment, check=True)
+    nodes = json.loads((target / 'manifest.json').read_text(encoding='utf-8'))['nodes']
+    models = {node['alias']: node for node in nodes.values()
+              if node['resource_type'] == 'model' and 'olap_reporting' in node['tags']}
+    if set(models) != REQUIRED_TABLES:
+        raise RuntimeError('Compiled OLAP models differ from the reporting table contract')
+    tests = {key: nodes.get(key, {}) for key in REQUIRED_TESTS}
+    if any(not node.get('compiled_code', '').strip() for node in (*models.values(), *tests.values())):
+        raise RuntimeError('Missing compiled SQL for a reporting model or required test')
+    if any(node['schema'] != schema for node in models.values()):
+        raise RuntimeError('Compiled OLAP model points outside the candidate snapshot')
+    return models, tests
+
+
+def write_checkpoint_slice(cursor, schema, models, tests, first_month):
+    from psycopg2 import sql
+
+    for name, node in sorted(models.items()):
+        config = node['config']
+        if not first_month and not config['meta']['olap_checkpoint_sliced']:
+            continue
+        relation = sql.Identifier(schema, name)
+        query = sql.SQL(node['compiled_code'].strip().removesuffix(';'))
+        if first_month:
+            cursor.execute(sql.SQL('CREATE TABLE {} AS {}').format(relation, query))
+            result = cursor.statusmessage
+            for index in config['indexes']:
+                if not index.get('unique') or not index.get('columns'):
+                    raise RuntimeError(f'Expected unique reporting index for {name}')
+                columns = sql.SQL(', ').join(map(sql.Identifier, index['columns']))
+                cursor.execute(sql.SQL('CREATE UNIQUE INDEX ON {} ({})').format(relation, columns))
+        else:
+            cursor.execute(sql.SQL('INSERT INTO {} {}').format(relation, query))
+            result = f'{cursor.rowcount} rows'
+        print(f'{name}: {result}', flush=True)
+    for key, node in sorted(tests.items()):
+        query = sql.SQL(node['compiled_code'].strip().removesuffix(';'))
+        cursor.execute(sql.SQL('SELECT * FROM ({}) AS failures LIMIT 1').format(query))
+        failure = cursor.fetchone()
+        if failure is not None:
+            raise RuntimeError(f'{key} failed: {dict(failure)}')
+        print(f'{key}: PASS', flush=True)
+
+
+def build_checkpoint_month(cursor, name, schema, data_kind, artifacts, executable,
+                           environment, reader_role):
+    from psycopg2 import sql
+
+    lock_dds(cursor)
+    previous = read_checkpoint(cursor, name)
+    progress = checkpoint_progress(name, previous)
+    if progress['published']:
+        return progress, None
+
+    manifest = get_dds_manifest(cursor, read_catalog_scope('full24'))
+    source_digest = hashlib.sha256(json.dumps(
+        {'data_kind': data_kind, 'files': manifest}, sort_keys=True, default=str
+    ).encode()).hexdigest()
+    definition_digest = checkpoint_definition_digest()
+    if previous and (previous['source_digest'] != source_digest
+                     or previous['definition_digest'] != definition_digest):
+        raise RuntimeError('DDS inputs or OLAP definitions changed since this checkpoint; '
+                           'restore the pinned inputs or intentionally use a new checkpoint name')
+
+    month = progress['next_month']
+    position = progress['completed']
+    source = manifest[position]
+    if source['source_year_month'] != month:
+        raise RuntimeError('Checkpoint and verified source manifest order disagree')
+    final_month = position + 1 == len(MONTHS['full24'])
+    schema = progress['snapshot_schema'] or schema
+    if not SCHEMA_PATTERN.fullmatch(schema):
+        raise RuntimeError('Invalid candidate schema name')
+    print(f'{name}: checking DDS for {month} ({position + 1}/{len(MONTHS["full24"])})', flush=True)
+    if environment.get('DBT_WORK_MEM_MB'):
+        cursor.execute("SELECT set_config('work_mem', %s, true)",
+                       (environment['DBT_WORK_MEM_MB'] + 'MB',))
+    verify_dds_manifest(cursor, manifest if final_month else [source])
+    if previous:
+        if set(verify_tables(cursor, schema)) != REQUIRED_TABLES:
+            raise RuntimeError('The checkpoint schema contains unexpected tables')
+    else:
+        cursor.execute('CREATE SCHEMA IF NOT EXISTS olap')
+        cursor.execute("""
+            CREATE TABLE IF NOT EXISTS olap.reporting_checkpoint (
+                checkpoint_name text PRIMARY KEY,
+                snapshot_schema name NOT NULL UNIQUE,
+                source_digest text NOT NULL,
+                definition_digest text NOT NULL,
+                completed_months text[] NOT NULL DEFAULT '{}',
+                published_at timestamptz
+            )
+        """)
+        cursor.execute("""
+            INSERT INTO olap.reporting_checkpoint
+              (checkpoint_name, snapshot_schema, source_digest, definition_digest)
+            VALUES (%s, %s, %s, %s)
+        """, (name, schema, source_digest, definition_digest))
+        cursor.execute(sql.SQL('CREATE SCHEMA {}').format(sql.Identifier(schema)))
+
+    artifacts.mkdir(parents=True, exist_ok=False)
+    print(f'Building {month} in {schema}; artifacts: {artifacts}', flush=True)
+    models, tests = compile_checkpoint(executable, artifacts, schema, manifest, source, environment)
+    write_checkpoint_slice(cursor, schema, models, tests, first_month=previous is None)
+    snapshot = None
+    if final_month:
+        snapshot = {
+            'scope': 'full24', 'snapshot_schema': schema, 'data_kind': data_kind,
+            'sources': manifest_sources(manifest), 'tables': verify_tables(cursor, schema),
+            'checkpoint': {'name': name, 'months': list(MONTHS['full24']),
+                           'tests_per_month': sorted(REQUIRED_TESTS)},
+            'git_head': git_head(),
+        }
+        snapshot['published_at'] = publish(cursor, snapshot, reader_role)
+    cursor.execute("""
+        UPDATE olap.reporting_checkpoint
+        SET completed_months = array_append(completed_months, %s),
+            published_at = %s
+        WHERE checkpoint_name = %s
+        RETURNING snapshot_schema, completed_months, published_at
+    """, (month, snapshot['published_at'] if snapshot else None, name))
+    return checkpoint_progress(name, cursor.fetchone()), snapshot
+
+
 def git_head():
     try:
         return subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True,
@@ -394,9 +594,15 @@ def main():
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument('--check-only', action='store_true', help='Verify scope and DDS without building')
     mode.add_argument('--export-to', type=Path, help='Export the published snapshot into a new directory')
+    mode.add_argument('--checkpoint', metavar='NAME', help='Build exactly one pending full24 month')
+    mode.add_argument('--checkpoint-status', metavar='NAME', help='Read full24 checkpoint progress')
     parser.add_argument('--dbt', help='Path to a working dbt executable')
     parser.add_argument('--reader-role', help='Existing reporting reader role to grant access to')
     args = parser.parse_args()
+    checkpoint_name = args.checkpoint if args.checkpoint is not None else args.checkpoint_status
+    if checkpoint_name is not None and (args.scope != 'full24'
+            or not re.fullmatch(r'[a-z0-9][a-z0-9_-]{0,62}', checkpoint_name)):
+        parser.error('Checkpoint modes require full24 and a name of 1–63 lowercase letters, digits, hyphens or underscores')
     settings()
     if os.environ.get('POSTGRES_DB') != args.expect_database or not os.environ.get('POSTGRES_USER'):
         parser.error('Set POSTGRES_DB and POSTGRES_USER for the intended target; database must match --expect-database')
@@ -405,45 +611,55 @@ def main():
     schema = 'olap_run_' + run_id
     artifacts = ROOT / 'data/work/olap_reporting' / run_id
     snapshot = None
+    progress = None
     try:
         with closing(connection()) as conn, conn:
             with conn.cursor(cursor_factory=RealDictCursor) as cursor:
-                if args.export_to:
+                if args.export_to or args.checkpoint_status:
                     cursor.execute('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY')
                 cursor.execute('SELECT current_database() AS db')
                 if cursor.fetchone()['db'] != args.expect_database:
                     raise RuntimeError('Connected database differs from --expect-database')
                 cursor.execute("SELECT to_regclass('qa_fixture.provenance') IS NOT NULL AS is_fixture")
                 data_kind = 'synthetic_fixture' if cursor.fetchone()['is_fixture'] else 'dds'
+                if args.checkpoint_status:
+                    print(json.dumps(checkpoint_progress(checkpoint_name,
+                                                         read_checkpoint(cursor, checkpoint_name))))
+                    return
                 if args.export_to:
                     print(export_publication(cursor, args.scope, args.export_to, data_kind))
                     return
-                lock_dds(cursor)
-                manifest = get_dds_manifest(cursor, read_catalog_scope(args.scope))
-                verify_dds_manifest(cursor, manifest)
-                sources = [{key: row[key] for key in (
-                    'source_file', 'source_year_month', 'source_file_sha256', 'file_version_id',
-                    'batch_id', 'schema_version', 'schema_fingerprint', 'content_length',
-                    'source_rows', 'fact_rows',
-                )} for row in manifest]
-                if args.check_only:
-                    print(json.dumps({'scope': args.scope, 'data_kind': data_kind, 'sources': sources}, indent=2))
-                    return
-                artifacts.mkdir(parents=True, exist_ok=False)
-                print(f'Building {schema} in {args.expect_database}; artifacts: {artifacts}', flush=True)
-                counts = dbt_snapshot(args.dbt or dbt_executable(), artifacts, schema,
-                                      manifest, dbt_environment())
-                snapshot = {
-                    'scope': args.scope,
-                    'snapshot_schema': schema,
-                    'data_kind': data_kind,
-                    'sources': sources,
-                    'tables': verify_tables(cursor, schema),
-                    'dbt_runs': counts,
-                    'git_head': git_head(),
-                }
-                snapshot['published_at'] = publish(cursor, snapshot, args.reader_role)
-        print(f'Published {schema} for {args.scope}', flush=True)
+                if args.checkpoint:
+                    progress, snapshot = build_checkpoint_month(
+                        cursor, checkpoint_name, schema, data_kind, artifacts,
+                        args.dbt or dbt_executable(), dbt_environment(), args.reader_role)
+                else:
+                    lock_dds(cursor)
+                    manifest = get_dds_manifest(cursor, read_catalog_scope(args.scope))
+                    verify_dds_manifest(cursor, manifest)
+                    sources = manifest_sources(manifest)
+                    if args.check_only:
+                        print(json.dumps({'scope': args.scope, 'data_kind': data_kind, 'sources': sources}, indent=2))
+                        return
+                    artifacts.mkdir(parents=True, exist_ok=False)
+                    print(f'Building {schema} in {args.expect_database}; artifacts: {artifacts}', flush=True)
+                    counts = dbt_snapshot(args.dbt or dbt_executable(), artifacts, schema,
+                                          manifest, dbt_environment())
+                    snapshot = {
+                        'scope': args.scope,
+                        'snapshot_schema': schema,
+                        'data_kind': data_kind,
+                        'sources': sources,
+                        'tables': verify_tables(cursor, schema),
+                        'dbt_runs': counts,
+                        'git_head': git_head(),
+                    }
+                    snapshot['published_at'] = publish(cursor, snapshot, args.reader_role)
+        if progress is not None:
+            print(json.dumps(progress), flush=True)
+        if snapshot is None:
+            return
+        print(f'Published {snapshot["snapshot_schema"]} for {args.scope}', flush=True)
         try:
             write_json(artifacts / 'publication.json', snapshot)
         except OSError as error:

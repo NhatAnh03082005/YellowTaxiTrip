@@ -2,7 +2,7 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
 
 from deployment.scripts import run_olap_reporting as reporting
 
@@ -15,6 +15,40 @@ class ReportingGates(unittest.TestCase):
         self.assertEqual([row.filename for row in selected],
                          [f'yellow_tripdata_{row.month}.parquet' for row in selected])
         self.assertEqual(len(reporting.read_catalog_scope('full24')), 24)
+
+    def test_checkpoint_uses_the_next_month_and_requires_all_months_to_publish(self):
+        months = list(reporting.MONTHS['full24'])
+        state = {'snapshot_schema': 'olap_run_test', 'completed_months': months[:2],
+                 'published_at': None}
+        self.assertEqual(reporting.checkpoint_progress('qa', None)['next_month'], '2024-01')
+        progress = reporting.checkpoint_progress('qa', state)
+        self.assertEqual((progress['completed'], progress['next_month']), (2, '2024-03'))
+        with self.assertRaisesRegex(RuntimeError, 'sequence'):
+            reporting.checkpoint_progress('qa', {**state, 'completed_months': [months[1]]})
+        with self.assertRaisesRegex(RuntimeError, 'publication'):
+            reporting.checkpoint_progress('qa', {**state, 'published_at': '2026-12-12'})
+        with self.assertRaisesRegex(RuntimeError, 'publication'):
+            reporting.checkpoint_progress('qa', {**state, 'completed_months': months})
+        finished = reporting.checkpoint_progress('qa', {
+            **state, 'completed_months': months, 'published_at': '2026-12-12',
+        })
+        self.assertTrue(finished['published'])
+        self.assertIsNone(finished['next_month'])
+
+    def test_checkpoint_rejects_changed_dds_inputs_before_candidate_writes(self):
+        cursor = Mock()
+        state = {'snapshot_schema': 'olap_run_test', 'completed_months': ['2024-01'],
+                 'published_at': None, 'source_digest': 'old-inputs', 'definition_digest': 'same'}
+        with (
+            patch.object(reporting, 'lock_dds'),
+            patch.object(reporting, 'read_checkpoint', return_value=state),
+            patch.object(reporting, 'get_dds_manifest', return_value=[{'file_version_id': 2}]),
+            patch.object(reporting, 'checkpoint_definition_digest', return_value='same'),
+        ):
+            with self.assertRaisesRegex(RuntimeError, 'DDS inputs or OLAP definitions changed'):
+                reporting.build_checkpoint_month(cursor, 'qa', 'olap_run_unused', 'dds',
+                                                  Path('unused'), 'dbt', {}, None)
+        cursor.execute.assert_not_called()
 
     def test_dbt_success_with_zero_tests_does_not_allow_publication(self):
         with TemporaryDirectory() as directory:

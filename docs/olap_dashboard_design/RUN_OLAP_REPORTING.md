@@ -29,6 +29,30 @@ Mỗi lượt job kiểm danh sách tên file, tháng, SHA-256, schema và độ
 
 Job gọi selector `olap_reporting_build` rồi `olap_reporting_tests`. Hai test `olap_reporting_scope` và `olap_reporting_parity` phải PASS, và các bảng cần có mặt đầy đủ. `olap.reporting_publication` cập nhật một lần theo scope sau các bước đó. Bản trước vẫn dùng được nếu lượt mới dừng giữa chừng. Log, dbt artifacts và manifest bản công bố nằm dưới `data/work/olap_reporting/<run-id>`. Mỗi generation có schema riêng; khi rà dung lượng, phân biệt schema đang được tham chiếu với schema ứng viên hoặc bản cũ.
 
+### 2.1. Máy ít dung lượng: chạy và tiếp tục từng tháng
+
+Với `full24`, thay lệnh build thông thường bằng `--checkpoint` và dùng lại **đúng một tên** khi chạy tiếp:
+
+~~~powershell
+$checkpoint = 'full24-local'
+$env:DBT_WORK_MEM_MB = '64'
+# Tùy chọn: hạn chế file tạm cho từng tiến trình PostgreSQL của job, không giới hạn WAL.
+# Yêu cầu role có quyền SET temp_file_limit. Chỉ đặt trong cửa sổ dành cho OLAP.
+# $env:PGOPTIONS = '-c temp_file_limit=3GB -c max_parallel_workers_per_gather=0'
+
+& $controller $job --scope full24 --expect-database $database --checkpoint-status $checkpoint
+& $controller $job --scope full24 --expect-database $database --checkpoint $checkpoint --dbt $reportingDbt
+if ($LASTEXITCODE -ne 0) { throw 'Tháng chưa được ghi checkpoint. Giữ nguyên tên để thử lại.' }
+~~~
+
+Mỗi lần gọi `--checkpoint` hoàn tất tối đa **một tháng** rồi thoát. JSON cuối lượt gồm `completed`, `total`, `last_completed`, `next_month`, `snapshot_schema` và `published`. `--checkpoint-status` chỉ đọc tiến độ. Lượt đầu chưa có dòng checkpoint sẽ hiện `completed=0`. Gọi lại tên đã hoàn tất chỉ trả về trạng thái. Tên khác tạo một ứng viên riêng và dùng thêm dung lượng.
+
+Runner chốt danh sách 24 phiên bản DDS và chữ ký định nghĩa OLAP. Nếu đổi phiên bản dữ liệu hoặc code SQL/Python liên quan trong lúc tạm dừng, runner từ chối tiếp tục trên cùng ứng viên. Trong từng lượt, job đối soát file của tháng đó với Fact, dùng dbt để biên dịch các model và hai test hiện có, rồi nạp và kiểm thử trực tiếp trong một giao dịch PostgreSQL. Các KPI chia theo **tháng sự kiện** trên tập 24 phiên bản đã chốt, riêng hai bảng audit chia theo **file nguồn**. Các dimension được tạo một lần và kiểm tra ở mỗi tháng. Tháng cuối đối soát lại toàn bộ Fact theo file trước khi chạy test cuối và công bố.
+
+Tiến độ ở `olap.reporting_checkpoint` được commit cùng các bảng OLAP của tháng. Khi mất điện hoặc lỗi trước commit, chạy lại cùng tên sẽ xử lý tháng đó; nếu commit đã xong dù PowerShell chưa kịp in kết quả, `--checkpoint-status` sẽ hiện tháng kế tiếp. Job chỉ ghi trong schema ứng viên và schema `olap`; không nạp lại DDS. Sau tháng 24, schema ứng viên trở thành bản công bố `full24`. Nếu truyền `--reader-role` cho tài khoản Power BI riêng, cần có cờ này ở lần công bố.
+
+Chỉ dừng Docker hoặc compact sau khi lệnh đã kết thúc. Giữ nguyên volume PostgreSQL, schema `olap_run_...` của checkpoint và `olap.reporting_checkpoint`. Có thể chuyển log và dbt artifacts ra ổ khác để giữ bằng chứng. Lần chạy tiếp lấy tiến độ từ database. Compact tùy theo dung lượng thật còn trên Windows; job theo tháng giảm phần tạm phải xử lý cùng lúc, nhưng OLAP đã hoàn thành vẫn tích lũy và WAL vẫn cần chỗ.
+
 ## 3. Xuất gói dữ liệu OLAP
 
 ~~~powershell
