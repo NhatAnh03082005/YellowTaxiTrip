@@ -168,7 +168,7 @@ Phân nhánh chất lượng không làm thay đổi grain. Technical reject, bu
 
 ![Hình 2. Star Schema đích với sáu dimension vật lý](report_assets/figure_star.png)
 
-Quan hệ logic là 1:N từ dimension đến Fact. Date, Time và Zone là conformed dimensions dùng hai vai trò pickup/dropoff. Trong semantic layer có thể dùng role views để giữ các relationship active rõ ràng; dữ liệu vật lý không cần nhân đôi dimension. Repo Power BI hiện chỉ có các thư mục giữ chỗ, nên role views/relationships trên dashboard được xem là tổ chức đích, chưa phải semantic model đã nghiệm thu.
+Quan hệ logic là 1:N từ dimension đến Fact. Date, Time và Zone dùng chung định nghĩa và đóng hai vai trò pickup/dropoff. Trong Power BI, hai bảng `Pickup Zone` và `Dropoff Zone` lấy từ cùng một dimension nguồn để lọc độc lập hai đầu của tuyến. Phân tích sự kiện dùng giờ, ngày và khu vực của vai trò đang xét. Chỉ số chuyến và doanh thu ở Overview lấy kỳ theo ngày đón.
 
 | Dimension | Khóa và thuộc tính hiện thực | Ghi chú cập nhật so với thiết kế ban đầu |
 |---|---|---|
@@ -369,11 +369,13 @@ Một dbt build không phải một transaction duy nhất. Fact có thể rollb
 
 Single writer bảo vệ staging/workspace; advisory transaction lock trong từng materialization không thay khóa toàn pipeline. Heartbeat giúp nhận diện job treo; STALE không tự đồng nghĩa có thể xóa dữ liệu hoặc ép SUCCESS. Scheduler/trigger gọi chính pipeline Mage và do đó đi qua cùng control path với chạy thủ công; không có nhánh rút gọn bỏ tests, reconciliation hoặc cleanup. Cần lưu ảnh và log trigger thực tế sau backfill để xác nhận lịch chạy trong môi trường nộp bài.
 
-### 8.4. OLAP hậu xử lý, tách khỏi đường nạp DDS [ĐÍCH]
+### 8.4. OLAP hậu xử lý, tách khỏi đường nạp DDS
 
 Daily aggregate theo pickup_date phải tính lại trên tất cả Fact của ngày bị tác động, bao gồm record đến từ file khác. Nếu chỉ aggregate current file rồi overwrite cả ngày, các chuyến thuộc file khác sẽ bị mất trong reporting. Replacement phải chụp affected dates/source months từ old và new trước mutation, sau đó xóa/rebuild các nhóm tương ứng; nhóm biến mất không được giữ stale.
 
-DDS mới lưu `dbt_minimal_affected_grains` trước Fact mutation. Các OLAP models legacy còn hiện diện nhưng bị disabled trong minimal mode để không đọc các physical columns đã chuẩn hóa khỏi Fact. Sau khi 24 tháng DDS hoàn tất, OLAP có thể được dựng hoặc rebuild độc lập trên dữ liệu đã công bố; lỗi OLAP không được rollback watermark DDS. Ba aggregate daily/monthly zone/monthly route là hướng nền tảng, nhưng chưa có evidence integration minimal OLAP đầy đủ để trình bày như kết quả thực đo.
+Job reporting đọc các phiên bản Fact đã qua đối soát, dựng 16 bảng trong một schema riêng rồi kiểm phạm vi và số liệu với DDS. Chỉ khi các kiểm tra đạt, job mới công bố tên schema cho Power BI. Nhóm dùng phạm vi `full24` cho bản hai năm và `demo4` cho các ca thử trên bốn tháng 05–06/2024 và 05–06/2025. Hai phạm vi có publication riêng. [Quy trình và kết quả OLAP demo4](../docs/olap_dashboard_design/RUN_OLAP_REPORTING.md)
+
+Ví dụ, mỗi dòng `fact_taxi_trip` là một bản ghi chuyến được giữ sau kiểm tra chất lượng và xử lý trùng. `olap_daily_kpi` gộp các chuyến theo ngày đón và giữ cả số chuyến lẫn tổng doanh thu đủ điều kiện. Khi chọn tháng 06/2025 trong Overview, Power BI cộng các dòng ngày được lọc, ra **3.975.996 chuyến** và **117.822.817,48 USD**. Doanh thu bình quân bằng tổng doanh thu chia tổng số chuyến, xấp xỉ **29,63 USD/chuyến**. Khi đổi bộ lọc tháng, Power BI tính lại từ hai tổng trong kỳ mới. [Định nghĩa KPI và phạm vi bộ lọc](../powerbi/docs/ASSIGNMENT_ACCEPTANCE.md)
 
 ## 9. TỐI ƯU HIỆU NĂNG VÀ DUNG LƯỢNG
 
