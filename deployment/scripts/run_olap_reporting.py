@@ -118,7 +118,8 @@ def lock_dds(cursor):
             raise RuntimeError(f'DDS or reporting writer is active ({name}); retry in a quiet window')
     cursor.execute("""
         LOCK TABLE control.etl_batch, control.etl_file, control.etl_replacement,
-          control.etl_backfill_file, control.source_file_version, control.file_reconciliation_history,
+          control.etl_backfill_run, control.etl_backfill_file,
+          control.source_file_version, control.file_reconciliation_history,
           dds.fact_taxi_trip, dds.dim_date, dds.dim_time, dds.dim_zone,
           dds.dim_vendor, dds.dim_payment_type, dds.dim_rate_code
         IN SHARE MODE NOWAIT
@@ -137,25 +138,61 @@ def lock_dds(cursor):
 
 
 def get_dds_manifest(cursor, files):
+    # Older DDS snapshots predate the ownership columns. Reading them through
+    # to_jsonb keeps those snapshots readable, with a unique legacy child required.
     cursor.execute("""
         WITH latest AS (
-            SELECT DISTINCT ON (f.source_file) f.source_file, f.file_version_id, f.batch_id
+            SELECT DISTINCT ON (f.source_file)
+                   f.source_file, f.file_version_id, f.batch_id, f.source_year_month AS staged_month,
+                   b.pipeline_name, b.source_name, b.ended_at,
+                   (to_jsonb(b)->>'backfill_run_id')::bigint AS owner_run_id,
+                   to_jsonb(b)->>'source_year_month' AS owner_month
             FROM control.etl_file f
             JOIN control.etl_batch b USING (batch_id)
             WHERE f.source_file = ANY(%s) AND b.status = 'SUCCESS'
+              AND b.pipeline_name = 'pl_taxi_master' AND b.source_name = 'yellow_taxi_tripdata'
               AND f.file_status = 'STAGED' AND f.file_version_id IS NOT NULL
-            ORDER BY f.source_file, b.batch_id DESC
+            ORDER BY f.source_file, b.ended_at DESC NULLS LAST, b.batch_id DESC
         )
         SELECT l.source_file, v.source_year_month, l.batch_id, l.file_version_id,
                v.source_file_sha256, v.schema_fingerprint, v.schema_version, v.content_length,
                h.successful_batch_id, h.source_rows, h.fact_rows, h.source_row_delta,
                h.trusted_row_delta, h.measure_details,
-               EXISTS (SELECT 1 FROM control.etl_backfill_file c
-                       WHERE c.batch_id = l.batch_id AND c.cleanup_status <> 'SUCCESS') AS cleanup_pending
+               l.staged_month = v.source_year_month
+                   AND (l.owner_run_id IS NULL) = (l.owner_month IS NULL)
+                   AND (l.owner_month IS NULL OR l.owner_month = v.source_year_month)
+                   AND cleanup.scope_ok AS cleanup_scope_ok,
+               cleanup.pending AS cleanup_pending
         FROM latest l
         JOIN control.source_file_version v ON v.file_version_id = l.file_version_id
             AND v.source_file = l.source_file
         LEFT JOIN control.file_reconciliation_history h ON h.file_version_id = l.file_version_id
+        CROSS JOIN LATERAL (
+            SELECT count(*) = 1 AND bool_and(
+                       c.source_year_month = v.source_year_month
+                       AND c.file_version_id IS NOT DISTINCT FROM l.file_version_id
+                       AND r.pipeline_name = l.pipeline_name AND r.source_name = l.source_name
+                       AND c.source_year_month BETWEEN r.source_month_from AND r.source_month_to
+                       -- Legacy Mage could create the parent after Staging, before DDS finished.
+                       AND r.started_at <= l.ended_at
+                       AND (l.owner_run_id IS NOT NULL
+                            OR r.validation_evidence->>'outcome' IS DISTINCT FROM 'SKIPPED')
+                       AND NOT EXISTS (
+                           SELECT 1 FROM control.etl_batch skipped
+                           WHERE skipped.pipeline_name = l.pipeline_name AND skipped.source_name = l.source_name
+                             AND skipped.status = 'CANCELLED' AND skipped.error_code = 'ALREADY_PROCESSED'
+                             AND skipped.ended_at >= l.ended_at
+                             AND to_jsonb(skipped)->>'backfill_run_id' = c.backfill_run_id::text
+                             AND to_jsonb(skipped)->>'source_year_month' = c.source_year_month
+                       )
+                   ) AS scope_ok,
+                   bool_or(c.status IS DISTINCT FROM 'SUCCESS'
+                           OR c.cleanup_status IS DISTINCT FROM 'SUCCESS') AS pending
+            FROM control.etl_backfill_file c
+            JOIN control.etl_backfill_run r USING (backfill_run_id)
+            WHERE c.batch_id = l.batch_id
+              AND (l.owner_run_id IS NULL OR c.backfill_run_id = l.owner_run_id)
+        ) cleanup
     """, ([entry.filename for entry in files],))
     by_file = {row['source_file']: dict(row) for row in cursor.fetchall()}
     for entry in files:
@@ -170,6 +207,8 @@ def get_dds_manifest(cursor, files):
             raise RuntimeError(f'Latest successful DDS version differs from the catalog for {entry.filename}')
         if row['successful_batch_id'] != row['batch_id'] or row['measure_details'] is None:
             raise RuntimeError(f'Successful DDS batch lacks reconciliation evidence for {entry.filename}')
+        if not row.pop('cleanup_scope_ok'):
+            raise RuntimeError(f'Successful DDS batch lacks matching cleanup evidence for {entry.filename}')
         if row['cleanup_pending']:
             raise RuntimeError(f'Successful DDS batch still needs cleanup for {entry.filename}')
     return [by_file[entry.filename] for entry in files]

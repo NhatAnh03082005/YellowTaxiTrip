@@ -46,7 +46,7 @@ class ReportingGates(unittest.TestCase):
             'source_file_sha256': file.sha256, 'schema_fingerprint': file.schema_fingerprint,
             'schema_version': file.schema_version, 'content_length': file.content_length,
             'file_version_id': 101, 'batch_id': 101, 'successful_batch_id': 101,
-            'measure_details': {}, 'cleanup_pending': True,
+            'measure_details': {}, 'cleanup_scope_ok': True, 'cleanup_pending': True,
         }]
         with self.assertRaisesRegex(RuntimeError, 'still needs cleanup'):
             reporting.get_dds_manifest(cursor, [file])
