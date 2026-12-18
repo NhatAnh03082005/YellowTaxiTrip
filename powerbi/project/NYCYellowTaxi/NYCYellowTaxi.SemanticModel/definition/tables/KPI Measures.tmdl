@@ -94,28 +94,32 @@ table 'KPI Measures'
 		lineageTag: c4893c78-d09c-484c-8675-5c1bab4062f9
 
 	measure 'MoM Complete Calendar Months' =
-			VAR Months = VALUES(Calendar[Month Start])
+			VAR Months = FILTER(VALUES(Calendar[Month Start]), NOT ISBLANK(Calendar[Month Start]))
 			VAR ExpectedDays = SUMX(Months, DAY(EOMONTH(Calendar[Month Start], 0)))
 			VAR PreviousMonths = SELECTCOLUMNS(Months, "__MonthStart", EDATE(Calendar[Month Start], -1))
 			VAR PreviousExpectedDays = SUMX(PreviousMonths, DAY(EOMONTH([__MonthStart], 0)))
-			VAR PreviousCoveredDays = CALCULATE(COUNTROWS(dim_date), REMOVEFILTERS(Calendar), TREATAS(PreviousMonths, Calendar[Month Start]))
-			RETURN COUNTROWS(Months) > 0 && COUNTROWS(Calendar) = ExpectedDays && COUNTROWS(dim_date) = ExpectedDays && PreviousCoveredDays = PreviousExpectedDays
+			VAR PreviousCoveredDays = CALCULATE(COUNTROWS(dim_date), REMOVEFILTERS(Calendar), REMOVEFILTERS(dim_date), TREATAS(PreviousMonths, Calendar[Month Start]))
+			VAR CurrentFiles = COUNTROWS(FILTER(Months, VAR S = Calendar[Month Start] RETURN COUNTROWS(FILTER(ALL(olap_source_file_coverage), olap_source_file_coverage[source_year_month] = FORMAT(S, "yyyy-MM"))) > 0))
+			VAR PreviousFiles = COUNTROWS(FILTER(PreviousMonths, VAR S = [__MonthStart] RETURN COUNTROWS(FILTER(ALL(olap_source_file_coverage), olap_source_file_coverage[source_year_month] = FORMAT(S, "yyyy-MM"))) > 0))
+			RETURN [Calendar Selection Whole Months] && COUNTROWS(dim_date) = ExpectedDays && PreviousCoveredDays = PreviousExpectedDays && CurrentFiles = COUNTROWS(Months) && PreviousFiles = COUNTROWS(Months)
 		isHidden
 		lineageTag: 4d9a4cd7-a522-4c72-829f-94e11abf508a
 
 	measure 'YoY Complete Calendar Months' =
-			VAR Months = VALUES(Calendar[Month Start])
+			VAR Months = FILTER(VALUES(Calendar[Month Start]), NOT ISBLANK(Calendar[Month Start]))
 			VAR ExpectedDays = SUMX(Months, DAY(EOMONTH(Calendar[Month Start], 0)))
 			VAR PreviousMonths = SELECTCOLUMNS(Months, "__MonthStart", EDATE(Calendar[Month Start], -12))
 			VAR PreviousExpectedDays = SUMX(PreviousMonths, DAY(EOMONTH([__MonthStart], 0)))
-			VAR PreviousCoveredDays = CALCULATE(COUNTROWS(dim_date), REMOVEFILTERS(Calendar), TREATAS(PreviousMonths, Calendar[Month Start]))
-			RETURN COUNTROWS(Months) > 0 && COUNTROWS(Calendar) = ExpectedDays && COUNTROWS(dim_date) = ExpectedDays && PreviousCoveredDays = PreviousExpectedDays
+			VAR PreviousCoveredDays = CALCULATE(COUNTROWS(dim_date), REMOVEFILTERS(Calendar), REMOVEFILTERS(dim_date), TREATAS(PreviousMonths, Calendar[Month Start]))
+			VAR CurrentFiles = COUNTROWS(FILTER(Months, VAR S = Calendar[Month Start] RETURN COUNTROWS(FILTER(ALL(olap_source_file_coverage), olap_source_file_coverage[source_year_month] = FORMAT(S, "yyyy-MM"))) > 0))
+			VAR PreviousFiles = COUNTROWS(FILTER(PreviousMonths, VAR S = [__MonthStart] RETURN COUNTROWS(FILTER(ALL(olap_source_file_coverage), olap_source_file_coverage[source_year_month] = FORMAT(S, "yyyy-MM"))) > 0))
+			RETURN [Calendar Selection Whole Months] && COUNTROWS(dim_date) = ExpectedDays && PreviousCoveredDays = PreviousExpectedDays && CurrentFiles = COUNTROWS(Months) && PreviousFiles = COUNTROWS(Months)
 		isHidden
 		lineageTag: 8d5b3ad8-622b-4623-babc-3d1b76f62f10
 
 	measure 'Gross Accepted Revenue Prior MoM' =
-			VAR PreviousMonths = SELECTCOLUMNS(VALUES(Calendar[Month Start]), "__MonthStart", EDATE(Calendar[Month Start], -1))
-			RETURN IF([MoM Complete Calendar Months], CALCULATE([Gross Accepted Revenue], REMOVEFILTERS(Calendar), TREATAS(PreviousMonths, Calendar[Month Start])))
+			VAR PreviousMonths = SELECTCOLUMNS(FILTER(VALUES(Calendar[Month Start]), NOT ISBLANK(Calendar[Month Start])), "__MonthStart", EDATE(Calendar[Month Start], -1))
+			RETURN IF([MoM Complete Calendar Months], CALCULATE(COALESCE([Gross Accepted Revenue], 0), REMOVEFILTERS(Calendar), REMOVEFILTERS(dim_date), TREATAS(PreviousMonths, Calendar[Month Start])))
 		formatString: $#,0.00;($#,0.00);$0.00
 		lineageTag: e90cac33-3cfe-4b3b-bb7c-b968fe8a136e
 
@@ -124,8 +128,8 @@ table 'KPI Measures'
 		lineageTag: 429079c3-16cf-4d28-908c-cdbbc2a76b88
 
 	measure 'Trips Prior MoM' =
-			VAR PreviousMonths = SELECTCOLUMNS(VALUES(Calendar[Month Start]), "__MonthStart", EDATE(Calendar[Month Start], -1))
-			RETURN IF([MoM Complete Calendar Months], CALCULATE([Trips], REMOVEFILTERS(Calendar), TREATAS(PreviousMonths, Calendar[Month Start])))
+			VAR PreviousMonths = SELECTCOLUMNS(FILTER(VALUES(Calendar[Month Start]), NOT ISBLANK(Calendar[Month Start])), "__MonthStart", EDATE(Calendar[Month Start], -1))
+			RETURN IF([MoM Complete Calendar Months], CALCULATE(COALESCE([Trips], 0), REMOVEFILTERS(Calendar), REMOVEFILTERS(dim_date), TREATAS(PreviousMonths, Calendar[Month Start])))
 		formatString: #,0
 		lineageTag: bf94fde7-211c-4fa7-bee3-3919cdc06f71
 
@@ -134,8 +138,8 @@ table 'KPI Measures'
 		lineageTag: 4673e046-9bf3-4026-98dc-f026f2619796
 
 	measure 'Gross Accepted Revenue Prior YoY' =
-			VAR PreviousMonths = SELECTCOLUMNS(VALUES(Calendar[Month Start]), "__MonthStart", EDATE(Calendar[Month Start], -12))
-			RETURN IF([YoY Complete Calendar Months], CALCULATE([Gross Accepted Revenue], REMOVEFILTERS(Calendar), TREATAS(PreviousMonths, Calendar[Month Start])))
+			VAR PreviousMonths = SELECTCOLUMNS(FILTER(VALUES(Calendar[Month Start]), NOT ISBLANK(Calendar[Month Start])), "__MonthStart", EDATE(Calendar[Month Start], -12))
+			RETURN IF([YoY Complete Calendar Months], CALCULATE(COALESCE([Gross Accepted Revenue], 0), REMOVEFILTERS(Calendar), REMOVEFILTERS(dim_date), TREATAS(PreviousMonths, Calendar[Month Start])))
 		formatString: $#,0.00;($#,0.00);$0.00
 		lineageTag: 4a0f0552-3a3a-4b24-86ed-18327cabf15d
 
@@ -144,8 +148,8 @@ table 'KPI Measures'
 		lineageTag: 0581aa4d-c337-41b6-8232-dc3c4200a938
 
 	measure 'Trips Prior YoY' =
-			VAR PreviousMonths = SELECTCOLUMNS(VALUES(Calendar[Month Start]), "__MonthStart", EDATE(Calendar[Month Start], -12))
-			RETURN IF([YoY Complete Calendar Months], CALCULATE([Trips], REMOVEFILTERS(Calendar), TREATAS(PreviousMonths, Calendar[Month Start])))
+			VAR PreviousMonths = SELECTCOLUMNS(FILTER(VALUES(Calendar[Month Start]), NOT ISBLANK(Calendar[Month Start])), "__MonthStart", EDATE(Calendar[Month Start], -12))
+			RETURN IF([YoY Complete Calendar Months], CALCULATE(COALESCE([Trips], 0), REMOVEFILTERS(Calendar), REMOVEFILTERS(dim_date), TREATAS(PreviousMonths, Calendar[Month Start])))
 		formatString: #,0
 		lineageTag: 7aadd34c-4ea0-4860-ac74-3d5841836819
 
@@ -156,11 +160,15 @@ table 'KPI Measures'
 	measure 'Coverage Notice' = IF(COUNTROWS(dim_date)<COUNTROWS(Calendar),"Selected calendar includes unloaded dates; comparisons are blank when prior coverage is missing.","Calendar coverage available")
 		lineageTag: 87485128-eec0-458a-9c29-138a2a07f9d3
 
-	measure 'Revenue A' = VAR S=SELECTEDVALUE('Period A'[Month Start]) VAR E=EOMONTH(S,0) VAR Dates=DATESBETWEEN(Calendar[Date],S,E) VAR Coverage=CALCULATE(COUNTROWS(dim_date),REMOVEFILTERS(Calendar),Dates) RETURN IF(NOT ISBLANK(S) && Coverage=DAY(E),CALCULATE([Gross Accepted Revenue],REMOVEFILTERS(Calendar),Dates))
+	measure 'Revenue A' =
+			VAR S = [Selected Month A]
+			RETURN IF([Period A Complete], CALCULATE(COALESCE([Gross Accepted Revenue], 0), REMOVEFILTERS(Calendar), REMOVEFILTERS(dim_date), REMOVEFILTERS(dim_month), REMOVEFILTERS(olap_daily_kpi[pickup_date_key]), TREATAS({S}, Calendar[Month Start])))
 		formatString: $#,0.00;($#,0.00);$0.00
 		lineageTag: bfe519b5-fdae-4dbd-bf83-4ddf6ad3a997
 
-	measure 'Trips A' = VAR S=SELECTEDVALUE('Period A'[Month Start]) VAR E=EOMONTH(S,0) VAR Dates=DATESBETWEEN(Calendar[Date],S,E) VAR Coverage=CALCULATE(COUNTROWS(dim_date),REMOVEFILTERS(Calendar),Dates) RETURN IF(NOT ISBLANK(S) && Coverage=DAY(E),CALCULATE([Trips],REMOVEFILTERS(Calendar),Dates))
+	measure 'Trips A' =
+			VAR S = [Selected Month A]
+			RETURN IF([Period A Complete], CALCULATE(COALESCE([Trips], 0), REMOVEFILTERS(Calendar), REMOVEFILTERS(dim_date), REMOVEFILTERS(dim_month), REMOVEFILTERS(olap_daily_kpi[pickup_date_key]), TREATAS({S}, Calendar[Month Start])))
 		formatString: #,0
 		lineageTag: f4b70012-efb3-4ea0-8416-ff27647144bd
 
@@ -168,15 +176,21 @@ table 'KPI Measures'
 		formatString: $#,0.00;($#,0.00);$0.00
 		lineageTag: 0b2e2362-44b0-44be-b14c-c98674710135
 
-	measure 'Revenue per Day A' = DIVIDE([Revenue A],DAY(EOMONTH(SELECTEDVALUE('Period A'[Month Start]),0)))
+	measure 'Revenue per Day A' =
+			VAR S = COALESCE([Selected Month A], DATE(2000, 1, 1))
+			RETURN DIVIDE([Revenue A], DAY(EOMONTH(S, 0)))
 		formatString: $#,0.00;($#,0.00);$0.00
 		lineageTag: 3d003ba4-8104-4522-b209-3f7a7e6c96f0
 
-	measure 'Revenue B' = VAR S=SELECTEDVALUE('Period B'[Month Start]) VAR E=EOMONTH(S,0) VAR Dates=DATESBETWEEN(Calendar[Date],S,E) VAR Coverage=CALCULATE(COUNTROWS(dim_date),REMOVEFILTERS(Calendar),Dates) RETURN IF(NOT ISBLANK(S) && Coverage=DAY(E),CALCULATE([Gross Accepted Revenue],REMOVEFILTERS(Calendar),Dates))
+	measure 'Revenue B' =
+			VAR S = [Selected Month B]
+			RETURN IF([Period B Complete], CALCULATE(COALESCE([Gross Accepted Revenue], 0), REMOVEFILTERS(Calendar), REMOVEFILTERS(dim_date), REMOVEFILTERS(dim_month), REMOVEFILTERS(olap_daily_kpi[pickup_date_key]), TREATAS({S}, Calendar[Month Start])))
 		formatString: $#,0.00;($#,0.00);$0.00
 		lineageTag: 8d2bf674-049a-4c7e-a35b-269815b3157b
 
-	measure 'Trips B' = VAR S=SELECTEDVALUE('Period B'[Month Start]) VAR E=EOMONTH(S,0) VAR Dates=DATESBETWEEN(Calendar[Date],S,E) VAR Coverage=CALCULATE(COUNTROWS(dim_date),REMOVEFILTERS(Calendar),Dates) RETURN IF(NOT ISBLANK(S) && Coverage=DAY(E),CALCULATE([Trips],REMOVEFILTERS(Calendar),Dates))
+	measure 'Trips B' =
+			VAR S = [Selected Month B]
+			RETURN IF([Period B Complete], CALCULATE(COALESCE([Trips], 0), REMOVEFILTERS(Calendar), REMOVEFILTERS(dim_date), REMOVEFILTERS(dim_month), REMOVEFILTERS(olap_daily_kpi[pickup_date_key]), TREATAS({S}, Calendar[Month Start])))
 		formatString: #,0
 		lineageTag: e446c949-8ac7-4f47-bbd5-41c5eecbb206
 
@@ -184,7 +198,9 @@ table 'KPI Measures'
 		formatString: $#,0.00;($#,0.00);$0.00
 		lineageTag: db9496c8-3afb-4571-8767-5589519fd450
 
-	measure 'Revenue per Day B' = DIVIDE([Revenue B],DAY(EOMONTH(SELECTEDVALUE('Period B'[Month Start]),0)))
+	measure 'Revenue per Day B' =
+			VAR S = COALESCE([Selected Month B], DATE(2000, 1, 1))
+			RETURN DIVIDE([Revenue B], DAY(EOMONTH(S, 0)))
 		formatString: $#,0.00;($#,0.00);$0.00
 		lineageTag: a199fa39-c932-4605-9ac5-b5a17913a8c8
 
@@ -196,19 +212,26 @@ table 'KPI Measures'
 		formatString: 0.0%
 		lineageTag: 0efc45e3-a7de-44fc-a7cf-fb099e576636
 
-	measure 'Volume Contribution' = IF(NOT ISBLANK([Revenue Delta]),([Trips B]-[Trips A])*[RPT A])
+	measure 'Volume Contribution' =
+			IF([Trips A] > 0 && [Trips B] > 0 && NOT ISBLANK([Revenue Delta]), ([Trips B] - [Trips A]) * [RPT A])
 		formatString: $#,0.00;($#,0.00);$0.00
 		lineageTag: eaff73f1-b740-48d1-8204-c2b18cab6f47
 
-	measure 'RPT Contribution' = IF(NOT ISBLANK([Revenue Delta]),[Trips B]*([RPT B]-[RPT A]))
+	measure 'RPT Contribution' =
+			IF([Trips A] > 0 && [Trips B] > 0 && NOT ISBLANK([Revenue Delta]), [Trips B] * ([RPT B] - [RPT A]))
 		formatString: $#,0.00;($#,0.00);$0.00
 		lineageTag: ebc173fe-6ebe-402f-8ff2-0c7e03b8a065
 
-	measure 'Decomposition Residual' = IF(NOT ISBLANK([Revenue Delta]),[Revenue Delta]-[Volume Contribution]-[RPT Contribution])
+	measure 'Decomposition Residual' =
+			IF(NOT ISBLANK([Volume Contribution]) && NOT ISBLANK([RPT Contribution]), [Revenue Delta] - [Volume Contribution] - [RPT Contribution])
 		formatString: $#,0.00;($#,0.00);$0.00
 		lineageTag: 2ed70a95-33f6-4a8a-9a9e-ff5fafbed6af
 
-	measure 'Comparison Notice' = IF(ISBLANK([Revenue Delta]),"Select one loaded month in Period A and Period B. Unloaded comparisons remain blank.","Observed decomposition: volume and revenue per trip; causal external factors are not measured.")
+	measure 'Comparison Notice' =
+			SWITCH(TRUE(),
+			    ISBLANK([Selected Month A]) || ISBLANK([Selected Month B]), "SELECT_PERIODS | Chọn một tháng A và B; tháng drill khởi tạo B.",
+			    NOT [Period A Complete] || NOT [Period B Complete], "INCOMPLETE_COVERAGE | Kỳ A hoặc B chưa đủ file và ngày lịch.",
+			    "COVERED | Toàn hệ thống: Daily. Phân tích rate/tiền: Monthly Zone theo segment đang chọn; đóng góp quan sát được.")
 		lineageTag: 6a9bd29f-610a-47fd-bc92-62a58ef97738
 
 	measure 'Top Route Trips' = VAR N=SELECTEDVALUE('Top N'[N],10) VAR Winners=TOPN(N,ALLSELECTED(Route),[Route Trips],DESC,Route[route_key],ASC) RETURN IF(ISINSCOPE(Route[Route]),IF(CONTAINS(Winners,Route[route_key],SELECTEDVALUE(Route[route_key])),[Route Trips]),SUMX(Winners,[Route Trips]))
@@ -219,11 +242,17 @@ table 'KPI Measures'
 		formatString: $#,0.00;($#,0.00);$0.00
 		lineageTag: 1bdb86cb-b5e2-4df5-bc5e-bb4380e066c8
 
-	measure 'No Polygon Pickup' = CALCULATE([Pickup Events],FILTER(dim_zone,dim_zone[location_id]<1 || dim_zone[location_id]>263 || ISBLANK(dim_zone[location_id])))
+	measure 'No Polygon Pickup' =
+			VAR Events = [Pickup Events]
+			VAR Missing = CALCULATE([Pickup Events], KEEPFILTERS(FILTER(dim_zone, dim_zone[location_id] < 1 || dim_zone[location_id] > 263 || ISBLANK(dim_zone[location_id]))))
+			RETURN IF(Events > 0, COALESCE(Missing, 0), BLANK())
 		formatString: #,0
 		lineageTag: 0a11f8fd-5e2d-4f26-afe3-d710bb438485
 
-	measure 'No Polygon Dropoff' = CALCULATE([Dropoff Events],FILTER(dim_zone,dim_zone[location_id]<1 || dim_zone[location_id]>263 || ISBLANK(dim_zone[location_id])))
+	measure 'No Polygon Dropoff' =
+			VAR Events = [Dropoff Events]
+			VAR Missing = CALCULATE([Dropoff Events], KEEPFILTERS(FILTER(dim_zone, dim_zone[location_id] < 1 || dim_zone[location_id] > 263 || ISBLANK(dim_zone[location_id]))))
+			RETURN IF(Events > 0, COALESCE(Missing, 0), BLANK())
 		formatString: #,0
 		lineageTag: 4be00b2e-5c84-49f9-9868-00a1fe0247a1
 
@@ -285,6 +314,458 @@ table 'KPI Measures'
 
 	measure 'Import Refreshed UTC' = FORMAT(MAX('Refresh'[UTC]),"yyyy-MM-dd HH:mm:ss")
 		lineageTag: c8821c06-e6d7-48a1-b04d-5df41c59408e
+
+	measure 'Selected Month A' =
+			SELECTEDVALUE('Period A'[Month Start])
+		formatString: yyyy-MM
+		displayFolder: Period comparison
+		lineageTag: 091490ec-bb03-43b9-917d-8cacf723a550
+
+	measure 'Selected Month B' =
+			VAR ExplicitB = ISFILTERED('Period B')
+			VAR CalendarMonth = SELECTEDVALUE(Calendar[Month Start])
+			VAR MonthlyMonth = SELECTEDVALUE(dim_month[month_start])
+			VAR Conflict = NOT ISBLANK(CalendarMonth) && NOT ISBLANK(MonthlyMonth) && CalendarMonth <> MonthlyMonth
+			RETURN IF(ExplicitB, SELECTEDVALUE('Period B'[Month Start]), IF(NOT Conflict, COALESCE(CalendarMonth, MonthlyMonth)))
+		formatString: yyyy-MM
+		displayFolder: Period comparison
+		lineageTag: f44385df-08b1-46b7-a08f-635dfa9f368f
+
+	measure 'Period A Label' =
+			VAR S = [Selected Month A] RETURN IF(ISBLANK(S), "Chọn một tháng", FORMAT(S, "yyyy-MM"))
+		displayFolder: Period comparison
+		lineageTag: 4ed3f0e8-222f-4c3b-a3f4-16a9384cc984
+
+	measure 'Period A Complete' =
+			VAR S = [Selected Month A]
+			VAR SafeS = COALESCE(S, DATE(2000, 1, 1))
+			VAR E = EOMONTH(SafeS, 0)
+			VAR CoveredDays = COUNTROWS(FILTER(ALL(dim_date), dim_date[full_date] >= SafeS && dim_date[full_date] <= E))
+			VAR HasFile = COUNTROWS(FILTER(ALL(olap_source_file_coverage), olap_source_file_coverage[source_year_month] = FORMAT(S, "yyyy-MM"))) > 0
+			RETURN NOT ISBLANK(S) && HasFile && CoveredDays = DAY(E)
+		isHidden
+		lineageTag: 8ce80781-e267-425a-ac99-79f19a5dad78
+
+	measure 'Monthly Revenue A' =
+			VAR S = [Selected Month A]
+			VAR MonthKey = YEAR(S) * 100 + MONTH(S)
+			RETURN IF([Period A Complete], CALCULATE(COALESCE([Monthly Revenue], 0), REMOVEFILTERS(Calendar), REMOVEFILTERS(dim_date), REMOVEFILTERS(dim_month), REMOVEFILTERS(olap_monthly_zone_kpi[pickup_month_key]), TREATAS({MonthKey}, dim_month[month_key])))
+		formatString: $#,0.00;($#,0.00);$0.00
+		displayFolder: Rate decomposition
+		lineageTag: 32eb0f20-8a4d-4241-b59c-fc4e5f8f31f5
+
+	measure 'Monthly Trips A' =
+			VAR S = [Selected Month A]
+			VAR MonthKey = YEAR(S) * 100 + MONTH(S)
+			RETURN IF([Period A Complete], CALCULATE(COALESCE([Monthly Trips], 0), REMOVEFILTERS(Calendar), REMOVEFILTERS(dim_date), REMOVEFILTERS(dim_month), REMOVEFILTERS(olap_monthly_zone_kpi[pickup_month_key]), TREATAS({MonthKey}, dim_month[month_key])))
+		formatString: #,0
+		displayFolder: Rate decomposition
+		lineageTag: 8e388e35-9175-44c7-923f-ad5cf88f2a7c
+
+	measure 'Monthly RPT A' =
+			DIVIDE([Monthly Revenue A], [Monthly Trips A])
+		formatString: $#,0.00;($#,0.00);$0.00
+		displayFolder: Rate decomposition
+		lineageTag: c01d4962-00cb-4008-aa63-1684f074193a
+
+	measure 'Rate Share A' =
+			DIVIDE([Monthly Trips A], CALCULATE([Monthly Trips A], ALLSELECTED(dim_rate_code)))
+		formatString: 0.0%
+		displayFolder: Rate decomposition
+		lineageTag: acf0d169-30b1-41d4-a054-47a4deb41344
+
+	measure 'Period B Label' =
+			VAR S = [Selected Month B] RETURN IF(ISBLANK(S), "Chọn một tháng", FORMAT(S, "yyyy-MM"))
+		displayFolder: Period comparison
+		lineageTag: cc664070-a4f2-41fd-9008-ba376dd475c3
+
+	measure 'Period B Complete' =
+			VAR S = [Selected Month B]
+			VAR SafeS = COALESCE(S, DATE(2000, 1, 1))
+			VAR E = EOMONTH(SafeS, 0)
+			VAR CoveredDays = COUNTROWS(FILTER(ALL(dim_date), dim_date[full_date] >= SafeS && dim_date[full_date] <= E))
+			VAR HasFile = COUNTROWS(FILTER(ALL(olap_source_file_coverage), olap_source_file_coverage[source_year_month] = FORMAT(S, "yyyy-MM"))) > 0
+			RETURN NOT ISBLANK(S) && HasFile && CoveredDays = DAY(E)
+		isHidden
+		lineageTag: f2074645-917f-4182-aae7-ad6b80b07a59
+
+	measure 'Monthly Revenue B' =
+			VAR S = [Selected Month B]
+			VAR MonthKey = YEAR(S) * 100 + MONTH(S)
+			RETURN IF([Period B Complete], CALCULATE(COALESCE([Monthly Revenue], 0), REMOVEFILTERS(Calendar), REMOVEFILTERS(dim_date), REMOVEFILTERS(dim_month), REMOVEFILTERS(olap_monthly_zone_kpi[pickup_month_key]), TREATAS({MonthKey}, dim_month[month_key])))
+		formatString: $#,0.00;($#,0.00);$0.00
+		displayFolder: Rate decomposition
+		lineageTag: e4af3f92-bb23-41f9-a20e-82105f489502
+
+	measure 'Monthly Trips B' =
+			VAR S = [Selected Month B]
+			VAR MonthKey = YEAR(S) * 100 + MONTH(S)
+			RETURN IF([Period B Complete], CALCULATE(COALESCE([Monthly Trips], 0), REMOVEFILTERS(Calendar), REMOVEFILTERS(dim_date), REMOVEFILTERS(dim_month), REMOVEFILTERS(olap_monthly_zone_kpi[pickup_month_key]), TREATAS({MonthKey}, dim_month[month_key])))
+		formatString: #,0
+		displayFolder: Rate decomposition
+		lineageTag: eef7c198-c3b6-4bbc-97b5-187fe636364d
+
+	measure 'Monthly RPT B' =
+			DIVIDE([Monthly Revenue B], [Monthly Trips B])
+		formatString: $#,0.00;($#,0.00);$0.00
+		displayFolder: Rate decomposition
+		lineageTag: 761de93e-49ec-495f-ae39-29ec1d4e3433
+
+	measure 'Rate Share B' =
+			DIVIDE([Monthly Trips B], CALCULATE([Monthly Trips B], ALLSELECTED(dim_rate_code)))
+		formatString: 0.0%
+		displayFolder: Rate decomposition
+		lineageTag: d4e1e668-a9f0-40d6-9d6f-679a5600cde7
+
+	measure 'MR3 Stable Trip Threshold' =
+			0.02
+		formatString: 0.0%
+		displayFolder: MR3
+		lineageTag: 4d83815f-5a7a-4d02-9724-f7ec1d0a31c8
+
+	measure 'MR3 Match' =
+			VAR A = [Selected Month A]
+			VAR SafeA = COALESCE(A, DATE(2000, 1, 1))
+			VAR B = [Selected Month B]
+			RETURN IF([Period A Complete] && [Period B Complete] && B = EDATE(SafeA, 1) && [Trips A] > 0 && [Trips B] > 0,
+			    IF([Revenue B] > [Revenue A] && ABS([Trips Delta %]) <= [MR3 Stable Trip Threshold], 1, 0), BLANK())
+		formatString: 0
+		displayFolder: MR3
+		lineageTag: 580b4569-a76a-4bfa-aa48-b19f9f9d203f
+
+	measure 'MR3 Status' =
+			SWITCH(TRUE(),
+			    ISBLANK([Selected Month A]) || ISBLANK([Selected Month B]), "SELECT_PERIODS | Chọn một tháng A và B.",
+			    NOT [Period A Complete] || NOT [Period B Complete], "INCOMPLETE_COVERAGE | Chưa đủ file và ngày lịch ở cả hai kỳ.",
+			    [Selected Month B] <> EDATE(COALESCE([Selected Month A], DATE(2000, 1, 1)), 1), "NON_ADJACENT_MONTHS | B phải liền sau A.",
+			    [Trips A] <= 0 || [Trips B] <= 0, "ZERO_TRIPS | Cần chuyến ở cả hai tháng.",
+			    [MR3 Match] = 1, "MATCH | Revenue tăng, biến động trips không quá " & FORMAT([MR3 Stable Trip Threshold], "0%") & ".",
+			    "NO_MATCHING_PAIR | Cặp đã chọn không đạt điều kiện MR3; không ép dữ liệu thành cặp đạt.")
+		displayFolder: MR3
+		lineageTag: e49be40c-62fe-44b0-a5ef-4c6609dc603a
+
+	measure 'Rate Presence' =
+			VAR A = [Monthly Trips A]
+			VAR B = [Monthly Trips B]
+			RETURN IF([Period A Complete] && [Period B Complete], SWITCH(TRUE(), A > 0 && B > 0, "PRESENT_BOTH", A <= 0 && B > 0, "ENTERED", A > 0 && B <= 0, "EXITED", "NO_TRIPS"))
+		displayFolder: Rate decomposition
+		lineageTag: ba9d2ee9-4c9b-4717-a870-02db0a5d2ec2
+
+	measure 'Rate Mix Effect per Trip' =
+			VAR TotalA = CALCULATE([Monthly Trips A], ALLSELECTED(dim_rate_code))
+			VAR TotalB = CALCULATE([Monthly Trips B], ALLSELECTED(dim_rate_code))
+			RETURN IF([Period A Complete] && [Period B Complete] && TotalA > 0 && TotalB > 0,
+			    SUMX(VALUES(dim_rate_code[rate_code_key]),
+			        VAR TripsA = [Monthly Trips A]
+			        VAR TripsB = [Monthly Trips B]
+			        VAR ShareA = DIVIDE(TripsA, TotalA, 0)
+			        VAR ShareB = DIVIDE(TripsB, TotalB, 0)
+			        VAR RptA = [Monthly RPT A]
+			        VAR RptB = [Monthly RPT B]
+			        RETURN IF(TripsA > 0 || TripsB > 0, (ShareB - ShareA) * COALESCE(RptA, RptB))))
+		formatString: $#,0.00;($#,0.00);$0.00
+		displayFolder: Rate decomposition
+		lineageTag: 751aae71-dbbf-4a0d-b4c6-46f0260ba265
+
+	measure 'Within Rate Effect per Trip' =
+			VAR TotalA = CALCULATE([Monthly Trips A], ALLSELECTED(dim_rate_code))
+			VAR TotalB = CALCULATE([Monthly Trips B], ALLSELECTED(dim_rate_code))
+			RETURN IF([Period A Complete] && [Period B Complete] && TotalA > 0 && TotalB > 0,
+			    SUMX(VALUES(dim_rate_code[rate_code_key]),
+			        VAR TripsA = [Monthly Trips A]
+			        VAR TripsB = [Monthly Trips B]
+			        VAR ShareA = DIVIDE(TripsA, TotalA, 0)
+			        VAR ShareB = DIVIDE(TripsB, TotalB, 0)
+			        VAR RptA = [Monthly RPT A]
+			        VAR RptB = [Monthly RPT B]
+			        RETURN IF(TripsA > 0 || TripsB > 0, ShareB * (COALESCE(RptB, RptA) - COALESCE(RptA, RptB)))))
+		formatString: $#,0.00;($#,0.00);$0.00
+		displayFolder: Rate decomposition
+		lineageTag: 567b0632-3536-4e3b-bc1b-40e61388370c
+
+	measure 'Rate Decomposition Residual' =
+			VAR A = CALCULATE([Monthly RPT A], ALLSELECTED(dim_rate_code))
+			VAR B = CALCULATE([Monthly RPT B], ALLSELECTED(dim_rate_code))
+			VAR Mix = CALCULATE([Rate Mix Effect per Trip], ALLSELECTED(dim_rate_code))
+			VAR Within = CALCULATE([Within Rate Effect per Trip], ALLSELECTED(dim_rate_code))
+			RETURN IF(NOT ISBLANK(A) && NOT ISBLANK(B) && NOT ISBLANK(Mix) && NOT ISBLANK(Within), B - A - Mix - Within)
+		formatString: $#,0.00;($#,0.00);$0.00
+		displayFolder: Rate decomposition
+		lineageTag: b0c46e7d-95ea-4ebf-a98d-3890f79caa6d
+
+	measure 'Calendar Selection Whole Months' =
+			VAR Months = FILTER(VALUES(Calendar[Month Start]), NOT ISBLANK(Calendar[Month Start]))
+			RETURN COUNTROWS(Months) > 0 && COUNTROWS(Calendar) = SUMX(Months, DAY(EOMONTH(Calendar[Month Start], 0)))
+		isHidden
+		lineageTag: b55d7b68-7005-4fc2-af7d-08d4e3e83220
+
+	measure 'Calendar Monthly Revenue' =
+			VAR Months = VALUES(Calendar[Month Key])
+			RETURN IF([Calendar Selection Whole Months], CALCULATE([Monthly Revenue], KEEPFILTERS(TREATAS(Months, dim_month[month_key]))))
+		formatString: $#,0.00;($#,0.00);$0.00
+		displayFolder: Calendar comparisons
+		lineageTag: 4c4632cb-350c-44ca-9eb6-c80219b02a13
+
+	measure 'Calendar Monthly Trips' =
+			VAR Months = VALUES(Calendar[Month Key])
+			RETURN IF([Calendar Selection Whole Months], CALCULATE([Monthly Trips], KEEPFILTERS(TREATAS(Months, dim_month[month_key]))))
+		formatString: #,0
+		displayFolder: Calendar comparisons
+		lineageTag: 12da57cd-04a5-4214-bdda-e4aff88e6fb9
+
+	measure 'Gross Accepted Revenue MoM Delta' =
+			VAR P = [Gross Accepted Revenue Prior MoM] RETURN IF(NOT ISBLANK(P), COALESCE([Gross Accepted Revenue], 0) - P)
+		formatString: $#,0.00;($#,0.00);$0.00
+		displayFolder: Calendar comparisons
+		lineageTag: c4f21319-a460-43fb-a704-8e87a09e7234
+
+	measure 'Trips MoM Delta' =
+			VAR P = [Trips Prior MoM] RETURN IF(NOT ISBLANK(P), COALESCE([Trips], 0) - P)
+		formatString: #,0
+		displayFolder: Calendar comparisons
+		lineageTag: 29f8c6ad-001b-404a-b225-0f13e015c2a5
+
+	measure 'MoM Comparison Status' =
+			IF([MoM Complete Calendar Months], "COVERED | Đủ tất cả các cặp tháng theo lịch.", "INCOMPLETE_COVERAGE | Cần chọn trọn tháng và có đủ file/ngày ở mọi tháng hiện tại và kỳ trước.")
+		displayFolder: Calendar comparisons
+		lineageTag: 805b9958-8f46-4b94-9b03-553e6c3083c3
+
+	measure 'Gross Accepted Revenue YoY Delta' =
+			VAR P = [Gross Accepted Revenue Prior YoY] RETURN IF(NOT ISBLANK(P), COALESCE([Gross Accepted Revenue], 0) - P)
+		formatString: $#,0.00;($#,0.00);$0.00
+		displayFolder: Calendar comparisons
+		lineageTag: 33e8a561-8ab5-46b2-9c00-5f2ceb9616cf
+
+	measure 'Trips YoY Delta' =
+			VAR P = [Trips Prior YoY] RETURN IF(NOT ISBLANK(P), COALESCE([Trips], 0) - P)
+		formatString: #,0
+		displayFolder: Calendar comparisons
+		lineageTag: 4f2a69fa-35c8-4d34-9d75-35b702fc0e1c
+
+	measure 'YoY Comparison Status' =
+			IF([YoY Complete Calendar Months], "COVERED | Đủ tất cả các cặp tháng theo lịch.", "INCOMPLETE_COVERAGE | Cần chọn trọn tháng và có đủ file/ngày ở mọi tháng hiện tại và kỳ trước.")
+		displayFolder: Calendar comparisons
+		lineageTag: c9c28b98-3f1d-400a-a4df-3a2312bb41e9
+
+	measure 'Complete Year Pair' =
+			VAR Y = SELECTEDVALUE(Calendar[Year])
+			VAR SafeYear = IF(ISBLANK(Y), 2000, Y)
+			VAR S = DATE(SafeYear, 1, 1)
+			VAR E = DATE(SafeYear + 1, 1, 1)
+			VAR P = DATE(SafeYear - 1, 1, 1)
+			VAR CurrentFiles = COUNTROWS(SUMMARIZE(FILTER(ALL(olap_source_file_coverage), LEFT(olap_source_file_coverage[source_year_month], 4) = FORMAT(Y, "0000")), olap_source_file_coverage[source_year_month]))
+			VAR PriorFiles = COUNTROWS(SUMMARIZE(FILTER(ALL(olap_source_file_coverage), LEFT(olap_source_file_coverage[source_year_month], 4) = FORMAT(Y - 1, "0000")), olap_source_file_coverage[source_year_month]))
+			VAR CurrentDays = COUNTROWS(FILTER(ALL(dim_date), dim_date[full_date] >= S && dim_date[full_date] < E))
+			VAR PriorDays = COUNTROWS(FILTER(ALL(dim_date), dim_date[full_date] >= P && dim_date[full_date] < S))
+			RETURN NOT ISBLANK(Y) && COUNTROWS(FILTER(VALUES(Calendar[Month Start]), NOT ISBLANK(Calendar[Month Start]))) = 12 && COUNTROWS(Calendar) = E - S && COUNTROWS(dim_date) = E - S && CurrentFiles = 12 && PriorFiles = 12 && CurrentDays = E - S && PriorDays = S - P
+		isHidden
+		lineageTag: f1387026-d3ad-4574-ac9f-86d5d8b92d9c
+
+	measure 'Full Year Revenue' =
+			IF([Complete Year Pair], COALESCE([Gross Accepted Revenue], 0))
+		formatString: $#,0.00;($#,0.00);$0.00
+		displayFolder: Complete year comparisons
+		lineageTag: 43cbfdfc-cf9c-4c07-8898-5b0645edc21d
+
+	measure 'Prior Full Year Revenue' =
+			VAR Y = SELECTEDVALUE(Calendar[Year])
+			RETURN IF([Complete Year Pair], CALCULATE(COALESCE([Gross Accepted Revenue], 0), REMOVEFILTERS(Calendar), REMOVEFILTERS(dim_date), TREATAS({Y - 1}, Calendar[Year])))
+		formatString: $#,0.00;($#,0.00);$0.00
+		displayFolder: Complete year comparisons
+		lineageTag: 3a369aa5-8f94-455d-a3be-eda4b5bdd90e
+
+	measure 'Full Year Revenue Delta' =
+			IF([Complete Year Pair], [Full Year Revenue] - [Prior Full Year Revenue])
+		formatString: $#,0.00;($#,0.00);$0.00
+		displayFolder: Complete year comparisons
+		lineageTag: 943260ca-88f7-4686-b51b-f8141b2e5d01
+
+	measure 'Full Year Revenue YoY %' =
+			IF([Complete Year Pair], DIVIDE([Full Year Revenue Delta], [Prior Full Year Revenue]))
+		formatString: 0.0%
+		displayFolder: Complete year comparisons
+		lineageTag: d27ab9b5-f048-45f1-8752-93c57831f5aa
+
+	measure 'Full Year Trips' =
+			IF([Complete Year Pair], COALESCE([Trips], 0))
+		formatString: #,0
+		displayFolder: Complete year comparisons
+		lineageTag: 164a88f9-7dc5-45f7-8f47-0e0cc1c6760b
+
+	measure 'Prior Full Year Trips' =
+			VAR Y = SELECTEDVALUE(Calendar[Year])
+			RETURN IF([Complete Year Pair], CALCULATE(COALESCE([Trips], 0), REMOVEFILTERS(Calendar), REMOVEFILTERS(dim_date), TREATAS({Y - 1}, Calendar[Year])))
+		formatString: #,0
+		displayFolder: Complete year comparisons
+		lineageTag: 21172128-f944-4b46-9c04-841f39bd587c
+
+	measure 'Full Year Trips Delta' =
+			IF([Complete Year Pair], [Full Year Trips] - [Prior Full Year Trips])
+		formatString: #,0
+		displayFolder: Complete year comparisons
+		lineageTag: 0286bf41-b13a-4ff1-ba57-e8c29ce4e6a0
+
+	measure 'Full Year Trips YoY %' =
+			IF([Complete Year Pair], DIVIDE([Full Year Trips Delta], [Prior Full Year Trips]))
+		formatString: 0.0%
+		displayFolder: Complete year comparisons
+		lineageTag: 90bc54d7-1543-49b1-9ede-44ce8b83f3b3
+
+	measure 'Full Year Comparison Status' =
+			IF([Complete Year Pair], "COMPLETE | Hai năm có đủ 12 tháng và đầy đủ ngày lịch.", "NO_COMPLETE_YEAR_PAIR | Chọn một năm đầy đủ; cần 12 tháng và ngày lịch của cả năm đó lẫn năm trước.")
+		displayFolder: Complete year comparisons
+		lineageTag: 575f47d9-d152-4de2-be5f-748b6bf911e1
+
+	measure 'Component Observed Trips' =
+			SWITCH(SELECTEDVALUE('Revenue Component'[Component]),
+			    "Fare", SUM(olap_monthly_zone_kpi[fare_amount_observed_count]),
+			    "Tip", SUM(olap_monthly_zone_kpi[tip_amount_observed_count]),
+			    "Tolls", SUM(olap_monthly_zone_kpi[tolls_amount_observed_count]),
+			    "Extra", SUM(olap_monthly_zone_kpi[extra_observed_count]),
+			    "MTA Tax", SUM(olap_monthly_zone_kpi[mta_tax_observed_count]),
+			    "Improvement Surcharge", SUM(olap_monthly_zone_kpi[improvement_surcharge_observed_count]),
+			    "Congestion Surcharge", SUM(olap_monthly_zone_kpi[congestion_surcharge_observed_count]),
+			    "Airport Fee", SUM(olap_monthly_zone_kpi[airport_fee_observed_count]),
+			    "CBD Congestion Fee", SUM(olap_monthly_zone_kpi[cbd_congestion_fee_observed_count]))
+		formatString: #,0
+		displayFolder: Observed components
+		lineageTag: 31956a6b-00eb-4521-b04b-6e00ab86c47a
+
+	measure 'Component Amount' =
+			IF([Component Observed Trips] > 0, SWITCH(SELECTEDVALUE('Revenue Component'[Component]),
+			    "Fare", SUM(olap_monthly_zone_kpi[fare_amount_sum]),
+			    "Tip", SUM(olap_monthly_zone_kpi[tip_amount_sum]),
+			    "Tolls", SUM(olap_monthly_zone_kpi[tolls_amount_sum]),
+			    "Extra", SUM(olap_monthly_zone_kpi[extra_sum]),
+			    "MTA Tax", SUM(olap_monthly_zone_kpi[mta_tax_sum]),
+			    "Improvement Surcharge", SUM(olap_monthly_zone_kpi[improvement_surcharge_sum]),
+			    "Congestion Surcharge", SUM(olap_monthly_zone_kpi[congestion_surcharge_sum]),
+			    "Airport Fee", SUM(olap_monthly_zone_kpi[airport_fee_sum]),
+			    "CBD Congestion Fee", SUM(olap_monthly_zone_kpi[cbd_congestion_fee_sum])))
+		formatString: $#,0.00;($#,0.00);$0.00
+		displayFolder: Observed components
+		lineageTag: d408edaa-f171-450e-ac57-96b464dc816b
+
+	measure 'Component Amount A' =
+			VAR S = [Selected Month A]
+			VAR MonthKey = YEAR(S) * 100 + MONTH(S)
+			RETURN IF([Period A Complete], CALCULATE([Component Amount], REMOVEFILTERS(Calendar), REMOVEFILTERS(dim_date), REMOVEFILTERS(dim_month), REMOVEFILTERS(olap_monthly_zone_kpi[pickup_month_key]), TREATAS({MonthKey}, dim_month[month_key])))
+		formatString: $#,0.00;($#,0.00);$0.00
+		displayFolder: Observed components
+		lineageTag: 5d0698a2-df46-423c-b77a-29be1181a069
+
+	measure 'Component Observed Trips A' =
+			VAR S = [Selected Month A]
+			VAR MonthKey = YEAR(S) * 100 + MONTH(S)
+			RETURN IF([Period A Complete], CALCULATE([Component Observed Trips], REMOVEFILTERS(Calendar), REMOVEFILTERS(dim_date), REMOVEFILTERS(dim_month), REMOVEFILTERS(olap_monthly_zone_kpi[pickup_month_key]), TREATAS({MonthKey}, dim_month[month_key])))
+		formatString: #,0
+		displayFolder: Observed components
+		lineageTag: 9b29f854-d761-42bf-b515-50c041c91705
+
+	measure 'Reported Total A' =
+			VAR S = [Selected Month A]
+			VAR MonthKey = YEAR(S) * 100 + MONTH(S)
+			RETURN IF([Period A Complete], CALCULATE([Reported Total], REMOVEFILTERS(Calendar), REMOVEFILTERS(dim_date), REMOVEFILTERS(dim_month), REMOVEFILTERS(olap_monthly_zone_kpi[pickup_month_key]), TREATAS({MonthKey}, dim_month[month_key])))
+		formatString: $#,0.00;($#,0.00);$0.00
+		displayFolder: Observed components
+		lineageTag: 05fd8031-0239-42aa-b384-89189a91d1a3
+
+	measure 'Observed Components A' =
+			VAR S = [Selected Month A]
+			VAR MonthKey = YEAR(S) * 100 + MONTH(S)
+			RETURN IF([Period A Complete], CALCULATE([Observed Components], REMOVEFILTERS(Calendar), REMOVEFILTERS(dim_date), REMOVEFILTERS(dim_month), REMOVEFILTERS(olap_monthly_zone_kpi[pickup_month_key]), TREATAS({MonthKey}, dim_month[month_key])))
+		formatString: $#,0.00;($#,0.00);$0.00
+		displayFolder: Observed components
+		lineageTag: 0f746677-c21d-46bf-ace3-6d2af16546c4
+
+	measure 'CBD Fee Observed Trips A' =
+			VAR S = [Selected Month A]
+			VAR MonthKey = YEAR(S) * 100 + MONTH(S)
+			RETURN IF([Period A Complete], CALCULATE([CBD Fee Observed Trips], REMOVEFILTERS(Calendar), REMOVEFILTERS(dim_date), REMOVEFILTERS(dim_month), REMOVEFILTERS(olap_monthly_zone_kpi[pickup_month_key]), TREATAS({MonthKey}, dim_month[month_key])))
+		formatString: #,0
+		displayFolder: Observed components
+		lineageTag: d0d36314-39d3-4cea-8c34-47539a023dc5
+
+	measure 'Component per Trip A' =
+			DIVIDE([Component Amount A], [Monthly Trips A])
+		formatString: $#,0.00;($#,0.00);$0.00
+		displayFolder: Observed components
+		lineageTag: 7bda5a4c-7bbb-4fae-80c5-7eade43751b2
+
+	measure 'Component per Observed Trip A' =
+			DIVIDE([Component Amount A], [Component Observed Trips A])
+		formatString: $#,0.00;($#,0.00);$0.00
+		displayFolder: Observed components
+		lineageTag: 91e59400-afdb-41e7-8a35-33e5687946f2
+
+	measure 'Component Amount B' =
+			VAR S = [Selected Month B]
+			VAR MonthKey = YEAR(S) * 100 + MONTH(S)
+			RETURN IF([Period B Complete], CALCULATE([Component Amount], REMOVEFILTERS(Calendar), REMOVEFILTERS(dim_date), REMOVEFILTERS(dim_month), REMOVEFILTERS(olap_monthly_zone_kpi[pickup_month_key]), TREATAS({MonthKey}, dim_month[month_key])))
+		formatString: $#,0.00;($#,0.00);$0.00
+		displayFolder: Observed components
+		lineageTag: 29337013-c4f0-408b-b86f-9ccb82b2bf8f
+
+	measure 'Component Observed Trips B' =
+			VAR S = [Selected Month B]
+			VAR MonthKey = YEAR(S) * 100 + MONTH(S)
+			RETURN IF([Period B Complete], CALCULATE([Component Observed Trips], REMOVEFILTERS(Calendar), REMOVEFILTERS(dim_date), REMOVEFILTERS(dim_month), REMOVEFILTERS(olap_monthly_zone_kpi[pickup_month_key]), TREATAS({MonthKey}, dim_month[month_key])))
+		formatString: #,0
+		displayFolder: Observed components
+		lineageTag: f56089f5-0b0c-4295-989c-d75cce9d7fc2
+
+	measure 'Reported Total B' =
+			VAR S = [Selected Month B]
+			VAR MonthKey = YEAR(S) * 100 + MONTH(S)
+			RETURN IF([Period B Complete], CALCULATE([Reported Total], REMOVEFILTERS(Calendar), REMOVEFILTERS(dim_date), REMOVEFILTERS(dim_month), REMOVEFILTERS(olap_monthly_zone_kpi[pickup_month_key]), TREATAS({MonthKey}, dim_month[month_key])))
+		formatString: $#,0.00;($#,0.00);$0.00
+		displayFolder: Observed components
+		lineageTag: aa9191ee-9144-41ae-b0a1-20cdb4a5b436
+
+	measure 'Observed Components B' =
+			VAR S = [Selected Month B]
+			VAR MonthKey = YEAR(S) * 100 + MONTH(S)
+			RETURN IF([Period B Complete], CALCULATE([Observed Components], REMOVEFILTERS(Calendar), REMOVEFILTERS(dim_date), REMOVEFILTERS(dim_month), REMOVEFILTERS(olap_monthly_zone_kpi[pickup_month_key]), TREATAS({MonthKey}, dim_month[month_key])))
+		formatString: $#,0.00;($#,0.00);$0.00
+		displayFolder: Observed components
+		lineageTag: 2e508420-0f51-40a7-ab3f-994fdc9c0666
+
+	measure 'CBD Fee Observed Trips B' =
+			VAR S = [Selected Month B]
+			VAR MonthKey = YEAR(S) * 100 + MONTH(S)
+			RETURN IF([Period B Complete], CALCULATE([CBD Fee Observed Trips], REMOVEFILTERS(Calendar), REMOVEFILTERS(dim_date), REMOVEFILTERS(dim_month), REMOVEFILTERS(olap_monthly_zone_kpi[pickup_month_key]), TREATAS({MonthKey}, dim_month[month_key])))
+		formatString: #,0
+		displayFolder: Observed components
+		lineageTag: 4651d210-9862-4b58-a4c9-43fd16659792
+
+	measure 'Component per Trip B' =
+			DIVIDE([Component Amount B], [Monthly Trips B])
+		formatString: $#,0.00;($#,0.00);$0.00
+		displayFolder: Observed components
+		lineageTag: 2431bb09-aa2c-4008-a4ba-490cbdae2222
+
+	measure 'Component per Observed Trip B' =
+			DIVIDE([Component Amount B], [Component Observed Trips B])
+		formatString: $#,0.00;($#,0.00);$0.00
+		displayFolder: Observed components
+		lineageTag: e51e54b6-e9b7-456b-b166-6640a1f23de5
+
+	measure 'Revenue Driver Amount' = SWITCH(SELECTEDVALUE('Revenue Driver'[Driver]), "Volume", [Volume Contribution], "Revenue per trip", [RPT Contribution])
+		formatString: $#,0.00;($#,0.00);$0.00
+		lineageTag: 98cccadd-1d87-4d4b-952c-cafc711e9114
+
+	measure 'Route Revenue per Trip' = DIVIDE([Route Revenue], [Route Trips])
+		formatString: $#,0.00;($#,0.00);$0.00
+		lineageTag: 04d327ba-9208-4dea-8e5e-cb3fb132a438
+
+	measure 'Event Zone Detail Title' = "Hoạt động khu vực | " & IF(HASONEVALUE(dim_zone[zone_key]), SELECTEDVALUE(dim_zone[zone_name]) & " [" & FORMAT(SELECTEDVALUE(dim_zone[location_id]), "0") & "]", "Chọn một khu vực")
+		lineageTag: 29920339-d870-4b2c-b5de-da9e4beca5d6
+
+	measure 'Route Detail Title' = "Chi tiết tuyến | " & SELECTEDVALUE(Route[Route], "Chọn một tuyến có hướng")
+		lineageTag: 050e9c52-647a-4f75-bf10-8aa8e71db0fe
+
+	measure 'Period Detail Title' = "Chi tiết kỳ | A: " & [Period A Label] & " → B: " & [Period B Label]
+		lineageTag: 12770aa7-c78a-4d2c-b9a7-4a366fdbfe77
 
 	column Value
 		dataType: int64

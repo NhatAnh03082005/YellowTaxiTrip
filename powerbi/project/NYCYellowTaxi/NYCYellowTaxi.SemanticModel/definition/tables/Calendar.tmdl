@@ -19,6 +19,11 @@ table Calendar
 		dataType: string
 		lineageTag: 4d493424-8c6b-4d16-ab54-bb6575e2feff
 
+	column 'Month Key' = YEAR(Calendar[Date]) * 100 + MONTH(Calendar[Date])
+		dataType: int64
+		summarizeBy: none
+		lineageTag: 59a0647e-7318-4d78-8900-b13715e2ebc7
+
 	column 'Month Start' = DATE(YEAR(Calendar[Date]), MONTH(Calendar[Date]), 1)
 		dataType: dateTime
 		isHidden

@@ -1,0 +1,20 @@
+table 'Revenue Component'
+	lineageTag: f4f57181-0e49-4c24-a131-92928c2a5071
+
+	column Component
+		dataType: string
+		summarizeBy: none
+		sourceColumn: [Component]
+		sortByColumn: Sort
+		lineageTag: 9fb7d696-82e8-41cc-858a-b6db9216aa67
+
+	column Sort
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: [Sort]
+		lineageTag: f3fcfafa-cf4a-477f-bff4-e37d8c42079f
+
+	partition 'Revenue Component' = calculated
+		mode: import
+		source = DATATABLE("Component", STRING, "Sort", INTEGER, {{"Fare", 1}, {"Tip", 2}, {"Tolls", 3}, {"Extra", 4}, {"MTA Tax", 5}, {"Improvement Surcharge", 6}, {"Congestion Surcharge", 7}, {"Airport Fee", 8}, {"CBD Congestion Fee", 9}})

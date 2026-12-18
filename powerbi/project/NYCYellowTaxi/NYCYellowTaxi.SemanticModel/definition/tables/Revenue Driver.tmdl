@@ -1,0 +1,20 @@
+table 'Revenue Driver'
+	lineageTag: a478c5d5-27f6-45bf-a32e-7b6da628c0d9
+
+	column Driver
+		dataType: string
+		summarizeBy: none
+		sourceColumn: [Driver]
+		sortByColumn: Sort
+		lineageTag: 55b94b0f-8518-4874-b5f5-88c71ebce637
+
+	column Sort
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: [Sort]
+		lineageTag: 35791701-53fb-4c2c-9621-65d3b7b40715
+
+	partition 'Revenue Driver' = calculated
+		mode: import
+		source = DATATABLE("Driver", STRING, "Sort", INTEGER, {{"Volume", 1}, {"Revenue per trip", 2}})

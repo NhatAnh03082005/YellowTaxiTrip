@@ -33,6 +33,8 @@ ref table 'Pickup Zone'
 ref table 'Dropoff Zone'
 ref table Calendar
 ref table 'KPI Measures'
+ref table 'Revenue Component'
+ref table 'Revenue Driver'
 ref table 'Period A'
 ref table 'Period B'
 ref table 'Top N'
