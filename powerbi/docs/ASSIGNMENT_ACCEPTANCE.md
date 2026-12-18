@@ -1,64 +1,61 @@
-# Assignment acceptance contract
+# Mapping yêu cầu đồ án và hợp đồng nghiệm thu
 
-Latest sidebar-only file: `reports/NYCYellowTaxi_SidebarCompact_Final_20261207.pbix`. All twelve page/question mappings are retained; navigation now occupies y=198..590 and clears the reserved artwork zone y=620..900. See evidence/sidebar_compact for all-page screenshots, source/embedded-content preservation checks and final clean-PBIX SQL-DAX parity (13/13 passed).
+Đối chiếu trang 2 của đề CSC12107 (mã 2026_DATH). MR5 có hai ý a và b. Các bảng phân tích dưới đây lấy dữ liệu từ publication OLAP cùng phạm vi, gồm 8 bảng tổng hợp và các dimension liên quan.
 
-Latest refinement delivery is `reports/NYCYellowTaxi_Refined_20261207.pbix`. Twelve assignment pages and all measures remain; Overview's table shows Date plus KPIs, with Year/Quarter/Month/Date retained on the chart hierarchy. Passenger definitions now live in native table-header help; fixed column widths, readable headers and documented category/warning/signed-change formatting are inventoried in `evidence/ui_refinement2/table_widths.json`. All thirteen SQL-DAX cases passed on the clean-reopened refined PBIX. See FINAL_HANDOVER.md for exact business definitions, formatting thresholds and evidence.
-
-Editable source: `../project/NYCYellowTaxi/NYCYellowTaxi.pbip`. Report resources, geometry and semantic-model definitions are included in the project. See `../README.md` for the latest PBIX path.
-
-Visual revision 2026-12-07: the same twelve pages and question mappings below remain in force. No pages were consolidated because separate monthly, daily/hourly, event-role, route and independent comparison filters remain useful; sparse layouts were reflowed instead. All existing visual queries and semantic-model definition files are unchanged. The revised Desktop delivery is `reports/NYCYellowTaxi_UIRevision_20261207.pbix`; the prior final file is preserved. `evidence/ui_revision/` contains the before/after inventory, geometry checks, page screenshots, filter/reset and navigation state evidence, and clean-reopen evidence. Header slicers use a common right anchor at x=1558; body starts at y=108, with fixed 100px KPI cards and data below at y=224 on card pages. Essential coverage, recorded-tip and missing-fee caveats now appear in contextual titles or the Coverage & Audit indicator instead of footer strips.
-
-All eight basic and five advanced questions have the following visual mapping. SQL analysis is retained in `analysis.sql`. The final pre-cleanup SQL-DAX run passed all 13 cases; generated test scripts, case outputs and screenshots were removed from this delivery at the user's request.
-
-| Question | Working report page / visual | SQL–DAX acceptance case |
+| Mã | Yêu cầu và vị trí chính | Measure / bằng chứng cần đối chiếu |
 |---|---|---|
-| B1 Trips and passengers by day, month, year | 01 Overview, native Calendar hierarchy and daily detail | B1_B8; Desktop monthly-to-daily drill tested |
-| B2 Revenue by borough/vendor/date/hour/month/year | 02 Revenue & Payment and 03 Hourly Revenue; separate supported slicers | B2 filters May 15, 08:00, Manhattan, vendor 1; B6_A5b monthly geography |
-| B3 Payment method trips by borough/month | 02 Payment trips by borough and month | B3, all 80 populated combinations |
-| B4 Pickup/dropoff by hour/weekday/month/time band | 04 Pickup & Dropoff, four visuals and role slicer | B4, 672 combinations; role slicer tested and reset |
-| B5 Passenger groups × rate × distance | 05 Passenger Profile, group/rate/distance detail, time bands, sourced definitions | B5, 115 group/rate/distance combinations |
-| B6 Borough activity dashboard | 02/03/04/07 | B6_A5b and A5a; spatial borough filter tested |
-| B7 Top N directed routes | 06 Directed Routes, N=1–50 (effective default 10), trips and revenue | B7 Top 10; Desktop N=5 and reset tested |
-| B8 Total revenue | 01 Gross Accepted Revenue; 02 monthly revenue | B1_B8 and cross-aggregate SQL reconciliation |
-| A1 Recorded tip rate and speed by rate | 10 Tip & Speed, two charts and eligible-population table | A1, eight rate members, including zero eligible tip denominator |
-| A2 May versus June revenue and explanation | 09 Compare Two Months, arbitrary A/B selectors, volume/RPT identity and revenue/day | A2_A3; actual May–June selectors tested, then cleared |
-| A3 Revenue/trips/RPT drivers | 09 decomposition, 02 vendor/rate filtering and 12 Money Diagnostics | A2_A3 and Money; no claim that trips are unchanged |
-| A4 MoM/YoY | 08 Period Comparison; exact calendar shifts with coverage checks | A4 and Unloaded_period; missing prior periods return BLANK |
-| A5 Spatial pickup/dropoff, borough-month revenue and hourly trend | 07 Spatial Activity, 02 borough-month detail, 03 hourly trend | A5a, B6_A5b and B2; polygon matching verified in Desktop |
+| CB1 | P01 Tổng quan, hierarchy năm/tháng/ngày, chi tiết và bảng tháng | Trips, Passengers, Passenger Coverage; SQL daily/monthly |
+| CB2 | P02 Ngày/giờ, matrix năm → tháng → ngày × borough × vendor, trend giờ và ngày | Hourly Revenue, Hourly Trips; SQL hourly; tổng năm theo những ngày đã nạp |
+| CB3 | P02 Cơ cấu, cột chồng thanh toán và matrix tháng × borough × payment | Monthly Trips |
+| CB4 | P03 Bản đồ & hoạt động, theo giờ × weekday, khung giờ, tháng và role | Event Count, Pickup Events, Dropoff Events |
+| CB5 | P04 Hành khách, nhóm 1 / 2–4 / 5+, rate × distance, time band | Profile Trips, hành khách đủ điều kiện |
+| CB6 | P03 hoạt động theo borough và tuyến, P02 doanh thu theo borough | Event Count, Monthly Revenue, Route Trips |
+| CB7 | P03 Top tuyến, khóa hướng tuyến và N động; DT02 chi tiết tháng | Top Route Trips, Top Route Revenue, Route Revenue per Trip |
+| CB8 | P01 KPI doanh thu; P02 breakdown | Gross Accepted Revenue |
+| MR1 | P04 Boa & tốc độ, hai chart theo rate và bảng mẫu số | Recorded Credit-card Tip Rate, Speed mph, Tip/Speed Eligible Trips |
+| MR2 | P02 So kỳ, A/B, doanh thu/ngày, chênh lệch và waterfall volume/RPT; DT03 | Revenue A/B, Trips A/B, Revenue per Day A/B, Volume Contribution, RPT Contribution |
+| MR3 | P02 trạng thái điều kiện tháng liền nhau, ngưỡng 2%, chart đóng góp; DT03 rate mix/within, shares, thành phần tiền | MR3 Match, MR3 Status, Rate Mix Effect per Trip, Within Rate Effect per Trip, Rate Decomposition Residual |
+| MR4 | P02 So kỳ, current/prior tháng và năm, chênh lệch tuyệt đối/%; bảng cặp năm đầy đủ | Prior MoM/YoY, MoM/YoY Delta, Full Year / Prior Full Year measures |
+| MR5a | P03 bản đồ native Shape Map + role, số sự kiện ngoài polygon; DT01 | Event Count, No Polygon Pickup/Dropoff, LocationID |
+| MR5b | P02 Cơ cấu borough × month; P02 Ngày/giờ có chart khung giờ và hour | Monthly Revenue, Hourly Revenue, dim_hour time_band sort |
 
-## Filter and grain contract
+P05 Phạm vi & đối soát trình bày file nguồn, độ phủ lịch, publication, thời điểm refresh, trạng thái thành phần tiền và số quan sát. Các yêu cầu khảo sát, DDS, ETL và metadata do báo cáo/backend của nhóm đảm nhiệm.
 
-| Page | Supported filters | Semantic restrictions |
+## Grain và điều hướng
+
+| Nguồn | Bộ lọc hỗ trợ |
+|---|---|
+| Daily KPI | Calendar ngày/tháng/năm |
+| Hourly Revenue | Ngày/tháng đón, borough đón, vendor, hour/time band |
+| Monthly Zone | Tháng đón, borough/zone đón, vendor, payment, rate |
+| Event Activity | Tháng/ngày sự kiện, borough/zone sự kiện, hour, role |
+| Monthly Route | Tháng đón, pickup/dropoff borough và zone, route key |
+| Passenger Profile | Tháng đón, rate, group, distance, pickup time band |
+| File coverage | Scope/file version, thông tin publication |
+
+Mode bookmarks lưu display, giữ data state. Interactions chặn ảnh hưởng qua các chế độ. Drill-through truyền khóa tường minh và không bật Keep all filters. DT01 nhận `dim_zone[LocationID]`, DT02 nhận `Route[route_key]`, DT03 nhận `Calendar[Month Key]`. Tháng/role bổ sung chọn tại trang chi tiết khu vực và tuyến. DT03 ưu tiên B được chọn trực tiếp, khi slicer B trống thì lấy tháng drill; A độc lập.
+
+## Định nghĩa KPI
+
+- Trips là SUM(trip_count), doanh thu là Gross Accepted Revenue của DDS. Hành khách là tổng passenger_count đủ điều kiện và có coverage.
+- MR1 tip rate = SUM(recorded_tip_amount)/SUM(eligible_fare_amount). Speed = 3600 × SUM(speed_distance_miles)/SUM(speed_duration_seconds), mph. Hai công thức là ratio-of-sums. Cash tip thiếu quan sát và mẫu số 0 trả BLANK. Trung bình số học mỗi chuyến cần bổ sung thống kê backend.
+- So kỳ A→B: volume = (TripsB−TripsA) × RPTA, RPT = TripsB × (RPTB−RPTA). MR3 kiểm revenue tăng, tháng B liền A, hai tháng đủ coverage, trips dương và biến động tuyệt đối ≤2%. Mix phần share thay đổi, within-rate phần RPT trong biểu phí thay đổi, dùng observed RPT khi rate chỉ có một kỳ.
+- MoM/YoY tháng dùng dịch lịch, cả năm chỉ tính khi đủ 12 tháng và ngày lịch ở hai năm. Demo4 có 61 ngày/năm nên so năm đầy đủ cần trả BLANK.
+- Vendor theo dimension thực tế. LocationID 264/265 và thành viên không polygon vẫn nằm trong tổng; pickup và dropoff là hai population sự kiện. Measure No Polygon trả 0 khi role có sự kiện nhưng không có sự kiện ngoài polygon. Role/phạm vi không có sự kiện trả BLANK.
+- Component amount phân biệt observed count, đặc biệt CBD chưa được quan sát ở schema cũ. Bản snapshot hiện không chứa thời lượng bước ETL.
+
+Dữ liệu kỳ vọng, truy vấn và trạng thái runtime được trình bày trong [biên bản nghiệm thu](FINAL_HANDOVER.md) và [thư mục evidence](../evidence/five_pages_demo4).
+
+## Các nhóm measure bổ sung và chỉnh sửa
+
+| Nhóm | Measure chính | Công dụng |
 |---|---|---|
-| 01 | Full 2024–2025 Calendar | Daily aggregate supports no vendor/zone/payment filters |
-| 02 | Pickup month, pickup borough, vendor, payment | Monthly Zone aggregate; rate available in model/diagnostics |
-| 03 | Pickup date, pickup borough, vendor, hour time band | Hourly Revenue; no payment/passenger filter |
-| 04 | Event month, event borough, event role, time band | Each role uses its own timestamp; never add roles as unique trips |
-| 05 | Pickup month, rate, passenger group, distance band | No vendor/payment/zone filtering at this grain |
-| 06 | Pickup month, pickup borough, dropoff borough, N | Directed pickup → dropoff; ties resolved by ordered zone keys |
-| 07 | Event month, event borough | Separate pickup and dropoff choropleths; nonpolygon counters included |
-| 08 | Calendar year/month | Every selected month and its shifted comparison month must have complete daily coverage. Totals with only some eligible pairs stay blank. |
-| 09 | One baseline month and one comparison month | Independent selectors; unloaded periods stay BLANK; no saved demo selections |
-| 10 | Pickup month, rate, pickup borough, vendor | Ratio of eligible sums; cash tips are incompletely recorded |
-| 11 | Publication/file-version metadata | No unsupported ETL slicers or fabricated step-duration values |
-| 12 | Pickup month, rate, vendor, payment | Money components retain observed counts and differences |
+| Kỳ A, B | Selected Month A/B, Period A/B Label, Period A/B Complete, Revenue/Trips/RPT A/B, Revenue per Day A/B | Lấy kỳ độc lập, xác minh số ngày, cung cấp số tuyệt đối và bình quân ngày. |
+| Phân tích biểu phí | Monthly Revenue/Trips/RPT A/B, Rate Share A/B, Rate Presence, Rate Mix Effect per Trip, Within Rate Effect per Trip, Rate Decomposition Residual | Phân rã biến động RPT và xử lý biểu phí xuất hiện hoặc biến mất giữa hai kỳ. |
+| MR3 | MR3 Stable Trip Threshold, MR3 Match, MR3 Status | Ngưỡng 2%, trạng thái 1/0/BLANK tương ứng đạt/không đạt/không đủ điều kiện. |
+| So tháng | Calendar Selection Whole Months, Calendar Monthly Revenue/Trips, Gross Accepted Revenue MoM/YoY Delta, Trips MoM/YoY Delta, MoM/YoY Comparison Status | So tháng trước/cùng kỳ, kiểm coverage và tổng kỳ rời nhau. |
+| So năm | Complete Year Pair, Full Year Revenue/Trips, Prior Full Year Revenue/Trips, Full Year Revenue/Trips Delta, Full Year Revenue/Trips YoY %, Full Year Comparison Status | Tính năm đầy đủ khi đủ tháng, đủ ngày của hai năm liên tiếp. |
+| Tiền | Component Amount/Observed Trips, Component Amount/Observed Trips A/B, Component per Trip A/B, Component per Observed Trip A/B, Reported Total A/B, Observed Components A/B, CBD Fee Observed Trips A/B | Đối chiếu giá trị thực quan sát, mẫu số, và thay đổi cơ cấu tiền. |
+| Điều hướng và KPI | Revenue Driver Amount, Route Revenue per Trip, Event Zone Detail Title, Route Detail Title, Period Detail Title, No Polygon Pickup/Dropoff | Waterfall, chi tiết tuyến, tiêu đề động và số sự kiện không có hình học. |
 
-## Definitions and interpretation
-
-Trips use SUM(trip_count), not COUNTROWS of aggregates. Revenue is Gross Accepted Revenue under the source DDS eligibility policy. Passenger totals sum eligible passenger_count and expose coverage in Overview detail. Tip rate is recorded_tip_amount / eligible_fare_amount. Speed is 3600 × speed_distance_miles / speed_duration_seconds. Ratios use sums, not averages of precomputed ratios.
-
-For A→B, volume contribution = (N_B−N_A)×RPT_A; RPT contribution = N_B×(RPT_B−RPT_A). Their sum equals revenue change within floating-point tolerance. June versus May 2024: revenue fell $6,786,232.98 (6.35%), trips fell 5.09%, volume contribution −$5,439,092.80 and RPT contribution −$1,347,140.18. Revenue/day also fell, from $3,447,186.80 to $3,335,885.26. These are observed accounting contributions, not externally identified causal effects. The assignment's hypothetical unchanged-trip scenario is not asserted for this sample.
-
-The model preserves Unknown/Not Applicable, TLC 264/265 and directed route keys. Geometry includes all 263 Taxi Zones in EPSG:4326; pickup 26,497 and dropoff 62,875 in-calendar events lack polygons and remain in totals. File Fact population is 7,135,797; visual pickup population is 7,135,768; visual dropoff population is 7,135,007. File audit retains the 29 pickup and 790 dropoff events outside the visible reporting calendar.
-
-Vendor names follow the actual published dimension: vendor 2 is Curb Mobility, LLC. The report does not substitute an assumed historical VTS label.
-
-## Limits and follow-up
-
-The 07 December PBIX contains May/June 2024. The editable PBIP uses the configured reporting snapshot. The demo4 scope supports matched YoY checks for May and June 2025 against the same months in 2024. For the two-year submission, select the coordinator's accepted full24 ReportingSchema and check publication status and loaded months after refresh. Server, Database and ReportingSchema are Power Query parameters. Credentials remain local to Desktop.
-
-Publication and immutable file-version audit are supported. The sixteen-table reporting snapshot does not expose batch/step duration or source/quarantine reconciliation metadata, so those are explicitly marked unavailable on page 11. Any new reporting views belong to a separately approved backend task; none were created here.
-
-Earlier UI observations were development-only measurements, not isolated visual-render benchmarks or full24 performance acceptance.
-
-The original template was inadvertently saved during initial exploration. No byte-identical backup was recovered. See `../README.md` for the delivery scope and limitations.
+Định nghĩa đầy đủ nằm trong [KPI Measures.tmdl](../project/NYCYellowTaxi/NYCYellowTaxi.SemanticModel/definition/tables/KPI%20Measures.tmdl). Các trường Calendar Month Key, thứ tự khung giờ và các bảng chọn Revenue Driver/Revenue Component phục vụ lọc, drill-through và hiển thị.
