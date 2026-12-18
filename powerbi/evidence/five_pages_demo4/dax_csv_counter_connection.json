@@ -1,0 +1,5 @@
+{
+  "database": "nyc_taxi_demo4",
+  "server_version": "16.9 (Debian 16.9-1.pgdg110+1)",
+  "transaction_read_only": "on"
+}

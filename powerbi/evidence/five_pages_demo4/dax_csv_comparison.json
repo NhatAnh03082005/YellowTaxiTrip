@@ -1,0 +1,325 @@
+{
+  "status": "PASS",
+  "evidence_kind": "adomd_engine_results_compared_to_sql",
+  "target": {
+    "scope": "demo4",
+    "schema": "olap_run_20261206t024844_f7846aabc5",
+    "database": "nyc_taxi_demo4",
+    "data_kind": "dds",
+    "manifest_md5": "bca1294e2fcb80a70e4b6caeece63a10",
+    "published_at": "2026-12-06T02:56:23.272486+00:00"
+  },
+  "engine": {
+    "server": "localhost:49194",
+    "catalog": "34c85a65-f87c-4031-b97d-9963f4abfdf9"
+  },
+  "tolerances": {
+    "money": "0.01",
+    "per_day": "0.000001",
+    "ratio": "1E-10",
+    "speed_mph": "1E-8",
+    "exact": "0"
+  },
+  "cases": [
+    {
+      "index": 1,
+      "case": "daily_totals",
+      "expected_rows": 1,
+      "actual_rows": 1,
+      "value_checks": 3,
+      "mismatches": [],
+      "mismatch_count": 0,
+      "status": "PASS"
+    },
+    {
+      "index": 2,
+      "case": "monthly",
+      "expected_rows": 4,
+      "actual_rows": 4,
+      "value_checks": 20,
+      "mismatches": [],
+      "mismatch_count": 0,
+      "status": "PASS"
+    },
+    {
+      "index": 3,
+      "case": "geography",
+      "expected_rows": 78,
+      "actual_rows": 78,
+      "value_checks": 156,
+      "mismatches": [],
+      "mismatch_count": 0,
+      "status": "PASS"
+    },
+    {
+      "index": 4,
+      "case": "sample_hour",
+      "expected_rows": 12,
+      "actual_rows": 12,
+      "value_checks": 24,
+      "mismatches": [],
+      "mismatch_count": 0,
+      "status": "PASS"
+    },
+    {
+      "index": 5,
+      "case": "payment",
+      "expected_rows": 160,
+      "actual_rows": 160,
+      "value_checks": 160,
+      "mismatches": [],
+      "mismatch_count": 0,
+      "status": "PASS"
+    },
+    {
+      "index": 6,
+      "case": "event_totals",
+      "expected_rows": 1,
+      "actual_rows": 1,
+      "value_checks": 4,
+      "mismatches": [],
+      "mismatch_count": 0,
+      "status": "PASS"
+    },
+    {
+      "index": 7,
+      "case": "event_bands",
+      "expected_rows": 8,
+      "actual_rows": 8,
+      "value_checks": 8,
+      "mismatches": [],
+      "mismatch_count": 0,
+      "status": "PASS"
+    },
+    {
+      "index": 8,
+      "case": "profile",
+      "expected_rows": 446,
+      "actual_rows": 446,
+      "value_checks": 446,
+      "mismatches": [],
+      "mismatch_count": 0,
+      "status": "PASS"
+    },
+    {
+      "index": 9,
+      "case": "top50_june2024",
+      "expected_rows": 50,
+      "actual_rows": 50,
+      "value_checks": 150,
+      "mismatches": [],
+      "mismatch_count": 0,
+      "status": "PASS"
+    },
+    {
+      "index": 10,
+      "case": "tip_speed",
+      "expected_rows": 8,
+      "actual_rows": 8,
+      "value_checks": 48,
+      "mismatches": [],
+      "mismatch_count": 0,
+      "status": "PASS"
+    },
+    {
+      "index": 11,
+      "case": "period_2024",
+      "expected_rows": 1,
+      "actual_rows": 1,
+      "value_checks": 12,
+      "mismatches": [],
+      "mismatch_count": 0,
+      "status": "PASS"
+    },
+    {
+      "index": 12,
+      "case": "period_2025",
+      "expected_rows": 1,
+      "actual_rows": 1,
+      "value_checks": 12,
+      "mismatches": [],
+      "mismatch_count": 0,
+      "status": "PASS"
+    },
+    {
+      "index": 13,
+      "case": "drill_b_202506",
+      "expected_rows": 1,
+      "actual_rows": 1,
+      "value_checks": 6,
+      "mismatches": [],
+      "mismatch_count": 0,
+      "status": "PASS"
+    },
+    {
+      "index": 14,
+      "case": "calendar_comp",
+      "expected_rows": 4,
+      "actual_rows": 4,
+      "value_checks": 32,
+      "mismatches": [],
+      "mismatch_count": 0,
+      "status": "PASS"
+    },
+    {
+      "index": 15,
+      "case": "missing_calendar_pairs",
+      "expected_rows": 1,
+      "actual_rows": 1,
+      "value_checks": 2,
+      "mismatches": [],
+      "mismatch_count": 0,
+      "status": "PASS"
+    },
+    {
+      "index": 16,
+      "case": "partial_current_day",
+      "expected_rows": 1,
+      "actual_rows": 1,
+      "value_checks": 2,
+      "mismatches": [],
+      "mismatch_count": 0,
+      "status": "PASS"
+    },
+    {
+      "index": 17,
+      "case": "full_year",
+      "expected_rows": 2,
+      "actual_rows": 2,
+      "value_checks": 10,
+      "mismatches": [],
+      "mismatch_count": 0,
+      "status": "PASS"
+    },
+    {
+      "index": 18,
+      "case": "hourly_bands",
+      "expected_rows": 16,
+      "actual_rows": 16,
+      "value_checks": 32,
+      "mismatches": [],
+      "mismatch_count": 0,
+      "status": "PASS"
+    },
+    {
+      "index": 19,
+      "case": "file_coverage",
+      "expected_rows": 4,
+      "actual_rows": 4,
+      "value_checks": 12,
+      "mismatches": [],
+      "mismatch_count": 0,
+      "status": "PASS"
+    },
+    {
+      "index": 20,
+      "case": "money",
+      "expected_rows": 4,
+      "actual_rows": 4,
+      "value_checks": 16,
+      "mismatches": [],
+      "mismatch_count": 0,
+      "status": "PASS"
+    },
+    {
+      "index": 21,
+      "case": "top1_june2024",
+      "expected_rows": 1,
+      "actual_rows": 1,
+      "value_checks": 3,
+      "mismatches": [],
+      "mismatch_count": 0,
+      "status": "PASS"
+    },
+    {
+      "index": 22,
+      "case": "top5_june2024",
+      "expected_rows": 5,
+      "actual_rows": 5,
+      "value_checks": 15,
+      "mismatches": [],
+      "mismatch_count": 0,
+      "status": "PASS"
+    },
+    {
+      "index": 23,
+      "case": "np_manhattan",
+      "expected_rows": 1,
+      "actual_rows": 1,
+      "value_checks": 4,
+      "mismatches": [],
+      "mismatch_count": 0,
+      "status": "PASS"
+    },
+    {
+      "index": 24,
+      "case": "np_manhattan_pickup_role",
+      "expected_rows": 1,
+      "actual_rows": 1,
+      "value_checks": 4,
+      "mismatches": [],
+      "mismatch_count": 0,
+      "status": "PASS"
+    },
+    {
+      "index": 25,
+      "case": "np_manhattan_dropoff_role",
+      "expected_rows": 1,
+      "actual_rows": 1,
+      "value_checks": 4,
+      "mismatches": [],
+      "mismatch_count": 0,
+      "status": "PASS"
+    },
+    {
+      "index": 26,
+      "case": "np_no_events_july2024",
+      "expected_rows": 1,
+      "actual_rows": 1,
+      "value_checks": 4,
+      "mismatches": [],
+      "mismatch_count": 0,
+      "status": "PASS"
+    },
+    {
+      "index": 27,
+      "case": "np_zone132",
+      "expected_rows": 1,
+      "actual_rows": 1,
+      "value_checks": 4,
+      "mismatches": [],
+      "mismatch_count": 0,
+      "status": "PASS"
+    },
+    {
+      "index": 28,
+      "case": "np_zones264265",
+      "expected_rows": 1,
+      "actual_rows": 1,
+      "value_checks": 4,
+      "mismatches": [],
+      "mismatch_count": 0,
+      "status": "PASS"
+    }
+  ],
+  "limitations": [
+    "No UI, bookmark, drill action, refresh or rendered layout proof.",
+    "Publication scope/schema/data_kind are queried; PostgreSQL manifest MD5 is not independently queried from the engine."
+  ],
+  "focused_oracle": {
+    "file": "no_polygon_expected_pg.json",
+    "provenance": "PostgreSQL SQL over frozen published snapshot",
+    "target": {
+      "scope": "demo4",
+      "schema": "olap_run_20261206t024844_f7846aabc5",
+      "data_kind": "dds"
+    }
+  },
+  "publication_status": "PASS",
+  "global_errors": [],
+  "counts": {
+    "PASS": 28,
+    "FAIL": 0,
+    "ERROR": 0
+  }
+}

@@ -1,0 +1,137 @@
+{
+  "files": 236,
+  "binding_expressions": 504,
+  "schema_documents": 11,
+  "pages": {
+    "a01b0000000000000001": {
+      "display": "01 Tổng quan",
+      "visuals": 18,
+      "native_types": {
+        "lineChart": 1,
+        "card": 5,
+        "textbox": 1,
+        "pivotTable": 1,
+        "actionButton": 7,
+        "tableEx": 1,
+        "slicer": 2
+      },
+      "default_visible": 18,
+      "mode_bookmarks": 0,
+      "hidden": false
+    },
+    "a01b0000000000000002": {
+      "display": "02 Doanh thu & thời gian",
+      "visuals": 51,
+      "native_types": {
+        "textbox": 1,
+        "lineChart": 4,
+        "actionButton": 13,
+        "slicer": 12,
+        "pivotTable": 3,
+        "waterfallChart": 1,
+        "card": 11,
+        "columnChart": 1,
+        "tableEx": 3,
+        "clusteredColumnChart": 2
+      },
+      "default_visible": 21,
+      "mode_bookmarks": 3,
+      "hidden": false
+    },
+    "a01b0000000000000003": {
+      "display": "03 Khu vực & tuyến",
+      "visuals": 32,
+      "native_types": {
+        "slicer": 8,
+        "tableEx": 1,
+        "lineChart": 1,
+        "card": 6,
+        "actionButton": 12,
+        "pivotTable": 1,
+        "shapeMap": 1,
+        "clusteredColumnChart": 1,
+        "textbox": 1
+      },
+      "default_visible": 20,
+      "mode_bookmarks": 2,
+      "hidden": false
+    },
+    "a01b0000000000000004": {
+      "display": "04 Hành khách & vận hành",
+      "visuals": 33,
+      "native_types": {
+        "slicer": 9,
+        "tableEx": 2,
+        "actionButton": 10,
+        "card": 7,
+        "clusteredColumnChart": 4,
+        "textbox": 1
+      },
+      "default_visible": 20,
+      "mode_bookmarks": 2,
+      "hidden": false
+    },
+    "a01b0000000000000005": {
+      "display": "05 Phạm vi & đối soát",
+      "visuals": 26,
+      "native_types": {
+        "actionButton": 10,
+        "slicer": 4,
+        "tableEx": 5,
+        "textbox": 2,
+        "card": 5
+      },
+      "default_visible": 17,
+      "mode_bookmarks": 2,
+      "hidden": false
+    },
+    "a01b0000000000000006": {
+      "display": "Chi tiết hoạt động khu vực",
+      "visuals": 16,
+      "native_types": {
+        "clusteredColumnChart": 2,
+        "actionButton": 7,
+        "slicer": 3,
+        "lineChart": 2,
+        "textbox": 1,
+        "tableEx": 1
+      },
+      "default_visible": 16,
+      "mode_bookmarks": 0,
+      "hidden": true
+    },
+    "a01b0000000000000007": {
+      "display": "Chi tiết tuyến",
+      "visuals": 16,
+      "native_types": {
+        "actionButton": 7,
+        "card": 3,
+        "tableEx": 2,
+        "clusteredColumnChart": 2,
+        "textbox": 1,
+        "slicer": 1
+      },
+      "default_visible": 16,
+      "mode_bookmarks": 0,
+      "hidden": true
+    },
+    "a01b0000000000000008": {
+      "display": "Chi tiết kỳ & yếu tố doanh thu",
+      "visuals": 23,
+      "native_types": {
+        "waterfallChart": 1,
+        "slicer": 4,
+        "pivotTable": 2,
+        "card": 6,
+        "actionButton": 7,
+        "tableEx": 2,
+        "textbox": 1
+      },
+      "default_visible": 23,
+      "mode_bookmarks": 0,
+      "hidden": true
+    }
+  },
+  "findings": [],
+  "limit": "Static schema/binding/layout only; DAX runtime and visual rendering require Desktop."
+}

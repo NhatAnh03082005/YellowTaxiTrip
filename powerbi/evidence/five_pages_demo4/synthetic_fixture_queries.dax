@@ -1,0 +1,88 @@
+// SYNTHETIC QA ONLY. Refresh local #table partitions, then run in DAX Query View.
+// These are assertions to observe, not recorded runtime PASS results.
+
+// 1. No period selection: no error; A/B and full-year revenue BLANK.
+EVALUATE
+ROW("revenue_a_blank", ISBLANK([Revenue A]), "revenue_b_blank", ISBLANK([Revenue B]),
+    "day_a_blank", ISBLANK([Revenue per Day A]), "day_b_blank", ISBLANK([Revenue per Day B]),
+    "mr3_blank", ISBLANK([MR3 Match]), "status", [MR3 Status],
+    "annual_blank", ISBLANK([Full Year Revenue]))
+
+// 2. Positive MR3 pair: 100 trips both months, revenue 1400 -> 2280.
+EVALUATE
+CALCULATETABLE(
+  ROW("trips_a",[Trips A],"trips_b",[Trips B],"revenue_a",[Revenue A],"revenue_b",[Revenue B],
+      "volume",[Volume Contribution],"rpt_effect",[RPT Contribution],"delta",[Revenue Delta],
+      "mix",[Rate Mix Effect per Trip],"within",[Within Rate Effect per Trip],
+      "residual",[Rate Decomposition Residual],"mr3",[MR3 Match],"status",[MR3 Status]),
+  TREATAS({DATE(2024,5,1)},'Period A'[Month Start]),
+  TREATAS({DATE(2024,6,1)},'Period B'[Month Start]))
+
+// 3. Continuing/exiting/entering rows. Shares in A: .6/.4/0, B: .4/0/.6.
+// Mix rows: -2/-8/+18; within rows: .8/0/0. Totals: 8 and .8.
+EVALUATE
+SUMMARIZECOLUMNS(dim_rate_code[rate_code_key],dim_rate_code[rate_code_name],
+  TREATAS({1,2,3},dim_rate_code[rate_code_key]),
+  TREATAS({DATE(2024,5,1)},'Period A'[Month Start]),
+  TREATAS({DATE(2024,6,1)},'Period B'[Month Start]),
+  "share_a",[Rate Share A],"share_b",[Rate Share B],"presence",[Rate Presence],
+  "mix",[Rate Mix Effect per Trip],"within",[Within Rate Effect per Trip],
+  "total_pair_residual",[Rate Decomposition Residual])
+ORDER BY dim_rate_code[rate_code_key]
+
+// 4. External selected-rate subset {1,3}: mix12 + within.8 = segment delta RPT12.8.
+// Daily MR3 remains whole-system. Monthly segment A has60 trips and B has100.
+EVALUATE
+CALCULATETABLE(
+  ROW("segment_trips_a",[Monthly Trips A],"segment_trips_b",[Monthly Trips B],
+      "share_total_a",[Rate Share A],"share_total_b",[Rate Share B],
+      "mix",[Rate Mix Effect per Trip],"within",[Within Rate Effect per Trip],
+      "residual",[Rate Decomposition Residual]),
+  TREATAS({1,3},dim_rate_code[rate_code_key]),
+  TREATAS({DATE(2024,5,1)},'Period A'[Month Start]),
+  TREATAS({DATE(2024,6,1)},'Period B'[Month Start]))
+
+// 5. B initialized by drill June; A must retain May despite Calendar B filter.
+EVALUATE
+CALCULATETABLE(
+  ROW("a",[Period A Label],"b",[Period B Label],"revenue_a",[Revenue A],"revenue_b",[Revenue B],
+      "monthly_a",[Monthly Revenue A],"monthly_b",[Monthly Revenue B],"mr3",[MR3 Match]),
+  TREATAS({DATE(2024,5,1)},'Period A'[Month Start]),TREATAS({202406},Calendar[Month Key]))
+
+// 6. Full year2025 uses365 days vs366 days in2024; both12 source months.
+// complete24: revenues7360/3680, trips400/200, both YoY100%.
+// missing_leap_day: prior_days365; pair false, annual measures BLANK.
+EVALUATE
+CALCULATETABLE(
+  ROW("current_days",COUNTROWS(dim_date),
+      "prior_days",CALCULATE(COUNTROWS(dim_date),REMOVEFILTERS(Calendar),TREATAS({2024},Calendar[Year])),
+      "complete",[Complete Year Pair],"revenue",[Full Year Revenue],"prior_revenue",[Prior Full Year Revenue],
+      "revenue_delta",[Full Year Revenue Delta],"revenue_yoy",[Full Year Revenue YoY %],
+      "trips",[Full Year Trips],"prior_trips",[Prior Full Year Trips],"trips_yoy",[Full Year Trips YoY %],
+      "status",[Full Year Comparison Status]),TREATAS({2025},Calendar[Year]))
+
+// 7. Disjoint complete June months: current6840, priorMay4200, delta2640.
+EVALUATE
+CALCULATETABLE(
+  ROW("mom_complete",[MoM Complete Calendar Months],"current_revenue",[Gross Accepted Revenue],
+      "prior_revenue",[Gross Accepted Revenue Prior MoM],"delta",[Gross Accepted Revenue MoM Delta]),
+  TREATAS({202406,202506},Calendar[Month Key]))
+
+// 8. Partial day: no prior-month comparison, even though full June exists.
+EVALUATE
+CALCULATETABLE(ROW("mom_blank",ISBLANK([Gross Accepted Revenue Prior MoM]),"status",[MoM Comparison Status]),
+  TREATAS({DATE(2024,6,1)},Calendar[Date]))
+
+// 9. CBD2024 unobserved -> BLANK; CBD2025 measured zero ->0 (not BLANK).
+EVALUATE
+CALCULATETABLE(
+  ROW("amount_a",[Component Amount A],"observed_a",[Component Observed Trips A],
+      "amount_b",[Component Amount B],"observed_b",[Component Observed Trips B]),
+  TREATAS({"CBD Congestion Fee"},'Revenue Component'[Component]),
+  TREATAS({DATE(2024,5,1)},'Period A'[Month Start]),
+  TREATAS({DATE(2025,5,1)},'Period B'[Month Start]))
+
+// 10. Existing full coverage with zero trips: no fabricated matched pair.
+EVALUATE
+CALCULATETABLE(ROW("mr3_blank",ISBLANK([MR3 Match]),"status",[MR3 Status]),
+  TREATAS({DATE(2024,7,1)},'Period A'[Month Start]),TREATAS({DATE(2024,8,1)},'Period B'[Month Start]))

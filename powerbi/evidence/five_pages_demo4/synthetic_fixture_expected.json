@@ -1,0 +1,110 @@
+{
+  "kind": "SYNTHETIC_EXPECTED_ONLY_NOT_RUNTIME",
+  "complete24": {
+    "no_filter": {
+      "Revenue A": null,
+      "Revenue B": null,
+      "MR3 Match": null,
+      "Full Year Revenue": null,
+      "status_prefix": "SELECT_PERIODS"
+    },
+    "may_june_2024": {
+      "Trips A": 100,
+      "Trips B": 100,
+      "Revenue A": 1400,
+      "Revenue B": 2280,
+      "Volume Contribution": 0,
+      "RPT Contribution": 880,
+      "Rate Mix Effect per Trip": 8,
+      "Within Rate Effect per Trip": 0.8,
+      "Rate Decomposition Residual": 0,
+      "MR3 Match": 1,
+      "rate_rows": [
+        {
+          "rate": 1,
+          "share_a": 0.6,
+          "share_b": 0.4,
+          "mix": -2,
+          "within": 0.8,
+          "presence": "PRESENT_BOTH"
+        },
+        {
+          "rate": 2,
+          "share_a": 0.4,
+          "share_b": 0,
+          "mix": -8,
+          "within": 0,
+          "presence": "EXITED"
+        },
+        {
+          "rate": 3,
+          "share_a": 0,
+          "share_b": 0.6,
+          "mix": 18,
+          "within": 0,
+          "presence": "ENTERED"
+        }
+      ]
+    },
+    "year_2025": {
+      "current_days": 365,
+      "prior_days": 366,
+      "covered_months_each": 12,
+      "Complete Year Pair": true,
+      "Full Year Revenue": 7360,
+      "Prior Full Year Revenue": 3680,
+      "Full Year Revenue Delta": 3680,
+      "Full Year Revenue YoY %": 1,
+      "Full Year Trips": 400,
+      "Prior Full Year Trips": 200,
+      "Full Year Trips Delta": 200,
+      "Full Year Trips YoY %": 1
+    },
+    "drill_b_202406_a_202405": {
+      "Revenue A": 1400,
+      "Revenue B": 2280
+    },
+    "disjoint_junes_mom": {
+      "current_revenue": 6840,
+      "prior_revenue": 4200,
+      "delta": 2640,
+      "current_trips": 300,
+      "prior_trips": 300
+    },
+    "cbd": {
+      "all_2024_observed": 0,
+      "all_2024_amount": null,
+      "all_2025_observed": 400,
+      "all_2025_amount": 0,
+      "query_9_may_2024_observed": 0,
+      "query_9_may_2024_amount": null,
+      "query_9_may_2025_observed": 200,
+      "query_9_may_2025_amount": 0
+    },
+    "selected_rates_1_3": {
+      "Monthly Trips A": 60,
+      "Monthly Trips B": 100,
+      "Rate Share A": 1,
+      "Rate Share B": 1,
+      "Rate Mix Effect per Trip": 12,
+      "Within Rate Effect per Trip": 0.8,
+      "Rate Decomposition Residual": 0
+    },
+    "zero_trip_pair": {
+      "MR3 Match": null,
+      "status_prefix": "ZERO_TRIPS"
+    }
+  },
+  "missing_leap_day": {
+    "dim_date_days": 730,
+    "prior_year_days_2024": 365,
+    "Complete Year Pair": false,
+    "Full Year Revenue": null,
+    "status_prefix": "NO_COMPLETE_YEAR_PAIR"
+  },
+  "mr3_numeric_contract": {
+    "eligible_match": 1,
+    "eligible_no_match": 0,
+    "ineligible": null
+  }
+}

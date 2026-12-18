@@ -1,0 +1,893 @@
+{
+  "evidence_kind": "SYNTHETIC_FIXTURE_ENGINE_QA_NOT_REAL_DDS",
+  "variant": "complete24",
+  "engine": {
+    "server": "localhost:63977",
+    "catalog": "6df84d1d-4659-48a0-afd0-29df867a07cb"
+  },
+  "executor_state": "completed",
+  "oracle_kind": "SYNTHETIC_EXPECTED_ONLY_NOT_RUNTIME",
+  "oracle_sha256": "ccbe1a0ff29d6a506ff89af24cd8573a200a87f61fbee4e3d4830e01d40c428f",
+  "query_source_sha256": "59c731a04c36d4ca23e973ee1380918fa4ec22cca7a36abe5c50c4607201dfca",
+  "expected_model_source_sha256": "e5baa2c9146737d8278dc1457be51d0e5e83438cc15576d00c1976ff1592f978",
+  "cases": [
+    {
+      "index": 1,
+      "case": "no_selection",
+      "status": "PASS",
+      "expected_rows": 1,
+      "actual_rows": 1,
+      "assertions": [
+        {
+          "rule": "exact grain",
+          "expected": [
+            "()"
+          ],
+          "actual": [
+            "()"
+          ],
+          "pass": true
+        },
+        {
+          "key": [],
+          "field": "revenue_a_blank",
+          "expected": true,
+          "actual": true,
+          "tolerance": "0",
+          "pass": true
+        },
+        {
+          "key": [],
+          "field": "revenue_b_blank",
+          "expected": true,
+          "actual": true,
+          "tolerance": "0",
+          "pass": true
+        },
+        {
+          "key": [],
+          "field": "day_a_blank",
+          "expected": true,
+          "actual": true,
+          "tolerance": "0",
+          "pass": true
+        },
+        {
+          "key": [],
+          "field": "day_b_blank",
+          "expected": true,
+          "actual": true,
+          "tolerance": "0",
+          "pass": true
+        },
+        {
+          "key": [],
+          "field": "mr3_blank",
+          "expected": true,
+          "actual": true,
+          "tolerance": "0",
+          "pass": true
+        },
+        {
+          "key": [],
+          "field": "annual_blank",
+          "expected": true,
+          "actual": true,
+          "tolerance": "0",
+          "pass": true
+        },
+        {
+          "key": [],
+          "field": "status",
+          "expected_prefix": "SELECT_PERIODS",
+          "actual": "SELECT_PERIODS | Chọn một tháng A và B.",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "case": "mr3_positive",
+      "status": "PASS",
+      "expected_rows": 1,
+      "actual_rows": 1,
+      "assertions": [
+        {
+          "rule": "exact grain",
+          "expected": [
+            "()"
+          ],
+          "actual": [
+            "()"
+          ],
+          "pass": true
+        },
+        {
+          "key": [],
+          "field": "trips_a",
+          "expected": 100,
+          "actual": 100,
+          "tolerance": "0",
+          "pass": true
+        },
+        {
+          "key": [],
+          "field": "trips_b",
+          "expected": 100,
+          "actual": 100,
+          "tolerance": "0",
+          "pass": true
+        },
+        {
+          "key": [],
+          "field": "revenue_a",
+          "expected": 1400,
+          "actual": 1400,
+          "tolerance": "1E-8",
+          "pass": true
+        },
+        {
+          "key": [],
+          "field": "revenue_b",
+          "expected": 2280,
+          "actual": 2280,
+          "tolerance": "1E-8",
+          "pass": true
+        },
+        {
+          "key": [],
+          "field": "volume",
+          "expected": 0,
+          "actual": 0,
+          "tolerance": "1E-8",
+          "pass": true
+        },
+        {
+          "key": [],
+          "field": "rpt_effect",
+          "expected": 880,
+          "actual": "880.0000000000001",
+          "tolerance": "1E-8",
+          "pass": true
+        },
+        {
+          "key": [],
+          "field": "delta",
+          "expected": 880,
+          "actual": 880,
+          "tolerance": "1E-8",
+          "pass": true
+        },
+        {
+          "key": [],
+          "field": "mix",
+          "expected": 8,
+          "actual": 8,
+          "tolerance": "1E-10",
+          "pass": true
+        },
+        {
+          "key": [],
+          "field": "within",
+          "expected": "0.8",
+          "actual": "0.8",
+          "tolerance": "1E-10",
+          "pass": true
+        },
+        {
+          "key": [],
+          "field": "residual",
+          "expected": 0,
+          "actual": "6.661338147750939E-16",
+          "tolerance": "1E-10",
+          "pass": true
+        },
+        {
+          "key": [],
+          "field": "mr3",
+          "expected": 1,
+          "actual": 1,
+          "tolerance": "0",
+          "pass": true
+        },
+        {
+          "key": [],
+          "field": "status",
+          "expected_prefix": "MATCH",
+          "actual": "MATCH | Revenue tăng, biến động trips không quá 2%.",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "case": "rate_entry_exit",
+      "status": "PASS",
+      "expected_rows": 3,
+      "actual_rows": 3,
+      "assertions": [
+        {
+          "rule": "exact grain",
+          "expected": [
+            "(1,)",
+            "(2,)",
+            "(3,)"
+          ],
+          "actual": [
+            "(1,)",
+            "(2,)",
+            "(3,)"
+          ],
+          "pass": true
+        },
+        {
+          "key": [
+            1
+          ],
+          "field": "share_a",
+          "expected": "0.6",
+          "actual": "0.6",
+          "tolerance": "1E-10",
+          "pass": true
+        },
+        {
+          "key": [
+            1
+          ],
+          "field": "share_b",
+          "expected": "0.4",
+          "actual": "0.4",
+          "tolerance": "1E-10",
+          "pass": true
+        },
+        {
+          "key": [
+            1
+          ],
+          "field": "presence",
+          "expected": "PRESENT_BOTH",
+          "actual": "PRESENT_BOTH",
+          "tolerance": "0",
+          "pass": true
+        },
+        {
+          "key": [
+            1
+          ],
+          "field": "mix",
+          "expected": -2,
+          "actual": "-1.9999999999999996",
+          "tolerance": "1E-10",
+          "pass": true
+        },
+        {
+          "key": [
+            1
+          ],
+          "field": "within",
+          "expected": "0.8",
+          "actual": "0.8",
+          "tolerance": "1E-10",
+          "pass": true
+        },
+        {
+          "key": [
+            1
+          ],
+          "field": "total_pair_residual",
+          "expected": 0,
+          "actual": "6.661338147750939E-16",
+          "tolerance": "1E-10",
+          "pass": true
+        },
+        {
+          "key": [
+            2
+          ],
+          "field": "share_a",
+          "expected": "0.4",
+          "actual": "0.4",
+          "tolerance": "1E-10",
+          "pass": true
+        },
+        {
+          "key": [
+            2
+          ],
+          "field": "share_b",
+          "expected": 0,
+          "actual": 0,
+          "tolerance": "1E-10",
+          "pass": true
+        },
+        {
+          "key": [
+            2
+          ],
+          "field": "presence",
+          "expected": "EXITED",
+          "actual": "EXITED",
+          "tolerance": "0",
+          "pass": true
+        },
+        {
+          "key": [
+            2
+          ],
+          "field": "mix",
+          "expected": -8,
+          "actual": -8,
+          "tolerance": "1E-10",
+          "pass": true
+        },
+        {
+          "key": [
+            2
+          ],
+          "field": "within",
+          "expected": 0,
+          "actual": 0,
+          "tolerance": "1E-10",
+          "pass": true
+        },
+        {
+          "key": [
+            2
+          ],
+          "field": "total_pair_residual",
+          "expected": 0,
+          "actual": "6.661338147750939E-16",
+          "tolerance": "1E-10",
+          "pass": true
+        },
+        {
+          "key": [
+            3
+          ],
+          "field": "share_a",
+          "expected": 0,
+          "actual": 0,
+          "tolerance": "1E-10",
+          "pass": true
+        },
+        {
+          "key": [
+            3
+          ],
+          "field": "share_b",
+          "expected": "0.6",
+          "actual": "0.6",
+          "tolerance": "1E-10",
+          "pass": true
+        },
+        {
+          "key": [
+            3
+          ],
+          "field": "presence",
+          "expected": "ENTERED",
+          "actual": "ENTERED",
+          "tolerance": "0",
+          "pass": true
+        },
+        {
+          "key": [
+            3
+          ],
+          "field": "mix",
+          "expected": 18,
+          "actual": 18,
+          "tolerance": "1E-10",
+          "pass": true
+        },
+        {
+          "key": [
+            3
+          ],
+          "field": "within",
+          "expected": 0,
+          "actual": 0,
+          "tolerance": "1E-10",
+          "pass": true
+        },
+        {
+          "key": [
+            3
+          ],
+          "field": "total_pair_residual",
+          "expected": 0,
+          "actual": "6.661338147750939E-16",
+          "tolerance": "1E-10",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "case": "selected_rate_subset",
+      "status": "PASS",
+      "expected_rows": 1,
+      "actual_rows": 1,
+      "assertions": [
+        {
+          "rule": "exact grain",
+          "expected": [
+            "()"
+          ],
+          "actual": [
+            "()"
+          ],
+          "pass": true
+        },
+        {
+          "key": [],
+          "field": "segment_trips_a",
+          "expected": 60,
+          "actual": 60,
+          "tolerance": "0",
+          "pass": true
+        },
+        {
+          "key": [],
+          "field": "segment_trips_b",
+          "expected": 100,
+          "actual": 100,
+          "tolerance": "0",
+          "pass": true
+        },
+        {
+          "key": [],
+          "field": "share_total_a",
+          "expected": 1,
+          "actual": 1,
+          "tolerance": "1E-10",
+          "pass": true
+        },
+        {
+          "key": [],
+          "field": "share_total_b",
+          "expected": 1,
+          "actual": 1,
+          "tolerance": "1E-10",
+          "pass": true
+        },
+        {
+          "key": [],
+          "field": "mix",
+          "expected": 12,
+          "actual": 12,
+          "tolerance": "1E-10",
+          "pass": true
+        },
+        {
+          "key": [],
+          "field": "within",
+          "expected": "0.8",
+          "actual": "0.8",
+          "tolerance": "1E-10",
+          "pass": true
+        },
+        {
+          "key": [],
+          "field": "residual",
+          "expected": 0,
+          "actual": "6.661338147750939E-16",
+          "tolerance": "1E-10",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "case": "drill_ab_independence",
+      "status": "PASS",
+      "expected_rows": 1,
+      "actual_rows": 1,
+      "assertions": [
+        {
+          "rule": "exact grain",
+          "expected": [
+            "()"
+          ],
+          "actual": [
+            "()"
+          ],
+          "pass": true
+        },
+        {
+          "key": [],
+          "field": "a",
+          "expected": "2024-05",
+          "actual": "2024-05",
+          "tolerance": "0",
+          "pass": true
+        },
+        {
+          "key": [],
+          "field": "b",
+          "expected": "2024-06",
+          "actual": "2024-06",
+          "tolerance": "0",
+          "pass": true
+        },
+        {
+          "key": [],
+          "field": "revenue_a",
+          "expected": 1400,
+          "actual": 1400,
+          "tolerance": "1E-8",
+          "pass": true
+        },
+        {
+          "key": [],
+          "field": "revenue_b",
+          "expected": 2280,
+          "actual": 2280,
+          "tolerance": "1E-8",
+          "pass": true
+        },
+        {
+          "key": [],
+          "field": "monthly_a",
+          "expected": 1400,
+          "actual": 1400,
+          "tolerance": "1E-8",
+          "pass": true
+        },
+        {
+          "key": [],
+          "field": "monthly_b",
+          "expected": 2280,
+          "actual": 2280,
+          "tolerance": "1E-8",
+          "pass": true
+        },
+        {
+          "key": [],
+          "field": "mr3",
+          "expected": 1,
+          "actual": 1,
+          "tolerance": "0",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "case": "annual_leap_coverage",
+      "status": "PASS",
+      "expected_rows": 1,
+      "actual_rows": 1,
+      "assertions": [
+        {
+          "rule": "exact grain",
+          "expected": [
+            "()"
+          ],
+          "actual": [
+            "()"
+          ],
+          "pass": true
+        },
+        {
+          "key": [],
+          "field": "current_days",
+          "expected": 365,
+          "actual": 365,
+          "tolerance": "0",
+          "pass": true
+        },
+        {
+          "key": [],
+          "field": "prior_days",
+          "expected": 366,
+          "actual": 366,
+          "tolerance": "0",
+          "pass": true
+        },
+        {
+          "key": [],
+          "field": "complete",
+          "expected": true,
+          "actual": true,
+          "tolerance": "0",
+          "pass": true
+        },
+        {
+          "key": [],
+          "field": "revenue",
+          "expected": 7360,
+          "actual": 7360,
+          "tolerance": "1E-8",
+          "pass": true
+        },
+        {
+          "key": [],
+          "field": "prior_revenue",
+          "expected": 3680,
+          "actual": 3680,
+          "tolerance": "1E-8",
+          "pass": true
+        },
+        {
+          "key": [],
+          "field": "revenue_delta",
+          "expected": 3680,
+          "actual": 3680,
+          "tolerance": "1E-8",
+          "pass": true
+        },
+        {
+          "key": [],
+          "field": "revenue_yoy",
+          "expected": 1,
+          "actual": 1,
+          "tolerance": "1E-10",
+          "pass": true
+        },
+        {
+          "key": [],
+          "field": "trips",
+          "expected": 400,
+          "actual": 400,
+          "tolerance": "0",
+          "pass": true
+        },
+        {
+          "key": [],
+          "field": "prior_trips",
+          "expected": 200,
+          "actual": 200,
+          "tolerance": "0",
+          "pass": true
+        },
+        {
+          "key": [],
+          "field": "trips_yoy",
+          "expected": 1,
+          "actual": 1,
+          "tolerance": "1E-10",
+          "pass": true
+        },
+        {
+          "key": [],
+          "field": "status",
+          "expected_prefix": "COMPLETE",
+          "actual": "COMPLETE | Hai năm có đủ 12 tháng và đầy đủ ngày lịch.",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "case": "disjoint_complete_months",
+      "status": "PASS",
+      "expected_rows": 1,
+      "actual_rows": 1,
+      "assertions": [
+        {
+          "rule": "exact grain",
+          "expected": [
+            "()"
+          ],
+          "actual": [
+            "()"
+          ],
+          "pass": true
+        },
+        {
+          "key": [],
+          "field": "mom_complete",
+          "expected": true,
+          "actual": true,
+          "tolerance": "0",
+          "pass": true
+        },
+        {
+          "key": [],
+          "field": "current_revenue",
+          "expected": 6840,
+          "actual": 6840,
+          "tolerance": "1E-8",
+          "pass": true
+        },
+        {
+          "key": [],
+          "field": "prior_revenue",
+          "expected": 4200,
+          "actual": 4200,
+          "tolerance": "1E-8",
+          "pass": true
+        },
+        {
+          "key": [],
+          "field": "delta",
+          "expected": 2640,
+          "actual": 2640,
+          "tolerance": "1E-8",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "index": 8,
+      "case": "partial_day_blank",
+      "status": "PASS",
+      "expected_rows": 1,
+      "actual_rows": 1,
+      "assertions": [
+        {
+          "rule": "exact grain",
+          "expected": [
+            "()"
+          ],
+          "actual": [
+            "()"
+          ],
+          "pass": true
+        },
+        {
+          "key": [],
+          "field": "mom_blank",
+          "expected": true,
+          "actual": true,
+          "tolerance": "0",
+          "pass": true
+        },
+        {
+          "key": [],
+          "field": "status",
+          "expected_prefix": "INCOMPLETE_COVERAGE",
+          "actual": "INCOMPLETE_COVERAGE | Cần chọn trọn tháng và có đủ file/ngày ở mọi tháng hiện tại và kỳ trước.",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "index": 9,
+      "case": "cbd_missing_vs_zero",
+      "status": "PASS",
+      "expected_rows": 1,
+      "actual_rows": 1,
+      "assertions": [
+        {
+          "rule": "exact grain",
+          "expected": [
+            "()"
+          ],
+          "actual": [
+            "()"
+          ],
+          "pass": true
+        },
+        {
+          "key": [],
+          "field": "amount_a",
+          "expected": null,
+          "actual": null,
+          "tolerance": "1E-8",
+          "pass": true
+        },
+        {
+          "key": [],
+          "field": "observed_a",
+          "expected": 0,
+          "actual": 0,
+          "tolerance": "0",
+          "pass": true
+        },
+        {
+          "key": [],
+          "field": "amount_b",
+          "expected": 0,
+          "actual": 0,
+          "tolerance": "1E-8",
+          "pass": true
+        },
+        {
+          "key": [],
+          "field": "observed_b",
+          "expected": 200,
+          "actual": 200,
+          "tolerance": "0",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "index": 10,
+      "case": "zero_trip_pair",
+      "status": "PASS",
+      "expected_rows": 1,
+      "actual_rows": 1,
+      "assertions": [
+        {
+          "rule": "exact grain",
+          "expected": [
+            "()"
+          ],
+          "actual": [
+            "()"
+          ],
+          "pass": true
+        },
+        {
+          "key": [],
+          "field": "mr3_blank",
+          "expected": true,
+          "actual": true,
+          "tolerance": "0",
+          "pass": true
+        },
+        {
+          "key": [],
+          "field": "status",
+          "expected_prefix": "ZERO_TRIPS",
+          "actual": "ZERO_TRIPS | Cần chuyến ở cả hai tháng.",
+          "pass": true
+        }
+      ]
+    }
+  ],
+  "status": "PASS",
+  "limits": [
+    "Synthetic measures only. No real demo4 query, refresh or UI acceptance is proved.",
+    "The model source SHA is the expected TMDL file hash, not a hash discovered inside the running engine.",
+    "No-filter day blank, zero-trip branch and partial-day guard are explicit assertions from the fixture query specification."
+  ],
+  "fixture_identity": {
+    "status": "PASS",
+    "expected_rows": 1,
+    "actual_rows": 1,
+    "assertions": [
+      {
+        "rule": "exact grain",
+        "expected": [
+          "()"
+        ],
+        "actual": [
+          "()"
+        ],
+        "pass": true
+      },
+      {
+        "key": [],
+        "field": "date_rows",
+        "expected": 731,
+        "actual": 731,
+        "tolerance": "0",
+        "pass": true
+      },
+      {
+        "key": [],
+        "field": "leap_day_rows",
+        "expected": 1,
+        "actual": 1,
+        "tolerance": "0",
+        "pass": true
+      },
+      {
+        "key": [],
+        "field": "daily_rows",
+        "expected": 731,
+        "actual": 731,
+        "tolerance": "0",
+        "pass": true
+      },
+      {
+        "key": [],
+        "field": "source_months",
+        "expected": 24,
+        "actual": 24,
+        "tolerance": "0",
+        "pass": true
+      }
+    ]
+  },
+  "counts": {
+    "PASS": 10,
+    "FAIL": 0,
+    "ERROR": 0
+  },
+  "global_errors": []
+}

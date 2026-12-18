@@ -1,0 +1,63 @@
+{
+  "status": "PASS",
+  "checkpoint": "Final source/CSV clone state before Desktop Save As PBIX",
+  "report_definition_files": 236,
+  "report_definition_path_sha256_manifest_sha256": "d78bfddc0bdb3853bce08a3cd11fd05876bb2465ade4cf1bae0d5d08ee1fd657",
+  "checksum_recipe": "SHA256(UTF8 JSON object of relative definition path -> SHA256(file bytes), sorted keys, compact separators)",
+  "report_bytes_equal_at_pre_save": false,
+  "kpi_bytes_equal_at_pre_save": false,
+  "post_desktop_model_semantics": {
+    "status": "PASS",
+    "method": "Official TOM19.114.12 deserialize + DAX token comparison ignoring whitespace/comments and identifier case; string literals and measure formats exact",
+    "measures": 125,
+    "calculated_columns": 7,
+    "calculated_partitions": 7,
+    "relationships": 20,
+    "semantic_issues": [],
+    "formatting_only_expression_changes": [],
+    "descriptive_metadata_changes": [],
+    "relationship_name_changes": [],
+    "evidence": "C:/Users/MSI/AppData/Local/Temp/yellowtaxi-tom-semantic-compare/semantic_comparison.json",
+    "source_kpi_sha256": "728ecb833dd0832b51350f4f28f590c5cd37922472b2df8d242ab5bc6638dd2f",
+    "clone_kpi_sha256": "c060fca580f4972e928bd2a24ad02b7e3814824380c8bc22a83ffa6794f57620"
+  },
+  "kpi_sha256": "728ecb833dd0832b51350f4f28f590c5cd37922472b2df8d242ab5bc6638dd2f",
+  "relationships_sha256": "a3d984d9bf35320959f4e78d71ed8c52ac56c9ec0efa88f49ca892b1c645bcba",
+  "csv_m_import_sources_preserved": 20,
+  "final_polish_visual_files": 47,
+  "latest_supported_status_fix_files": 9,
+  "final_fix_evidence_sha256": "c8664344605afbca2032aec177aed51af70b83e5d1f9eb7c35e1d87999cfb455",
+  "official_static_validator": {
+    "files": 236,
+    "bindings": 504,
+    "documents": 11,
+    "findings": 0
+  },
+  "source": "Verified demo4 DDS export imported through typed CSV fallback",
+  "no_pg_refresh": true,
+  "snapshot_schema": "olap_run_20261206t024844_f7846aabc5",
+  "note": "This is a source/pre-save checksum receipt. Desktop may canonicalize both report JSON and TMDL text. The TOM semantic comparison is separate from byte equality. Saved-PBIX differences are described in pbix_package_validation.json.",
+  "report_bindings_titles_layout_visibility_preserved": true,
+  "active_main_page_or_visual_filters": [],
+  "retained_hidden_drill_state": [
+    {
+      "page": "a01b0000000000000006",
+      "field": "dim_zone.LocationID",
+      "literal": "'132'",
+      "how_created": "Drillthrough",
+      "hidden": true,
+      "filter_name": "Filtercc1ed865b5a659838d327b4e",
+      "isolated_from_main_pages": true
+    },
+    {
+      "page": "a01b0000000000000007",
+      "field": "Route.route_key",
+      "literal": "12471246L",
+      "how_created": "Drillthrough",
+      "hidden": true,
+      "filter_name": "Filter2ae84dd3b9765eeab9dea7ec",
+      "isolated_from_main_pages": true
+    }
+  ],
+  "drill_replacement_runtime_status": "PASS"
+}

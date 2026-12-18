@@ -1,0 +1,358 @@
+{
+  "status": "PASS_WITH_RETAINED_DRILL_STATE",
+  "artifact": "powerbi/reports/NYCYellowTaxi_5Pages_Demo4_CSVSnapshot.pbix",
+  "bytes": 14883471,
+  "sha256": "b9ddd4ffdf708a2ee98ea4b01b497175d8c26bd861c149e95a4d5d082195ad5b",
+  "archive_crc": "PASS",
+  "report_definition_files": 236,
+  "source_definition_files": 236,
+  "missing_or_extra_report_definition_files": [],
+  "pages_in_order": [
+    {
+      "id": "a01b0000000000000001",
+      "display_name": "01 Tổng quan",
+      "hidden": false
+    },
+    {
+      "id": "a01b0000000000000002",
+      "display_name": "02 Doanh thu & thời gian",
+      "hidden": false
+    },
+    {
+      "id": "a01b0000000000000003",
+      "display_name": "03 Khu vực & tuyến",
+      "hidden": false
+    },
+    {
+      "id": "a01b0000000000000004",
+      "display_name": "04 Hành khách & vận hành",
+      "hidden": false
+    },
+    {
+      "id": "a01b0000000000000005",
+      "display_name": "05 Phạm vi & đối soát",
+      "hidden": false
+    },
+    {
+      "id": "a01b0000000000000006",
+      "display_name": "Chi tiết hoạt động khu vực",
+      "hidden": true
+    },
+    {
+      "id": "a01b0000000000000007",
+      "display_name": "Chi tiết tuyến",
+      "hidden": true
+    },
+    {
+      "id": "a01b0000000000000008",
+      "display_name": "Chi tiết kỳ & yếu tố doanh thu",
+      "hidden": true
+    }
+  ],
+  "visuals": 215,
+  "visual_type_counts": {
+    "lineChart": 8,
+    "card": 43,
+    "textbox": 9,
+    "pivotTable": 7,
+    "actionButton": 73,
+    "tableEx": 17,
+    "slicer": 43,
+    "waterfallChart": 2,
+    "columnChart": 1,
+    "clusteredColumnChart": 11,
+    "shapeMap": 1
+  },
+  "native_title_settings_preserved": true,
+  "visible_native_data_titles": 87,
+  "source_hidden_data_titles_preserved": [
+    "pages/a01b0000000000000001/visuals/a8133c3b70c8029ab4be/visual.json",
+    "pages/a01b0000000000000008/visuals/70d3c6559d776b14f68e/visual.json",
+    "pages/a01b0000000000000008/visuals/a111dc1694117c059331/visual.json"
+  ],
+  "chart_bindings_preserved": 23,
+  "all_visual_projection_bindings_filters_positions_visibility_and_action_targets_preserved": true,
+  "bookmarks": {
+    "count": 9,
+    "names_targets_states_and_data_suppression_preserved": true,
+    "dangling_targets": 0
+  },
+  "drillthrough": [
+    {
+      "page": "a01b0000000000000006",
+      "identity_keys": [
+        "dim_zone.LocationID"
+      ],
+      "accepts_filter_context": "None",
+      "parameters_and_filter_bindings_preserved": true
+    },
+    {
+      "page": "a01b0000000000000007",
+      "identity_keys": [
+        "Route.route_key"
+      ],
+      "accepts_filter_context": "None",
+      "parameters_and_filter_bindings_preserved": true
+    },
+    {
+      "page": "a01b0000000000000008",
+      "identity_keys": [
+        "Calendar.Month Key"
+      ],
+      "accepts_filter_context": "None",
+      "parameters_and_filter_bindings_preserved": true
+    }
+  ],
+  "registered_resources": [
+    {
+      "file": "StaticResources/RegisteredResources/taxi_zones2897208639608292.topojson",
+      "sha256": "d360deff35aaeea8c20621db4a4085c8e5142a68ae7dea9bd9b167c23503b27b",
+      "matches_source": true
+    },
+    {
+      "file": "StaticResources/RegisteredResources/YellowTaxi_Layout.png",
+      "sha256": "f2ba76d8490289bf9ec2b98c5c82fec0e103b900e5ac228e99c1680b9a6ba555",
+      "matches_source": true
+    }
+  ],
+  "data_model": {
+    "present": true,
+    "bytes": 14415087,
+    "sha256": "3c31bd8d631b258edc44ba2c277568bce2923b10bf9245cc48d79f0864f86333",
+    "limitation": "Binary DataModel presence/integrity only; model DAX, relationships and data were not decoded from the PBIX by this package audit."
+  },
+  "desktop_query_settings_version": "2.161.351.0",
+  "desktop_canonicalization": [
+    "Newer report/visual/page/bookmark schema identifiers",
+    "Added resolved active=true/false projection markers where source omitted them; no authored active value changed. Hierarchy field order and bindings preserved. Added empty general objects; removed empty objects",
+    "Bookmark exploration version 1.3 to 1.0; omitted false suppressDisplay/applyOnlyToTargetVisuals",
+    "Omitted default pageBinding.referenceScope=Default",
+    "Added linguisticSchemaSyncVersion=2 and collapsed outspacePane"
+  ],
+  "presentation_differences": [
+    {
+      "visual": "pages/a01b0000000000000001/visuals/5c54b1f38ab54408bd02/visual.json",
+      "property": "columnHeaders.autoSizeColumnWidth",
+      "source": "false",
+      "saved": "true",
+      "explicit_column_widths_preserved": true
+    },
+    {
+      "visual": "pages/a01b0000000000000001/visuals/b84cda5113f3c82be973/visual.json",
+      "property": "columnHeaders.autoSizeColumnWidth",
+      "source": "false",
+      "saved": "true",
+      "explicit_column_widths_preserved": true
+    },
+    {
+      "visual": "pages/a01b0000000000000002/visuals/301845325a97ff8c4358/visual.json",
+      "property": "columnHeaders.autoSizeColumnWidth",
+      "source": "false",
+      "saved": "true",
+      "explicit_column_widths_preserved": true
+    },
+    {
+      "visual": "pages/a01b0000000000000002/visuals/8db718c056501f327303/visual.json",
+      "property": "columnHeaders.autoSizeColumnWidth",
+      "source": "false",
+      "saved": "true",
+      "explicit_column_widths_preserved": true
+    },
+    {
+      "visual": "pages/a01b0000000000000002/visuals/a8b04205ff66ddfd8556/visual.json",
+      "property": "columnHeaders.autoSizeColumnWidth",
+      "source": "false",
+      "saved": "true",
+      "explicit_column_widths_preserved": true
+    },
+    {
+      "visual": "pages/a01b0000000000000002/visuals/bb42b7e19cca5b049f04/visual.json",
+      "property": "columnHeaders.autoSizeColumnWidth",
+      "source": "false",
+      "saved": "true",
+      "explicit_column_widths_preserved": true
+    },
+    {
+      "visual": "pages/a01b0000000000000002/visuals/ea7a045d4f57d816b96a/visual.json",
+      "property": "columnHeaders.autoSizeColumnWidth",
+      "source": "false",
+      "saved": "true",
+      "explicit_column_widths_preserved": true
+    },
+    {
+      "visual": "pages/a01b0000000000000003/visuals/33e51de9c81ca3ddb329/visual.json",
+      "property": "columnHeaders.autoSizeColumnWidth",
+      "source": "false",
+      "saved": "true",
+      "explicit_column_widths_preserved": true
+    },
+    {
+      "visual": "pages/a01b0000000000000005/visuals/0ff9ff4e9671555ebc54/visual.json",
+      "property": "columnHeaders.autoSizeColumnWidth",
+      "source": "false",
+      "saved": "true",
+      "explicit_column_widths_preserved": true
+    },
+    {
+      "visual": "pages/a01b0000000000000005/visuals/2df5cc4e1d805e93ade6/visual.json",
+      "property": "columnHeaders.autoSizeColumnWidth",
+      "source": "false",
+      "saved": "true",
+      "explicit_column_widths_preserved": true
+    },
+    {
+      "visual": "pages/a01b0000000000000005/visuals/420f5c3337a45c14bfc0/visual.json",
+      "property": "columnHeaders.autoSizeColumnWidth",
+      "source": "false",
+      "saved": "true",
+      "explicit_column_widths_preserved": true
+    },
+    {
+      "visual": "pages/a01b0000000000000006/visuals/9d265900e97fb4b582a8/visual.json",
+      "property": "columnHeaders.autoSizeColumnWidth",
+      "source": "false",
+      "saved": "true",
+      "explicit_column_widths_preserved": true
+    },
+    {
+      "visual": "pages/a01b0000000000000007/visuals/2fc572adcf2ddd114f77/visual.json",
+      "property": "columnHeaders.autoSizeColumnWidth",
+      "source": "false",
+      "saved": "true",
+      "explicit_column_widths_preserved": true
+    },
+    {
+      "visual": "pages/a01b0000000000000007/visuals/7a7911effa3f2d01284c/visual.json",
+      "property": "columnHeaders.autoSizeColumnWidth",
+      "source": "false",
+      "saved": "true",
+      "explicit_column_widths_preserved": true
+    }
+  ],
+  "semantic_data_or_binding_differences": [],
+  "retained_last_drillthrough_state": [
+    {
+      "page": "a01b0000000000000006",
+      "field": "dim_zone.LocationID",
+      "literal": "'132'",
+      "how_created": "Drillthrough",
+      "hidden": true,
+      "filter_name": "Filtercc1ed865b5a659838d327b4e",
+      "isolated_from_main_pages": true
+    },
+    {
+      "page": "a01b0000000000000007",
+      "field": "Route.route_key",
+      "literal": "12471246L",
+      "how_created": "Drillthrough",
+      "hidden": true,
+      "filter_name": "Filter2ae84dd3b9765eeab9dea7ec",
+      "isolated_from_main_pages": true
+    }
+  ],
+  "active_main_page_or_visual_filters": [],
+  "drill_replacement_runtime_verification": {
+    "status": "PASS",
+    "method": "Root observed native Desktop on the exact final PBIX reopened; test state was not saved",
+    "DT01": {
+      "saved_location_id": "132",
+      "tested_location_id": "118",
+      "zone": "Heartland Village/Todt Hill",
+      "borough": "Staten Island",
+      "pickup_events": 70,
+      "dropoff_events": 316,
+      "context_and_charts_correct": true,
+      "back_restored_global_map": true
+    },
+    "DT02": {
+      "saved_route_key": 12471246,
+      "tested_route_key": 12461247,
+      "route": "Upper East Side North [236] → Upper East Side South [237]",
+      "trips": 86933,
+      "revenue_usd": "1413468.59",
+      "revenue_per_trip_usd": "16.26",
+      "context_and_trend_correct": true,
+      "old_key_not_retained_in_active_drill": true
+    },
+    "on_disk_test_state_saved": false,
+    "expected_final_pbix_sha256": "b9ddd4ffdf708a2ee98ea4b01b497175d8c26bd861c149e95a4d5d082195ad5b"
+  },
+  "saved_difference_path_counts": {
+    "$schema": 55,
+    "visual/objects/general": 2,
+    "visual/query/queryState/Values/projections/0/active": 18,
+    "explorationState/version": 9,
+    "options/applyOnlyToTargetVisuals": 9,
+    "options/suppressDisplay": 9,
+    "visual/objects/columnHeaders/0/properties/autoSizeColumnWidth/expr/Literal/Value": 14,
+    "visual/query/queryState/Category/projections/0/active": 9,
+    "pageBinding/referenceScope": 3,
+    "filterConfig/filters/0/filter": 2,
+    "linguisticSchemaSyncVersion": 1,
+    "objects/outspacePane": 1,
+    "visual/objects": 5,
+    "visual/query/queryState/Rows/projections/0/active": 2,
+    "visual/query/queryState/Rows/projections/1/active": 1,
+    "visual/query/queryState/Columns/projections/0/active": 2,
+    "visual/query/queryState/Rows/projections/3/active": 1,
+    "visual/query/queryState/Rows/projections/4/active": 1
+  },
+  "model_semantic_comparison_before_save": {
+    "status": "PASS",
+    "method": "Official TOM19.114.12 deserialize + DAX token comparison ignoring whitespace/comments and identifier case; string literals and measure formats exact",
+    "measures": 125,
+    "calculated_columns": 7,
+    "calculated_partitions": 7,
+    "relationships": 20,
+    "semantic_issues": [],
+    "formatting_only_expression_changes": [],
+    "descriptive_metadata_changes": [],
+    "relationship_name_changes": [],
+    "evidence": "C:/Users/MSI/AppData/Local/Temp/yellowtaxi-tom-semantic-compare/semantic_comparison.json",
+    "source_kpi_sha256": "728ecb833dd0832b51350f4f28f590c5cd37922472b2df8d242ab5bc6638dd2f",
+    "clone_kpi_sha256": "c060fca580f4972e928bd2a24ad02b7e3814824380c8bc22a83ffa6794f57620"
+  },
+  "root_ui_context_observations": {
+    "DT01": "132 / JFK / Queens / 670895 / 169815",
+    "DT02": "12471246 / 102085 trips / USD 1626895.23"
+  },
+  "pre_save_report_definition_manifest_sha256": "d78bfddc0bdb3853bce08a3cd11fd05876bb2465ade4cf1bae0d5d08ee1fd657",
+  "limits": [
+    "Package comparison only, without Desktop interaction or render testing.",
+    "Newer Desktop PBIR schema URLs were not claimed to pass official-schema validation.",
+    "Binary DataModel was not decoded; use separate pre-save TOM/DAX runtime evidence for model/data assertions.",
+    "autoSizeColumnWidth became true in 10 tables/matrices while explicit widths were retained; subsequent visual widths can be managed by Desktop."
+  ],
+  "pbix_modified_by_validation": false,
+  "default_modes_in_saved_pbix": {
+    "active_page": "a01b0000000000000001",
+    "mode_visibility_matches_authored_source": true,
+    "main_modes": [
+      {
+        "page": "a01b0000000000000002",
+        "matches": [
+          "Cơ cấu"
+        ]
+      },
+      {
+        "page": "a01b0000000000000003",
+        "matches": [
+          "Bản đồ & hoạt động"
+        ]
+      },
+      {
+        "page": "a01b0000000000000004",
+        "matches": [
+          "Hành khách"
+        ]
+      },
+      {
+        "page": "a01b0000000000000005",
+        "matches": [
+          "Phạm vi"
+        ]
+      }
+    ],
+    "active_main_page_or_visual_filters": []
+  }
+}

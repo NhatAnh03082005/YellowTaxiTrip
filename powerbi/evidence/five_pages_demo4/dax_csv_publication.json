@@ -1,0 +1,34 @@
+{
+  "index": 0,
+  "query_sha256": "69d2d9e45cefb52f5da84dafcf6bb28f0d4fb5b3cc47b23358fb34406ffa5f1e",
+  "status": "ok",
+  "columns": [
+    {
+      "name": "[scope]",
+      "dotnet_type": "System.String"
+    },
+    {
+      "name": "[snapshot_schema]",
+      "dotnet_type": "System.String"
+    },
+    {
+      "name": "[data_kind]",
+      "dotnet_type": "System.String"
+    },
+    {
+      "name": "[published_at]",
+      "dotnet_type": "System.DateTime"
+    }
+  ],
+  "rows": [
+    [
+      "demo4",
+      "olap_run_20261206t024844_f7846aabc5",
+      "dds",
+      "2026-12-06T02:56:23.273333"
+    ]
+  ],
+  "elapsed_seconds": 1.5976721,
+  "error_type": null,
+  "error": null
+}

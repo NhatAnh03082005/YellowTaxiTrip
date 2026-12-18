@@ -1,0 +1,136 @@
+// Run this in DAX Query View after refreshing the verified demo4 publication.
+// Compare each result with the corresponding key in sql_expected.json.
+// No filter state is saved by these queries.
+
+// QA02 / CB1 + CB8 — daily_totals and monthly
+EVALUATE
+ROW("trips", [Trips], "passengers", [Passengers], "revenue", [Gross Accepted Revenue])
+EVALUATE
+SUMMARIZECOLUMNS(
+    Calendar[Month Key], TREATAS({202405,202406,202505,202506}, Calendar[Month Key]),
+    "covered_days", COUNTROWS(dim_date), "trips", [Trips],
+    "passengers", [Passengers], "revenue", [Gross Accepted Revenue],
+    "passenger_coverage", [Passenger Coverage]
+)
+ORDER BY Calendar[Month Key]
+
+// QA03 / CB2 — geography
+EVALUATE
+SUMMARIZECOLUMNS(dim_month[calendar_year], dim_month[month_key], 'Pickup Zone'[borough],
+    dim_vendor[vendor_name], "revenue", [Monthly Revenue])
+ORDER BY dim_month[month_key], 'Pickup Zone'[borough], dim_vendor[vendor_name]
+
+// QA03 / CB2 — sample_hour (May 15, 08:00)
+EVALUATE
+SUMMARIZECOLUMNS(Calendar[Date], dim_hour[hour_of_day], 'Pickup Zone'[borough], dim_vendor[vendor_name],
+    TREATAS({DATE(2024,5,15)}, Calendar[Date]), TREATAS({8}, dim_hour[hour_of_day]),
+    "revenue", [Hourly Revenue], "trips", [Hourly Trips])
+ORDER BY 'Pickup Zone'[borough], dim_vendor[vendor_name]
+
+// QA04 / CB3 — payment
+EVALUATE
+SUMMARIZECOLUMNS(dim_month[month_key], 'Pickup Zone'[borough], dim_payment_type[payment_type_name],
+    "trips", [Monthly Trips])
+ORDER BY dim_month[month_key], 'Pickup Zone'[borough], dim_payment_type[payment_type_name]
+
+// QA05 / CB4 + MR5a — event_totals / event_bands
+EVALUATE
+ROW("pickup_events", [Pickup Events], "dropoff_events", [Dropoff Events],
+    "no_polygon_pickup", [No Polygon Pickup], "no_polygon_dropoff", [No Polygon Dropoff])
+EVALUATE
+SUMMARIZECOLUMNS(olap_event_activity[event_role], dim_hour[time_band], "events", [Event Count])
+ORDER BY olap_event_activity[event_role], dim_hour[time_band]
+
+// QA06 / CB5 — profile
+EVALUATE
+SUMMARIZECOLUMNS(dim_month[month_key], olap_passenger_profile[passenger_group],
+    dim_rate_code[rate_code_key], olap_passenger_profile[distance_band], "trips", [Profile Trips])
+ORDER BY dim_month[month_key], olap_passenger_profile[passenger_group],
+    dim_rate_code[rate_code_key], olap_passenger_profile[distance_band]
+
+// QA07 / CB7 — top50_june2024 (repeat with N=1 and N=5)
+EVALUATE
+FILTER(
+  SUMMARIZECOLUMNS(Route[route_key], Route[Route], Route[pickup_zone_key], Route[dropoff_zone_key],
+      TREATAS({202406}, dim_month[month_key]), TREATAS({50}, 'Top N'[N]),
+      "trips", [Top Route Trips], "revenue", [Top Route Revenue]),
+  NOT ISBLANK([trips])
+)
+ORDER BY [trips] DESC, Route[route_key]
+
+// QA08 / MR1 — tip_speed (ratio-of-sums)
+EVALUATE
+SUMMARIZECOLUMNS(dim_rate_code[rate_code_key], dim_rate_code[rate_code_name],
+    "trips", [Monthly Trips], "tip_rate", [Recorded Credit-card Tip Rate],
+    "tip_eligible", [Tip Eligible Trips], "speed_mph", [Speed mph], "speed_eligible", [Speed Eligible Trips])
+ORDER BY dim_rate_code[rate_code_key]
+
+// QA09/QA10 / MR2 + MR3 — period_a_b, run both May→June pairs
+EVALUATE
+CALCULATETABLE(
+  ROW("trips_a", [Trips A], "trips_b", [Trips B], "revenue_a", [Revenue A],
+      "revenue_b", [Revenue B], "revenue_delta", [Revenue Delta], "trips_delta_share", [Trips Delta %],
+      "revenue_per_day_a", [Revenue per Day A], "revenue_per_day_b", [Revenue per Day B],
+      "volume_effect", [Volume Contribution], "rpt_effect", [RPT Contribution],
+      "residual", [Decomposition Residual], "mr3_match", [MR3 Match], "status", [MR3 Status]),
+  TREATAS({DATE(2024,5,1)}, 'Period A'[Month Start]),
+  TREATAS({DATE(2024,6,1)}, 'Period B'[Month Start])
+)
+EVALUATE
+CALCULATETABLE(
+  ROW("trips_a", [Trips A], "trips_b", [Trips B], "revenue_a", [Revenue A],
+      "revenue_b", [Revenue B], "revenue_delta", [Revenue Delta], "trips_delta_share", [Trips Delta %],
+      "revenue_per_day_a", [Revenue per Day A], "revenue_per_day_b", [Revenue per Day B],
+      "volume_effect", [Volume Contribution], "rpt_effect", [RPT Contribution],
+      "residual", [Decomposition Residual], "mr3_match", [MR3 Match], "status", [MR3 Status]),
+  TREATAS({DATE(2025,5,1)}, 'Period A'[Month Start]),
+  TREATAS({DATE(2025,6,1)}, 'Period B'[Month Start])
+)
+// DT03: drill B=June, A chosen separately. No Period B filter.
+EVALUATE
+CALCULATETABLE(
+  ROW("a",[Period A Label],"b",[Period B Label],"revenue_a",[Revenue A],"revenue_b",[Revenue B],
+      "monthly_a",[Monthly Revenue A],"monthly_b",[Monthly Revenue B]),
+  TREATAS({DATE(2025,5,1)}, 'Period A'[Month Start]),
+  TREATAS({202506}, Calendar[Month Key])
+)
+
+// QA11 / MR4 — calendar_comp
+EVALUATE
+SUMMARIZECOLUMNS(Calendar[Month Key], TREATAS({202405,202406,202505,202506},Calendar[Month Key]),
+    "revenue", [Gross Accepted Revenue], "trips", [Trips],
+    "prev_mom_revenue", [Gross Accepted Revenue Prior MoM], "prev_mom_trips", [Trips Prior MoM],
+    "prev_yoy_revenue", [Gross Accepted Revenue Prior YoY], "prev_yoy_trips", [Trips Prior YoY],
+    "mom_delta", [Gross Accepted Revenue MoM Delta], "yoy_delta", [Gross Accepted Revenue YoY Delta])
+ORDER BY Calendar[Month Key]
+EVALUATE
+CALCULATETABLE(ROW("mom",[Gross Accepted Revenue Prior MoM],"yoy",[Gross Accepted Revenue Prior YoY]),
+    TREATAS({202405,202506},Calendar[Month Key]))
+EVALUATE
+CALCULATETABLE(ROW("mom",[Gross Accepted Revenue Prior MoM],"yoy",[Gross Accepted Revenue Prior YoY]),
+    TREATAS({DATE(2025,6,15)},Calendar[Date]))
+
+// QA12 / MR4 full-year pair — both 2024/2025 incomplete in demo4
+EVALUATE
+SUMMARIZECOLUMNS(Calendar[Year], "pair_complete", [Complete Year Pair],
+    "current_rev", [Full Year Revenue], "prior_rev", [Prior Full Year Revenue],
+    "current_trips", [Full Year Trips], "prior_trips", [Prior Full Year Trips],
+    "status", [Full Year Comparison Status])
+ORDER BY Calendar[Year]
+
+// QA13 / MR5b — hourly_bands
+EVALUATE
+SUMMARIZECOLUMNS(Calendar[Month Key],dim_hour[time_band],"revenue",[Hourly Revenue],"trips",[Hourly Trips])
+ORDER BY Calendar[Month Key],dim_hour[time_band]
+
+// QA15 / P05 — file_coverage and money
+EVALUATE
+SUMMARIZECOLUMNS(olap_source_file_coverage[source_year_month],olap_source_file_coverage[file_version_id],
+    "fact_trip_count",[File Fact Trips],"pickup_outside_period_trip_count",[Pickup Outside Calendar],
+    "dropoff_outside_period_trip_count",[Dropoff Outside Calendar])
+ORDER BY olap_source_file_coverage[file_version_id]
+EVALUATE
+SUMMARIZECOLUMNS(dim_month[month_key], "cbd_observed",[CBD Fee Observed Trips],
+    "difference",[Component Difference],"reconcilable",[Component Reconcilable Trips],
+    "warning_trips",[Component Warning Trips])
+ORDER BY dim_month[month_key]

@@ -1,0 +1,135 @@
+{
+  "status": "PASS",
+  "import_mode": "REAL_DDS_16_CSV_IMPORT_NOT_DIRECT_PG",
+  "cases": {
+    "PASS": 28,
+    "FAIL": 0,
+    "ERROR": 0
+  },
+  "value_checks": 1197,
+  "total_result_rows": 815,
+  "query_elapsed_seconds_sum": "20.3387582",
+  "daily_totals": {
+    "trips": 15311662,
+    "passengers": 16494038,
+    "revenue": "448016539.07"
+  },
+  "events": {
+    "pickup_events": 15311662,
+    "dropoff_events": 15310225,
+    "no_polygon_pickup": 43849,
+    "no_polygon_dropoff": 117098
+  },
+  "period_pairs": [
+    {
+      "trips_a": 3661054,
+      "trips_b": 3474714,
+      "revenue_a": "106862790.85",
+      "revenue_b": "100076557.87",
+      "revenue_delta": "-6786232.979999989",
+      "trips_delta_share": "-0.05089791082021735",
+      "revenue_per_day_a": "3447186.801612903",
+      "revenue_per_day_b": "3335885.2623333335",
+      "volume_effect": "-5439092.798682838",
+      "rpt_effect": "-1347140.1813171445",
+      "residual": "-6.984919309616089E-9",
+      "mr3_match": 0,
+      "status": "NO_MATCHING_PAIR | Cặp đã chọn không đạt điều kiện MR3; không ép dữ liệu thành cặp đạt."
+    },
+    {
+      "trips_a": 4199898,
+      "trips_b": 3975996,
+      "revenue_a": "123254372.87",
+      "revenue_b": "117822817.48",
+      "revenue_delta": "-5431555.390000001",
+      "trips_delta_share": "-0.053311294702871354",
+      "revenue_per_day_a": "3975947.511935484",
+      "revenue_per_day_b": "3927427.2493333337",
+      "volume_effect": "-6570850.195490162",
+      "rpt_effect": "1139294.8054901627",
+      "residual": "-1.3969838619232178E-9",
+      "mr3_match": 0,
+      "status": "NO_MATCHING_PAIR | Cặp đã chọn không đạt điều kiện MR3; không ép dữ liệu thành cặp đạt."
+    }
+  ],
+  "annual_demo4": [
+    {
+      "Year": 2024,
+      "pair_complete": false,
+      "current_rev": null,
+      "prior_rev": null,
+      "current_trips": null,
+      "prior_trips": null,
+      "status": "NO_COMPLETE_YEAR_PAIR | Chọn một năm đầy đủ; cần 12 tháng và ngày lịch của cả năm đó lẫn năm trước."
+    },
+    {
+      "Year": 2025,
+      "pair_complete": false,
+      "current_rev": null,
+      "prior_rev": null,
+      "current_trips": null,
+      "prior_trips": null,
+      "status": "NO_COMPLETE_YEAR_PAIR | Chọn một năm đầy đủ; cần 12 tháng và ngày lịch của cả năm đó lẫn năm trước."
+    }
+  ],
+  "top_n": {
+    "1": {
+      "rows": 1,
+      "trips": 22797,
+      "revenue": "356132.4"
+    },
+    "5": {
+      "rows": 5,
+      "trips": 83383,
+      "revenue": "1274690.76"
+    },
+    "50": {
+      "rows": 50,
+      "trips": 384412,
+      "revenue": "8528849.30"
+    }
+  },
+  "focused_counters": {
+    "np_manhattan": {
+      "pu": 13276985,
+      "do": 13384726,
+      "np_pu": 0,
+      "np_do": 0
+    },
+    "np_manhattan_pickup_role": {
+      "pu": 13276985,
+      "do": null,
+      "np_pu": 0,
+      "np_do": null
+    },
+    "np_manhattan_dropoff_role": {
+      "pu": null,
+      "do": 13384726,
+      "np_pu": null,
+      "np_do": 0
+    },
+    "np_no_events_july2024": {
+      "pu": null,
+      "do": null,
+      "np_pu": null,
+      "np_do": null
+    },
+    "np_zone132": {
+      "pu": 670895,
+      "do": 169815,
+      "np_pu": 0,
+      "np_do": 0
+    },
+    "np_zones264265": {
+      "pu": 43849,
+      "do": 117098,
+      "np_pu": 43849,
+      "np_do": 117098
+    }
+  },
+  "limitations": [
+    "Power BI direct PostgreSQL login/refresh not verified.",
+    "Focused counter expectations were also executed as read-only PostgreSQL SQL over the frozen published snapshot.",
+    "Report UI interactions are separate root tests."
+  ]
+}

@@ -1,0 +1,128 @@
+{
+  "evidence_kind": "REAL_DDS_CSV_IMPORT_SQL_DAX_PARITY",
+  "application": "NYCYellowTaxi_DEMO4_CSV_QA",
+  "server": "localhost:49194",
+  "catalog": "34c85a65-f87c-4031-b97d-9963f4abfdf9",
+  "process_id_verified_by_root": 21464,
+  "source_access": "Typed import of 16 exported real DDS aggregate CSV files",
+  "synthetic_data": false,
+  "sql_oracle_target": {
+    "scope": "demo4",
+    "schema": "olap_run_20261206t024844_f7846aabc5",
+    "database": "nyc_taxi_demo4",
+    "data_kind": "dds",
+    "manifest_md5": "bca1294e2fcb80a70e4b6caeece63a10",
+    "published_at": "2026-12-06T02:56:23.272486+00:00"
+  },
+  "oracle_sha256": "6efc53ed623849a35ab08f0d531a88d02f8c04b1179d9fc1861fa46b3ad59cae",
+  "query_source_sha256": "d2e6c75263afc7ce0b38a6e83ef094ddcc6e878fdfc86074e9067fae5a37a948",
+  "csv_manifest_matches_pg_oracle_md5": {
+    "reported_verified_by": "root",
+    "value": "bca1294e2fcb80a70e4b6caeece63a10"
+  },
+  "direct_postgresql_connector_refresh_verified": false,
+  "original_postgresql_engine_50569_accessed": false,
+  "limitations": [
+    "DAX/runtime parity uses typed CSV import of the actual DDS snapshot, not a direct Power BI PostgreSQL connector refresh.",
+    "The six added expectations were independently queried from PostgreSQL in a read-only session; this does not verify Power BI PostgreSQL authentication.",
+    "Original PostgreSQL PBIP authentication and native UI/bookmark/drill validation are managed separately by root."
+  ],
+  "expected_model_source_sha256": "728ecb833dd0832b51350f4f28f590c5cd37922472b2df8d242ab5bc6638dd2f",
+  "baseline_22_preserved": {
+    "run_label": "real_csv_49194_run01",
+    "status": "PASS",
+    "cases": 22,
+    "query_source_sha256": "890026df39fa7b49a70ec8c28bca433d34eb9006f11993075e16c5d12ff24de2",
+    "retained": "Original raw TEMP run and comparison remain unchanged."
+  },
+  "verified_result": {
+    "status": "PASS",
+    "cases_passed": 28,
+    "cases_failed": 0,
+    "query_errors": 0,
+    "value_checks": 1197,
+    "result_rows": 815,
+    "publication_preflight": "PASS",
+    "loaded_counter_confirmation": "Focused Manhattan query read active PU/DO counts with both no-polygon counters zero before the 28-case run.",
+    "all_queries_separately_executed": true,
+    "oracle_file": "sql_expected.json",
+    "focused_oracle_file": "dax_csv_counter_expected.json",
+    "focused_sql_file": "dax_csv_counter_expected.sql",
+    "runtime_query_file": "dax_csv_runtime_queries.dax",
+    "tolerances": {
+      "money": "0.01",
+      "per_day": "0.000001",
+      "ratio": "1E-10",
+      "speed_mph": "1E-8",
+      "exact": "0"
+    }
+  },
+  "access_exercised": {
+    "client": "Microsoft.AnalysisServices.AdomdClient 19.120.1 / .NET 10",
+    "engine_authentication": "Windows integrated authentication (SSPI) to the explicitly authorized task-owned loopback engine",
+    "engine_operations": [
+      "DBSCHEMA_CATALOGS metadata read",
+      "Publication preflight EVALUATE",
+      "Focused loaded-counter EVALUATE",
+      "28 independent EVALUATE queries"
+    ],
+    "model_or_data_writes_by_executor": false,
+    "refresh_or_desktop_control_by_executor": false,
+    "credentials_saved_by_executor": false,
+    "postgresql_oracle_connection": {
+      "database": "nyc_taxi_demo4",
+      "server_version": "16.9 (Debian 16.9-1.pgdg110+1)",
+      "transaction_read_only": "on",
+      "container": "nyctaxi-olap-demo4-postgres",
+      "method": "psql over existing container local socket",
+      "statement_timeout_ms": 60000,
+      "lock_timeout_ms": 2000
+    },
+    "permission_limit": "Read-only operations exercised; this evidence does not assert read-only administrative permissions for the Windows account. PostgreSQL oracle session enforced transaction_read_only=on."
+  },
+  "focused_sql_verification": {
+    "status": "PASS",
+    "provenance": "PostgreSQL SQL over frozen published snapshot",
+    "focused_case_count": 6,
+    "actual_pg_matches_independently_streamed_checksummed_csv": true,
+    "counter_contract": "Return 0 only when the selected role has events but no missing geometry; role mismatch or no events remains BLANK.",
+    "model_source_hash_limit": "Expected TMDL hash is a filesystem source hash, not a hash extracted from the engine."
+  },
+  "artifact_files": {
+    "dax_csv_comparison.json": {
+      "bytes": 7489,
+      "sha256": "852fedfec000e4982209c7f31740ce5c3c68fd3b81736da87ad84804c6f4aa2f"
+    },
+    "dax_csv_receipt.json": {
+      "bytes": 3790,
+      "sha256": "8d0bd3c5ad3b056b7dd92ba460a2ba9f0d3e1b8cdeb40d6803cb27b6e2f403ea"
+    },
+    "dax_csv_run.json": {
+      "bytes": 7079,
+      "sha256": "62a6d32827bd4ee4bbefead6f9788f32baa0adcd01dd600cabd7170d2224c37e"
+    },
+    "dax_csv_publication.json": {
+      "bytes": 703,
+      "sha256": "ac4f2ee3fcdc8f4d1781f2ad7a9bde4685fc93402abe712bb5285891fc648036"
+    },
+    "dax_csv_runtime_queries.dax": {
+      "bytes": 9281,
+      "sha256": "d2e6c75263afc7ce0b38a6e83ef094ddcc6e878fdfc86074e9067fae5a37a948"
+    },
+    "dax_csv_counter_expected.json": {
+      "bytes": 935,
+      "sha256": "50cc183449c0ee24cd57939ada57f38d180f404d7040f421a30e6f253a130b13"
+    },
+    "dax_csv_counter_expected.sql": {
+      "bytes": 1983,
+      "sha256": "c1fa0579f65b6c1910b7d04f205502fd47a798caa775d47fe8224f243d6ddc6b"
+    },
+    "dax_csv_counter_connection.json": {
+      "bytes": 127,
+      "sha256": "1505efac98ca760e42fc173547387f3257a11bbf8336bbd7934115f5a5f5fa4e"
+    }
+  },
+  "raw_result_retention": "query-001..028.json in dax_csv_run.json refer to raw files retained only in the final TEMP run. Compact comparison, numeric receipt, actual publication preflight, focused SQL oracle and exact runtime queries are included in the repository.",
+  "original_query_filename": "queries_no_polygon_runtime.dax",
+  "repository_query_filename": "dax_csv_runtime_queries.dax"
+}

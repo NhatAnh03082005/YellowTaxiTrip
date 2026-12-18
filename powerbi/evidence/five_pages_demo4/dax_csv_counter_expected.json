@@ -1,0 +1,46 @@
+{
+  "cases": {
+    "np_zone132": {
+      "do": 169815,
+      "pu": 670895,
+      "np_do": 0,
+      "np_pu": 0
+    },
+    "np_manhattan": {
+      "do": 13384726,
+      "pu": 13276985,
+      "np_do": 0,
+      "np_pu": 0
+    },
+    "np_zones264265": {
+      "do": 117098,
+      "pu": 43849,
+      "np_do": 117098,
+      "np_pu": 43849
+    },
+    "np_no_events_july2024": {
+      "do": null,
+      "pu": null,
+      "np_do": null,
+      "np_pu": null
+    },
+    "np_manhattan_pickup_role": {
+      "do": null,
+      "pu": 13276985,
+      "np_do": null,
+      "np_pu": 0
+    },
+    "np_manhattan_dropoff_role": {
+      "do": 13384726,
+      "pu": null,
+      "np_do": 0,
+      "np_pu": null
+    }
+  },
+  "target": {
+    "scope": "demo4",
+    "schema": "olap_run_20261206t024844_f7846aabc5",
+    "data_kind": "dds"
+  },
+  "expected_provenance": "PostgreSQL SQL over frozen published snapshot"
+}
