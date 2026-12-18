@@ -1,0 +1,165 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "a01b0000000000000008",
+  "displayName": "Chi tiết kỳ & yếu tố doanh thu",
+  "displayOption": "FitToPage",
+  "height": 900,
+  "width": 1600,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#F6F7F9'"
+                  }
+                }
+              }
+            }
+          },
+          "image": {
+            "image": {
+              "name": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'YellowTaxi_Layout.png'"
+                  }
+                }
+              },
+              "url": {
+                "expr": {
+                  "ResourcePackageItem": {
+                    "PackageName": "RegisteredResources",
+                    "PackageType": 1,
+                    "ItemName": "YellowTaxi_Layout.png"
+                  }
+                }
+              },
+              "scaling": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'Fit'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visibility": "HiddenInViewMode",
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "Filter567af4d689a85d75972ae8d6",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Calendar"
+              }
+            },
+            "Property": "Month Key"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough"
+      }
+    ]
+  },
+  "pageBinding": {
+    "name": "09afa3a19dab557ab60b",
+    "type": "Drillthrough",
+    "referenceScope": "Default",
+    "acceptsFilterContext": "None",
+    "parameters": [
+      {
+        "name": "Param_Filter567af4d689a85d75972ae8d6",
+        "boundFilter": "Filter567af4d689a85d75972ae8d6",
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Calendar"
+              }
+            },
+            "Property": "Month Key"
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "e60e241a4927efc0b0e0",
+      "target": "bd70efd350fa60ee6904",
+      "type": "NoFilter"
+    },
+    {
+      "source": "e60e241a4927efc0b0e0",
+      "target": "3f1dfe55c97c2de96eab",
+      "type": "NoFilter"
+    },
+    {
+      "source": "e60e241a4927efc0b0e0",
+      "target": "f1b9ece314953105b5d5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "e60e241a4927efc0b0e0",
+      "target": "d3deb395e3aac6a4c1e1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "e60e241a4927efc0b0e0",
+      "target": "009752f1d4d630ac8f73",
+      "type": "NoFilter"
+    },
+    {
+      "source": "e60e241a4927efc0b0e0",
+      "target": "d7676910728a91f1715c",
+      "type": "NoFilter"
+    },
+    {
+      "source": "2805db5e54ee1bbed4d6",
+      "target": "bd70efd350fa60ee6904",
+      "type": "NoFilter"
+    },
+    {
+      "source": "2805db5e54ee1bbed4d6",
+      "target": "3f1dfe55c97c2de96eab",
+      "type": "NoFilter"
+    },
+    {
+      "source": "2805db5e54ee1bbed4d6",
+      "target": "f1b9ece314953105b5d5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "2805db5e54ee1bbed4d6",
+      "target": "d3deb395e3aac6a4c1e1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "2805db5e54ee1bbed4d6",
+      "target": "009752f1d4d630ac8f73",
+      "type": "NoFilter"
+    },
+    {
+      "source": "2805db5e54ee1bbed4d6",
+      "target": "d7676910728a91f1715c",
+      "type": "NoFilter"
+    }
+  ]
+}
