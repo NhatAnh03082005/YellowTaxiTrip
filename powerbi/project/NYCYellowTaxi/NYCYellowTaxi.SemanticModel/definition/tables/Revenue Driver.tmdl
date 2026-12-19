@@ -3,17 +3,17 @@ table 'Revenue Driver'
 
 	column Driver
 		dataType: string
+		lineageTag: 55b94b0f-8518-4874-b5f5-88c71ebce637
 		summarizeBy: none
 		sourceColumn: [Driver]
 		sortByColumn: Sort
-		lineageTag: 55b94b0f-8518-4874-b5f5-88c71ebce637
 
 	column Sort
 		dataType: int64
 		isHidden
+		lineageTag: 35791701-53fb-4c2c-9621-65d3b7b40715
 		summarizeBy: none
 		sourceColumn: [Sort]
-		lineageTag: 35791701-53fb-4c2c-9621-65d3b7b40715
 
 	partition 'Revenue Driver' = calculated
 		mode: import

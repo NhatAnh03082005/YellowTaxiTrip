@@ -56,4 +56,3 @@ table olap_source_month_audit
 				    Source = PostgreSQL.Database(Server, Database, [CreateNavigationProperties=false]),
 				    Data = Source{[Schema=ReportingSchema,Item="olap_source_month_audit"]}[Data]
 				in Data
-

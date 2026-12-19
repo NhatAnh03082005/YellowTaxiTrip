@@ -212,26 +212,23 @@ table 'KPI Measures'
 		formatString: 0.0%
 		lineageTag: 0efc45e3-a7de-44fc-a7cf-fb099e576636
 
-	measure 'Volume Contribution' =
-			IF([Trips A] > 0 && [Trips B] > 0 && NOT ISBLANK([Revenue Delta]), ([Trips B] - [Trips A]) * [RPT A])
+	measure 'Volume Contribution' = IF([Trips A] > 0 && [Trips B] > 0 && NOT ISBLANK([Revenue Delta]), ([Trips B] - [Trips A]) * [RPT A])
 		formatString: $#,0.00;($#,0.00);$0.00
 		lineageTag: eaff73f1-b740-48d1-8204-c2b18cab6f47
 
-	measure 'RPT Contribution' =
-			IF([Trips A] > 0 && [Trips B] > 0 && NOT ISBLANK([Revenue Delta]), [Trips B] * ([RPT B] - [RPT A]))
+	measure 'RPT Contribution' = IF([Trips A] > 0 && [Trips B] > 0 && NOT ISBLANK([Revenue Delta]), [Trips B] * ([RPT B] - [RPT A]))
 		formatString: $#,0.00;($#,0.00);$0.00
 		lineageTag: ebc173fe-6ebe-402f-8ff2-0c7e03b8a065
 
-	measure 'Decomposition Residual' =
-			IF(NOT ISBLANK([Volume Contribution]) && NOT ISBLANK([RPT Contribution]), [Revenue Delta] - [Volume Contribution] - [RPT Contribution])
+	measure 'Decomposition Residual' = IF(NOT ISBLANK([Volume Contribution]) && NOT ISBLANK([RPT Contribution]), [Revenue Delta] - [Volume Contribution] - [RPT Contribution])
 		formatString: $#,0.00;($#,0.00);$0.00
 		lineageTag: 2ed70a95-33f6-4a8a-9a9e-ff5fafbed6af
 
 	measure 'Comparison Notice' =
 			SWITCH(TRUE(),
-			    ISBLANK([Selected Month A]) || ISBLANK([Selected Month B]), "SELECT_PERIODS | Chọn một tháng A và B; tháng drill khởi tạo B.",
-			    NOT [Period A Complete] || NOT [Period B Complete], "INCOMPLETE_COVERAGE | Kỳ A hoặc B chưa đủ file và ngày lịch.",
-			    "COVERED | Toàn hệ thống: Daily. Phân tích rate/tiền: Monthly Zone theo segment đang chọn; đóng góp quan sát được.")
+			    ISBLANK([Selected Month A]) || ISBLANK([Selected Month B]), "SELECT_PERIODS | Select a month for A and B. The drill-through month supplies B by default.",
+			    NOT [Period A Complete] || NOT [Period B Complete], "INCOMPLETE_COVERAGE | Period A or B has incomplete file or calendar coverage.",
+			    "COVERED | Daily KPI covers the system. Monthly Zone reports observed rate and fare contributions for the selected segment.")
 		lineageTag: 6a9bd29f-610a-47fd-bc92-62a58ef97738
 
 	measure 'Top Route Trips' = VAR N=SELECTEDVALUE('Top N'[N],10) VAR Winners=TOPN(N,ALLSELECTED(Route),[Route Trips],DESC,Route[route_key],ASC) RETURN IF(ISINSCOPE(Route[Route]),IF(CONTAINS(Winners,Route[route_key],SELECTEDVALUE(Route[route_key])),[Route Trips]),SUMX(Winners,[Route Trips]))
@@ -315,8 +312,7 @@ table 'KPI Measures'
 	measure 'Import Refreshed UTC' = FORMAT(MAX('Refresh'[UTC]),"yyyy-MM-dd HH:mm:ss")
 		lineageTag: c8821c06-e6d7-48a1-b04d-5df41c59408e
 
-	measure 'Selected Month A' =
-			SELECTEDVALUE('Period A'[Month Start])
+	measure 'Selected Month A' = SELECTEDVALUE('Period A'[Month Start])
 		formatString: yyyy-MM
 		displayFolder: Period comparison
 		lineageTag: 091490ec-bb03-43b9-917d-8cacf723a550
@@ -331,8 +327,7 @@ table 'KPI Measures'
 		displayFolder: Period comparison
 		lineageTag: f44385df-08b1-46b7-a08f-635dfa9f368f
 
-	measure 'Period A Label' =
-			VAR S = [Selected Month A] RETURN IF(ISBLANK(S), "Chọn một tháng", FORMAT(S, "yyyy-MM"))
+	measure 'Period A Label' = VAR S = [Selected Month A] RETURN IF(ISBLANK(S), "Select a month", FORMAT(S, "yyyy-MM"))
 		displayFolder: Period comparison
 		lineageTag: 4ed3f0e8-222f-4c3b-a3f4-16a9384cc984
 
@@ -362,20 +357,17 @@ table 'KPI Measures'
 		displayFolder: Rate decomposition
 		lineageTag: 8e388e35-9175-44c7-923f-ad5cf88f2a7c
 
-	measure 'Monthly RPT A' =
-			DIVIDE([Monthly Revenue A], [Monthly Trips A])
+	measure 'Monthly RPT A' = DIVIDE([Monthly Revenue A], [Monthly Trips A])
 		formatString: $#,0.00;($#,0.00);$0.00
 		displayFolder: Rate decomposition
 		lineageTag: c01d4962-00cb-4008-aa63-1684f074193a
 
-	measure 'Rate Share A' =
-			DIVIDE([Monthly Trips A], CALCULATE([Monthly Trips A], ALLSELECTED(dim_rate_code)))
+	measure 'Rate Share A' = DIVIDE([Monthly Trips A], CALCULATE([Monthly Trips A], ALLSELECTED(dim_rate_code)))
 		formatString: 0.0%
 		displayFolder: Rate decomposition
 		lineageTag: acf0d169-30b1-41d4-a054-47a4deb41344
 
-	measure 'Period B Label' =
-			VAR S = [Selected Month B] RETURN IF(ISBLANK(S), "Chọn một tháng", FORMAT(S, "yyyy-MM"))
+	measure 'Period B Label' = VAR S = [Selected Month B] RETURN IF(ISBLANK(S), "Select a month", FORMAT(S, "yyyy-MM"))
 		displayFolder: Period comparison
 		lineageTag: cc664070-a4f2-41fd-9008-ba376dd475c3
 
@@ -405,20 +397,17 @@ table 'KPI Measures'
 		displayFolder: Rate decomposition
 		lineageTag: eef7c198-c3b6-4bbc-97b5-187fe636364d
 
-	measure 'Monthly RPT B' =
-			DIVIDE([Monthly Revenue B], [Monthly Trips B])
+	measure 'Monthly RPT B' = DIVIDE([Monthly Revenue B], [Monthly Trips B])
 		formatString: $#,0.00;($#,0.00);$0.00
 		displayFolder: Rate decomposition
 		lineageTag: 761de93e-49ec-495f-ae39-29ec1d4e3433
 
-	measure 'Rate Share B' =
-			DIVIDE([Monthly Trips B], CALCULATE([Monthly Trips B], ALLSELECTED(dim_rate_code)))
+	measure 'Rate Share B' = DIVIDE([Monthly Trips B], CALCULATE([Monthly Trips B], ALLSELECTED(dim_rate_code)))
 		formatString: 0.0%
 		displayFolder: Rate decomposition
 		lineageTag: d4e1e668-a9f0-40d6-9d6f-679a5600cde7
 
-	measure 'MR3 Stable Trip Threshold' =
-			0.02
+	measure 'MR3 Stable Trip Threshold' = 0.02
 		formatString: 0.0%
 		displayFolder: MR3
 		lineageTag: 4d83815f-5a7a-4d02-9724-f7ec1d0a31c8
@@ -435,12 +424,12 @@ table 'KPI Measures'
 
 	measure 'MR3 Status' =
 			SWITCH(TRUE(),
-			    ISBLANK([Selected Month A]) || ISBLANK([Selected Month B]), "SELECT_PERIODS | Chọn một tháng A và B.",
-			    NOT [Period A Complete] || NOT [Period B Complete], "INCOMPLETE_COVERAGE | Chưa đủ file và ngày lịch ở cả hai kỳ.",
-			    [Selected Month B] <> EDATE(COALESCE([Selected Month A], DATE(2000, 1, 1)), 1), "NON_ADJACENT_MONTHS | B phải liền sau A.",
-			    [Trips A] <= 0 || [Trips B] <= 0, "ZERO_TRIPS | Cần chuyến ở cả hai tháng.",
-			    [MR3 Match] = 1, "MATCH | Revenue tăng, biến động trips không quá " & FORMAT([MR3 Stable Trip Threshold], "0%") & ".",
-			    "NO_MATCHING_PAIR | Cặp đã chọn không đạt điều kiện MR3; không ép dữ liệu thành cặp đạt.")
+			    ISBLANK([Selected Month A]) || ISBLANK([Selected Month B]), "SELECT_PERIODS | Select a month for A and B.",
+			    NOT [Period A Complete] || NOT [Period B Complete], "INCOMPLETE_COVERAGE | Both periods need complete file and calendar coverage.",
+			    [Selected Month B] <> EDATE(COALESCE([Selected Month A], DATE(2000, 1, 1)), 1), "NON_ADJACENT_MONTHS | Period B must immediately follow A.",
+			    [Trips A] <= 0 || [Trips B] <= 0, "ZERO_TRIPS | Both months must contain trips.",
+			    [MR3 Match] = 1, "MATCH | Revenue increased and trip volume changed by at most " & FORMAT([MR3 Stable Trip Threshold], "0%") & ".",
+			    "NO_MATCHING_PAIR | The selected pair does not meet the MR3 criteria.")
 		displayFolder: MR3
 		lineageTag: e49be40c-62fe-44b0-a5ef-4c6609dc603a
 
@@ -513,37 +502,31 @@ table 'KPI Measures'
 		displayFolder: Calendar comparisons
 		lineageTag: 12da57cd-04a5-4214-bdda-e4aff88e6fb9
 
-	measure 'Gross Accepted Revenue MoM Delta' =
-			VAR P = [Gross Accepted Revenue Prior MoM] RETURN IF(NOT ISBLANK(P), COALESCE([Gross Accepted Revenue], 0) - P)
+	measure 'Gross Accepted Revenue MoM Delta' = VAR P = [Gross Accepted Revenue Prior MoM] RETURN IF(NOT ISBLANK(P), COALESCE([Gross Accepted Revenue], 0) - P)
 		formatString: $#,0.00;($#,0.00);$0.00
 		displayFolder: Calendar comparisons
 		lineageTag: c4f21319-a460-43fb-a704-8e87a09e7234
 
-	measure 'Trips MoM Delta' =
-			VAR P = [Trips Prior MoM] RETURN IF(NOT ISBLANK(P), COALESCE([Trips], 0) - P)
+	measure 'Trips MoM Delta' = VAR P = [Trips Prior MoM] RETURN IF(NOT ISBLANK(P), COALESCE([Trips], 0) - P)
 		formatString: #,0
 		displayFolder: Calendar comparisons
 		lineageTag: 29f8c6ad-001b-404a-b225-0f13e015c2a5
 
-	measure 'MoM Comparison Status' =
-			IF([MoM Complete Calendar Months], "COVERED | Đủ tất cả các cặp tháng theo lịch.", "INCOMPLETE_COVERAGE | Cần chọn trọn tháng và có đủ file/ngày ở mọi tháng hiện tại và kỳ trước.")
+	measure 'MoM Comparison Status' = IF([MoM Complete Calendar Months], "COVERED", "INCOMPLETE_COVERAGE")
 		displayFolder: Calendar comparisons
 		lineageTag: 805b9958-8f46-4b94-9b03-553e6c3083c3
 
-	measure 'Gross Accepted Revenue YoY Delta' =
-			VAR P = [Gross Accepted Revenue Prior YoY] RETURN IF(NOT ISBLANK(P), COALESCE([Gross Accepted Revenue], 0) - P)
+	measure 'Gross Accepted Revenue YoY Delta' = VAR P = [Gross Accepted Revenue Prior YoY] RETURN IF(NOT ISBLANK(P), COALESCE([Gross Accepted Revenue], 0) - P)
 		formatString: $#,0.00;($#,0.00);$0.00
 		displayFolder: Calendar comparisons
 		lineageTag: 33e8a561-8ab5-46b2-9c00-5f2ceb9616cf
 
-	measure 'Trips YoY Delta' =
-			VAR P = [Trips Prior YoY] RETURN IF(NOT ISBLANK(P), COALESCE([Trips], 0) - P)
+	measure 'Trips YoY Delta' = VAR P = [Trips Prior YoY] RETURN IF(NOT ISBLANK(P), COALESCE([Trips], 0) - P)
 		formatString: #,0
 		displayFolder: Calendar comparisons
 		lineageTag: 4f2a69fa-35c8-4d34-9d75-35b702fc0e1c
 
-	measure 'YoY Comparison Status' =
-			IF([YoY Complete Calendar Months], "COVERED | Đủ tất cả các cặp tháng theo lịch.", "INCOMPLETE_COVERAGE | Cần chọn trọn tháng và có đủ file/ngày ở mọi tháng hiện tại và kỳ trước.")
+	measure 'YoY Comparison Status' = IF([YoY Complete Calendar Months], "COVERED", "INCOMPLETE_COVERAGE")
 		displayFolder: Calendar comparisons
 		lineageTag: c9c28b98-3f1d-400a-a4df-3a2312bb41e9
 
@@ -561,8 +544,7 @@ table 'KPI Measures'
 		isHidden
 		lineageTag: f1387026-d3ad-4574-ac9f-86d5d8b92d9c
 
-	measure 'Full Year Revenue' =
-			IF([Complete Year Pair], COALESCE([Gross Accepted Revenue], 0))
+	measure 'Full Year Revenue' = IF([Complete Year Pair], COALESCE([Gross Accepted Revenue], 0))
 		formatString: $#,0.00;($#,0.00);$0.00
 		displayFolder: Complete year comparisons
 		lineageTag: 43cbfdfc-cf9c-4c07-8898-5b0645edc21d
@@ -574,20 +556,17 @@ table 'KPI Measures'
 		displayFolder: Complete year comparisons
 		lineageTag: 3a369aa5-8f94-455d-a3be-eda4b5bdd90e
 
-	measure 'Full Year Revenue Delta' =
-			IF([Complete Year Pair], [Full Year Revenue] - [Prior Full Year Revenue])
+	measure 'Full Year Revenue Delta' = IF([Complete Year Pair], [Full Year Revenue] - [Prior Full Year Revenue])
 		formatString: $#,0.00;($#,0.00);$0.00
 		displayFolder: Complete year comparisons
 		lineageTag: 943260ca-88f7-4686-b51b-f8141b2e5d01
 
-	measure 'Full Year Revenue YoY %' =
-			IF([Complete Year Pair], DIVIDE([Full Year Revenue Delta], [Prior Full Year Revenue]))
+	measure 'Full Year Revenue YoY %' = IF([Complete Year Pair], DIVIDE([Full Year Revenue Delta], [Prior Full Year Revenue]))
 		formatString: 0.0%
 		displayFolder: Complete year comparisons
 		lineageTag: d27ab9b5-f048-45f1-8752-93c57831f5aa
 
-	measure 'Full Year Trips' =
-			IF([Complete Year Pair], COALESCE([Trips], 0))
+	measure 'Full Year Trips' = IF([Complete Year Pair], COALESCE([Trips], 0))
 		formatString: #,0
 		displayFolder: Complete year comparisons
 		lineageTag: 164a88f9-7dc5-45f7-8f47-0e0cc1c6760b
@@ -599,20 +578,17 @@ table 'KPI Measures'
 		displayFolder: Complete year comparisons
 		lineageTag: 21172128-f944-4b46-9c04-841f39bd587c
 
-	measure 'Full Year Trips Delta' =
-			IF([Complete Year Pair], [Full Year Trips] - [Prior Full Year Trips])
+	measure 'Full Year Trips Delta' = IF([Complete Year Pair], [Full Year Trips] - [Prior Full Year Trips])
 		formatString: #,0
 		displayFolder: Complete year comparisons
 		lineageTag: 0286bf41-b13a-4ff1-ba57-e8c29ce4e6a0
 
-	measure 'Full Year Trips YoY %' =
-			IF([Complete Year Pair], DIVIDE([Full Year Trips Delta], [Prior Full Year Trips]))
+	measure 'Full Year Trips YoY %' = IF([Complete Year Pair], DIVIDE([Full Year Trips Delta], [Prior Full Year Trips]))
 		formatString: 0.0%
 		displayFolder: Complete year comparisons
 		lineageTag: 90bc54d7-1543-49b1-9ede-44ce8b83f3b3
 
-	measure 'Full Year Comparison Status' =
-			IF([Complete Year Pair], "COMPLETE | Hai năm có đủ 12 tháng và đầy đủ ngày lịch.", "NO_COMPLETE_YEAR_PAIR | Chọn một năm đầy đủ; cần 12 tháng và ngày lịch của cả năm đó lẫn năm trước.")
+	measure 'Full Year Comparison Status' = IF([Complete Year Pair], "COMPLETE", "NO_COMPLETE_YEAR_PAIR")
 		displayFolder: Complete year comparisons
 		lineageTag: 575f47d9-d152-4de2-be5f-748b6bf911e1
 
@@ -686,14 +662,12 @@ table 'KPI Measures'
 		displayFolder: Observed components
 		lineageTag: d0d36314-39d3-4cea-8c34-47539a023dc5
 
-	measure 'Component per Trip A' =
-			DIVIDE([Component Amount A], [Monthly Trips A])
+	measure 'Component per Trip A' = DIVIDE([Component Amount A], [Monthly Trips A])
 		formatString: $#,0.00;($#,0.00);$0.00
 		displayFolder: Observed components
 		lineageTag: 7bda5a4c-7bbb-4fae-80c5-7eade43751b2
 
-	measure 'Component per Observed Trip A' =
-			DIVIDE([Component Amount A], [Component Observed Trips A])
+	measure 'Component per Observed Trip A' = DIVIDE([Component Amount A], [Component Observed Trips A])
 		formatString: $#,0.00;($#,0.00);$0.00
 		displayFolder: Observed components
 		lineageTag: 91e59400-afdb-41e7-8a35-33e5687946f2
@@ -738,14 +712,12 @@ table 'KPI Measures'
 		displayFolder: Observed components
 		lineageTag: 4651d210-9862-4b58-a4c9-43fd16659792
 
-	measure 'Component per Trip B' =
-			DIVIDE([Component Amount B], [Monthly Trips B])
+	measure 'Component per Trip B' = DIVIDE([Component Amount B], [Monthly Trips B])
 		formatString: $#,0.00;($#,0.00);$0.00
 		displayFolder: Observed components
 		lineageTag: 2431bb09-aa2c-4008-a4ba-490cbdae2222
 
-	measure 'Component per Observed Trip B' =
-			DIVIDE([Component Amount B], [Component Observed Trips B])
+	measure 'Component per Observed Trip B' = DIVIDE([Component Amount B], [Component Observed Trips B])
 		formatString: $#,0.00;($#,0.00);$0.00
 		displayFolder: Observed components
 		lineageTag: e51e54b6-e9b7-456b-b166-6640a1f23de5
@@ -758,13 +730,13 @@ table 'KPI Measures'
 		formatString: $#,0.00;($#,0.00);$0.00
 		lineageTag: 04d327ba-9208-4dea-8e5e-cb3fb132a438
 
-	measure 'Event Zone Detail Title' = "Hoạt động khu vực | " & IF(HASONEVALUE(dim_zone[zone_key]), SELECTEDVALUE(dim_zone[zone_name]) & " [" & FORMAT(SELECTEDVALUE(dim_zone[location_id]), "0") & "]", "Chọn một khu vực")
+	measure 'Event Zone Detail Title' = "Zone Activity | " & IF(HASONEVALUE(dim_zone[zone_key]), SELECTEDVALUE(dim_zone[zone_name]) & " [" & FORMAT(SELECTEDVALUE(dim_zone[location_id]), "0") & "]", "Select a zone")
 		lineageTag: 29920339-d870-4b2c-b5de-da9e4beca5d6
 
-	measure 'Route Detail Title' = "Chi tiết tuyến | " & SELECTEDVALUE(Route[Route], "Chọn một tuyến có hướng")
+	measure 'Route Detail Title' = "Route Details | " & SELECTEDVALUE(Route[Route], "Select a directed route")
 		lineageTag: 050e9c52-647a-4f75-bf10-8aa8e71db0fe
 
-	measure 'Period Detail Title' = "Chi tiết kỳ | A: " & [Period A Label] & " → B: " & [Period B Label]
+	measure 'Period Detail Title' = "Period Details | A: " & [Period A Label] & " → B: " & [Period B Label]
 		lineageTag: 12770aa7-c78a-4d2c-b9a7-4a366fdbfe77
 
 	column Value
@@ -776,4 +748,3 @@ table 'KPI Measures'
 	partition 'KPI Measures' = calculated
 		mode: import
 		source = {1}
-

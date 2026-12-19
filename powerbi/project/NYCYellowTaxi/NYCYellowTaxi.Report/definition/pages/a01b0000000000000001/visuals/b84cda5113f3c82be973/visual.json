@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "b84cda5113f3c82be973",
   "position": {
     "x": 250,
     "y": 604,
-    "z": 40,
-    "width": 804,
+    "z": 12000,
     "height": 266,
-    "tabOrder": 40
+    "width": 804,
+    "tabOrder": 10000
   },
   "visual": {
     "visualType": "tableEx",
@@ -28,7 +28,7 @@
               },
               "queryRef": "Calendar.Month",
               "nativeQueryRef": "Month",
-              "displayName": "Tháng"
+              "displayName": "Month"
             },
             {
               "field": {
@@ -43,7 +43,7 @@
               },
               "queryRef": "Calendar.Month Key",
               "nativeQueryRef": "Month Key",
-              "displayName": "Mã tháng"
+              "displayName": "Month ID"
             },
             {
               "field": {
@@ -58,7 +58,7 @@
               },
               "queryRef": "KPI Measures.Trips",
               "nativeQueryRef": "Trips",
-              "displayName": "Chuyến"
+              "displayName": "Trips"
             },
             {
               "field": {
@@ -73,7 +73,7 @@
               },
               "queryRef": "KPI Measures.Passengers",
               "nativeQueryRef": "Passengers",
-              "displayName": "Hành khách"
+              "displayName": "Passengers"
             },
             {
               "field": {
@@ -88,7 +88,7 @@
               },
               "queryRef": "KPI Measures.Gross Accepted Revenue",
               "nativeQueryRef": "Gross Accepted Revenue",
-              "displayName": "Doanh thu (USD)"
+              "displayName": "Revenue (USD)"
             },
             {
               "field": {
@@ -103,7 +103,7 @@
               },
               "queryRef": "KPI Measures.Passenger Coverage",
               "nativeQueryRef": "Passenger Coverage",
-              "displayName": "Bao phủ hành khách"
+              "displayName": "Coverage %"
             }
           ]
         }
@@ -121,7 +121,7 @@
             "autoSizeColumnWidth": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },
@@ -164,7 +164,21 @@
             "wordWrap": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
+                }
+              }
+            },
+            "columnAdjustment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'fitToContent'"
+                }
+              }
+            },
+            "defaultColumnWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "90D"
                 }
               }
             }
@@ -177,7 +191,7 @@
             "rowPadding": {
               "expr": {
                 "Literal": {
-                  "Value": "6D"
+                  "Value": "4D"
                 }
               }
             },
@@ -248,7 +262,7 @@
             "wordWrap": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             }
@@ -261,7 +275,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "105D"
+                  "Value": "98D"
                 }
               }
             }
@@ -275,7 +289,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "85D"
+                  "Value": "96D"
                 }
               }
             }
@@ -289,7 +303,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "110D"
+                  "Value": "128D"
                 }
               }
             }
@@ -303,7 +317,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "110D"
+                  "Value": "125D"
                 }
               }
             }
@@ -317,7 +331,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "150D"
+                  "Value": "164D"
                 }
               }
             }
@@ -331,7 +345,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "120D"
+                  "Value": "165D"
                 }
               }
             }
@@ -356,7 +370,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Theo tháng — chọn một tháng để xem chi tiết kỳ'"
+                  "Value": "'Monthly Summary · Select a Month for Period Details'"
                 }
               }
             },
@@ -440,6 +454,117 @@
               "expr": {
                 "Literal": {
                   "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E5E8EC'"
+                    }
+                  }
+                }
+              }
+            },
+            "width": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#163542'"
+                    }
+                  }
+                }
+              }
+            },
+            "position": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Outer'"
+                }
+              }
+            },
+            "preset": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Custom'"
+                }
+              }
+            },
+            "angle": {
+              "expr": {
+                "Literal": {
+                  "Value": "90D"
+                }
+              }
+            },
+            "shadowDistance": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
+                }
+              }
+            },
+            "shadowBlur": {
+              "expr": {
+                "Literal": {
+                  "Value": "7D"
+                }
+              }
+            },
+            "shadowSpread": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "87D"
                 }
               }
             }

@@ -73,4 +73,3 @@ table olap_monthly_route_kpi
 				    Source = PostgreSQL.Database(Server, Database, [CreateNavigationProperties=false]),
 				    Data = Source{[Schema=ReportingSchema,Item="olap_monthly_route_kpi"]}[Data]
 				in Data
-

@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "0b665957b4e58212e6cf",
   "position": {
     "x": 250,
     "y": 252,
-    "z": 38,
-    "width": 804,
+    "z": 10000,
     "height": 338,
-    "tabOrder": 38
+    "width": 804,
+    "tabOrder": 8000
   },
   "visual": {
     "visualType": "lineChart",
@@ -93,7 +93,7 @@
               },
               "queryRef": "KPI Measures.Trips",
               "nativeQueryRef": "Trips",
-              "displayName": "Chuyến"
+              "displayName": "Trips"
             },
             {
               "field": {
@@ -108,11 +108,26 @@
               },
               "queryRef": "KPI Measures.Passengers",
               "nativeQueryRef": "Passengers",
-              "displayName": "Hành khách hợp lệ"
+              "displayName": "Eligible Passengers"
             }
           ]
         }
       }
+    },
+    "objects": {
+      "categoryAxis": [
+        {
+          "properties": {
+            "axisType": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Categorical'"
+                }
+              }
+            }
+          }
+        }
+      ]
     },
     "visualContainerObjects": {
       "title": [
@@ -128,7 +143,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Chuyến và hành khách — năm → tháng → ngày'"
+                  "Value": "'Trips and Passengers by Year, Month and Day'"
                 }
               }
             },
@@ -251,7 +266,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Daily KPI: toàn hệ thống theo ngày đón. Hành khách chỉ gồm quan sát đủ điều kiện; tỷ lệ bao phủ nằm trong bảng chi tiết. Dùng các nút drill trên visual để chuyển cấp.'"
+                  "Value": "'Daily KPI uses pickup dates across the system. Passenger totals include eligible observations. See passenger coverage in the detail table. Use the visual drill controls to move between levels.'"
                 }
               }
             },
@@ -264,23 +279,119 @@
             }
           }
         }
-      ]
-    },
-    "drillFilterOtherVisuals": true,
-    "objects": {
-      "categoryAxis": [
+      ],
+      "border": [
         {
           "properties": {
-            "axisType": {
+            "show": {
               "expr": {
                 "Literal": {
-                  "Value": "'Categorical'"
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E5E8EC'"
+                    }
+                  }
+                }
+              }
+            },
+            "width": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#163542'"
+                    }
+                  }
+                }
+              }
+            },
+            "position": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Outer'"
+                }
+              }
+            },
+            "preset": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Custom'"
+                }
+              }
+            },
+            "angle": {
+              "expr": {
+                "Literal": {
+                  "Value": "90D"
+                }
+              }
+            },
+            "shadowDistance": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
+                }
+              }
+            },
+            "shadowBlur": {
+              "expr": {
+                "Literal": {
+                  "Value": "7D"
+                }
+              }
+            },
+            "shadowSpread": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "87D"
                 }
               }
             }
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   }
 }

@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "2df5cc4e1d805e93ade6",
   "position": {
-    "x": 250,
-    "y": 299,
-    "z": 30,
-    "height": 244,
-    "width": 646,
-    "tabOrder": 30
+    "x": 250.33643147008769,
+    "y": 268.43304097394946,
+    "z": 4000,
+    "height": 260.89278701400707,
+    "width": 645.44573897106955,
+    "tabOrder": 2000
   },
   "visual": {
     "visualType": "tableEx",
@@ -43,7 +43,7 @@
               },
               "queryRef": "olap_source_file_coverage.source_year_month",
               "nativeQueryRef": "Source month",
-              "displayName": "Source month"
+              "displayName": "Month"
             },
             {
               "field": {
@@ -58,7 +58,7 @@
               },
               "queryRef": "KPI Measures.File Fact Trips",
               "nativeQueryRef": "File Fact Trips",
-              "displayName": "File Fact Trips"
+              "displayName": "Fact Trips"
             },
             {
               "field": {
@@ -73,7 +73,7 @@
               },
               "queryRef": "KPI Measures.Pickup Outside Calendar",
               "nativeQueryRef": "Pickup Outside Calendar",
-              "displayName": "Pickup Outside Calendar"
+              "displayName": "Pickup Out"
             },
             {
               "field": {
@@ -88,7 +88,7 @@
               },
               "queryRef": "KPI Measures.Dropoff Outside Calendar",
               "nativeQueryRef": "Dropoff Outside Calendar",
-              "displayName": "Dropoff Outside Calendar"
+              "displayName": "Dropoff Out"
             }
           ]
         }
@@ -106,7 +106,7 @@
             "autoSizeColumnWidth": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },
@@ -149,7 +149,21 @@
             "wordWrap": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
+                }
+              }
+            },
+            "columnAdjustment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'fitToContent'"
+                }
+              }
+            },
+            "defaultColumnWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "90D"
                 }
               }
             }
@@ -162,7 +176,7 @@
             "rowPadding": {
               "expr": {
                 "Literal": {
-                  "Value": "2D"
+                  "Value": "4D"
                 }
               }
             },
@@ -233,7 +247,7 @@
             "wordWrap": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             }
@@ -1064,7 +1078,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "183.3D"
+                  "Value": "210D"
                 }
               }
             }
@@ -1078,7 +1092,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "80.7D"
+                  "Value": "80D"
                 }
               }
             }
@@ -1092,7 +1106,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "95.3D"
+                  "Value": "100D"
                 }
               }
             }
@@ -1106,7 +1120,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "95.3D"
+                  "Value": "110D"
                 }
               }
             }
@@ -1120,7 +1134,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "95.3D"
+                  "Value": "118D"
                 }
               }
             }
@@ -1445,7 +1459,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Highlight rules: amber cells identify Unknown, Not Applicable, OUT_OF_RANGE, NEGATIVE, no-polygon counts and nonzero warning/difference indicators. Red numeric changes are negative; green numeric changes are positive; zero/blank is neutral. Labels and signed values retain meaning without color. Flags are business categories, not statistical outliers; no rows are removed.'"
+                  "Value": "'Pickup Out and Dropoff Out count events outside the reporting calendar.'"
                 }
               }
             },
@@ -1480,8 +1494,193 @@
             }
           }
         }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E5E8EC'"
+                    }
+                  }
+                }
+              }
+            },
+            "width": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#163542'"
+                    }
+                  }
+                }
+              }
+            },
+            "position": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Outer'"
+                }
+              }
+            },
+            "preset": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Custom'"
+                }
+              }
+            },
+            "angle": {
+              "expr": {
+                "Literal": {
+                  "Value": "90D"
+                }
+              }
+            },
+            "shadowDistance": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
+                }
+              }
+            },
+            "shadowBlur": {
+              "expr": {
+                "Literal": {
+                  "Value": "7D"
+                }
+              }
+            },
+            "shadowSpread": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "87D"
+                }
+              }
+            }
+          }
+        }
       ]
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "72f58fd4a692de3b77a6",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "olap_source_file_coverage"
+              }
+            },
+            "Property": "source_file"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "8f02819d932a7c853b20",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "olap_source_file_coverage"
+              }
+            },
+            "Property": "source_year_month"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "00488089e612d60aaa0b",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "KPI Measures"
+              }
+            },
+            "Property": "File Fact Trips"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "b5a9af75bb39b149bbb6",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "KPI Measures"
+              }
+            },
+            "Property": "Pickup Outside Calendar"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "ef35824b9080b39cee91",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "KPI Measures"
+              }
+            },
+            "Property": "Dropoff Outside Calendar"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
   }
 }

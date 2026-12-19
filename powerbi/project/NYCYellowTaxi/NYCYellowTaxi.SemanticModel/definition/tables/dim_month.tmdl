@@ -47,4 +47,3 @@ table dim_month
 				    Source = PostgreSQL.Database(Server, Database, [CreateNavigationProperties=false]),
 				    Data = Source{[Schema=ReportingSchema,Item="dim_month"]}[Data]
 				in Data
-

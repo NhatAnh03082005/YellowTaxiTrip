@@ -284,4 +284,3 @@ table olap_monthly_zone_kpi
 				    Source = PostgreSQL.Database(Server, Database, [CreateNavigationProperties=false]),
 				    Data = Source{[Schema=ReportingSchema,Item="olap_monthly_zone_kpi"]}[Data]
 				in Data
-

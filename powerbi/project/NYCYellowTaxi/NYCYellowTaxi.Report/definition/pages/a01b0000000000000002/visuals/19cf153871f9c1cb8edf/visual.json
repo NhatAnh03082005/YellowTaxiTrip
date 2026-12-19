@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "19cf153871f9c1cb8edf",
   "position": {
     "x": 248,
     "y": 14,
-    "z": 30,
-    "width": 474,
+    "z": 2000,
     "height": 72,
-    "tabOrder": 30
+    "width": 474,
+    "tabOrder": 0
   },
   "visual": {
     "visualType": "textbox",
@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Doanh thu & thời gian",
+                    "value": "Revenue & Time",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "24pt",

@@ -26,11 +26,11 @@ table olap_passenger_profile
 		sourceColumn: distance_band
 
 	column pickup_time_band
-		sortByColumn: pickup_time_band_sort
 		dataType: string
 		lineageTag: 80ee058f-d281-4d5e-86ca-dbb7d9d7ac58
 		summarizeBy: none
 		sourceColumn: pickup_time_band
+		sortByColumn: pickup_time_band_sort
 
 	column trip_count
 		dataType: int64
@@ -65,9 +65,9 @@ table olap_passenger_profile
 	column pickup_time_band_sort
 		dataType: int64
 		isHidden
+		lineageTag: 72550663-8845-471f-98f6-c97e1508957d
 		summarizeBy: none
 		sourceColumn: pickup_time_band_sort
-		lineageTag: 72550663-8845-471f-98f6-c97e1508957d
 
 	partition olap_passenger_profile = m
 		mode: import
@@ -77,4 +77,3 @@ table olap_passenger_profile
 				    Data = Source{[Schema=ReportingSchema,Item="olap_passenger_profile"]}[Data],
 				    SortedBands = Table.AddColumn(Data, "pickup_time_band_sort", each if [pickup_time_band] = "NIGHT" then 0 else if [pickup_time_band] = "MORNING" then 1 else if [pickup_time_band] = "AFTERNOON" then 2 else if [pickup_time_band] = "EVENING" then 3 else 4, Int64.Type)
 				in SortedBands
-

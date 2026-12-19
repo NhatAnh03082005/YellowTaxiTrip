@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "d4c110f1067cf79ad937",
   "position": {
     "x": 248,
     "y": 14,
-    "width": 474,
+    "z": 21000,
     "height": 72,
-    "z": 30,
-    "tabOrder": 1
+    "width": 474,
+    "tabOrder": 0
   },
   "visual": {
     "visualType": "textbox",
@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Hành khách & vận hành",
+                    "value": "Riders & Operations",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "24pt",

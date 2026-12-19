@@ -1,24 +1,18 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "d7676910728a91f1715c",
   "position": {
     "x": 692,
     "y": 602,
-    "z": 44,
-    "width": 424,
+    "z": 16000,
     "height": 268,
-    "tabOrder": 44
+    "width": 424,
+    "tabOrder": 14000
   },
   "visual": {
     "visualType": "pivotTable",
     "query": {
       "queryState": {
-        "Rows": {
-          "projections": []
-        },
-        "Columns": {
-          "projections": []
-        },
         "Values": {
           "projections": [
             {
@@ -34,7 +28,7 @@
               },
               "queryRef": "KPI Measures.Trips A",
               "nativeQueryRef": "Trips A",
-              "displayName": "Chuyến A"
+              "displayName": "Trips A"
             },
             {
               "field": {
@@ -49,7 +43,7 @@
               },
               "queryRef": "KPI Measures.Trips B",
               "nativeQueryRef": "Trips B",
-              "displayName": "Chuyến B"
+              "displayName": "Trips B"
             },
             {
               "field": {
@@ -94,7 +88,7 @@
               },
               "queryRef": "KPI Measures.Revenue per Day A",
               "nativeQueryRef": "Revenue per Day A",
-              "displayName": "DT/ngày A"
+              "displayName": "Rev./Day A"
             },
             {
               "field": {
@@ -109,7 +103,7 @@
               },
               "queryRef": "KPI Measures.Revenue per Day B",
               "nativeQueryRef": "Revenue per Day B",
-              "displayName": "DT/ngày B"
+              "displayName": "Rev./Day B"
             },
             {
               "field": {
@@ -142,7 +136,7 @@
             "autoSizeColumnWidth": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },
@@ -185,7 +179,14 @@
             "wordWrap": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
+                }
+              }
+            },
+            "columnAdjustment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'growToFit'"
                 }
               }
             }
@@ -198,7 +199,7 @@
             "rowPadding": {
               "expr": {
                 "Literal": {
-                  "Value": "3D"
+                  "Value": "4D"
                 }
               }
             },
@@ -218,7 +219,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "11D"
                 }
               }
             },
@@ -269,7 +270,7 @@
             "wordWrap": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
@@ -318,7 +319,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Toàn hệ thống — chuyến, RPT và doanh thu/ngày'"
+                  "Value": "'Systemwide Trips, RPT and Daily Revenue'"
                 }
               }
             },
@@ -441,7 +442,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Daily KPI: không nhận segment borough/vendor. Residual đo sai số phân rã volume/RPT (USD).'"
+                  "Value": "'Daily KPI covers the full system. The residual measures the volume and RPT reconciliation difference in USD.'"
                 }
               }
             },
@@ -449,6 +450,117 @@
               "expr": {
                 "Literal": {
                   "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E5E8EC'"
+                    }
+                  }
+                }
+              }
+            },
+            "width": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#163542'"
+                    }
+                  }
+                }
+              }
+            },
+            "position": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Outer'"
+                }
+              }
+            },
+            "preset": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Custom'"
+                }
+              }
+            },
+            "angle": {
+              "expr": {
+                "Literal": {
+                  "Value": "90D"
+                }
+              }
+            },
+            "shadowDistance": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
+                }
+              }
+            },
+            "shadowBlur": {
+              "expr": {
+                "Literal": {
+                  "Value": "7D"
+                }
+              }
+            },
+            "shadowSpread": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "87D"
                 }
               }
             }

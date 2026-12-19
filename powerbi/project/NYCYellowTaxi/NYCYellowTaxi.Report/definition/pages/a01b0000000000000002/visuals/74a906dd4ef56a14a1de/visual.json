@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "74a906dd4ef56a14a1de",
   "position": {
     "x": 250,
     "y": 244,
-    "z": 38,
-    "width": 646,
+    "z": 10000,
     "height": 250,
-    "tabOrder": 38
+    "width": 646,
+    "tabOrder": 8000
   },
   "visual": {
     "visualType": "columnChart",
@@ -28,26 +28,8 @@
               },
               "queryRef": "Pickup Zone.borough",
               "nativeQueryRef": "borough",
-              "displayName": "Borough đón"
-            }
-          ]
-        },
-        "Y": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "KPI Measures"
-                    }
-                  },
-                  "Property": "Monthly Trips"
-                }
-              },
-              "queryRef": "KPI Measures.Monthly Trips",
-              "nativeQueryRef": "Monthly Trips",
-              "displayName": "Chuyến"
+              "active": true,
+              "displayName": "Pickup Borough"
             }
           ]
         },
@@ -66,7 +48,26 @@
               },
               "queryRef": "dim_payment_type.payment_type_name",
               "nativeQueryRef": "payment_type_name",
-              "displayName": "Thanh toán"
+              "displayName": "Payment Type"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "KPI Measures"
+                    }
+                  },
+                  "Property": "Monthly Trips"
+                }
+              },
+              "queryRef": "KPI Measures.Monthly Trips",
+              "nativeQueryRef": "Monthly Trips",
+              "displayName": "Trips"
             }
           ]
         }
@@ -86,7 +87,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Chuyến theo borough và hình thức thanh toán'"
+                  "Value": "'Trips by Borough and Payment Type'"
                 }
               }
             },
@@ -209,7 +210,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Monthly Zone: cộng trip_count, giữ Unknown và Not Applicable. Thanh toán là nhóm xếp chồng, không loại các nhóm ngoại lệ.'"
+                  "Value": "'Monthly Zone sums trip counts. The stacked payment groups include Unknown and Not Applicable.'"
                 }
               }
             },
@@ -222,9 +223,119 @@
             }
           }
         }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E5E8EC'"
+                    }
+                  }
+                }
+              }
+            },
+            "width": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#163542'"
+                    }
+                  }
+                }
+              }
+            },
+            "position": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Outer'"
+                }
+              }
+            },
+            "preset": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Custom'"
+                }
+              }
+            },
+            "angle": {
+              "expr": {
+                "Literal": {
+                  "Value": "90D"
+                }
+              }
+            },
+            "shadowDistance": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
+                }
+              }
+            },
+            "shadowBlur": {
+              "expr": {
+                "Literal": {
+                  "Value": "7D"
+                }
+              }
+            },
+            "shadowSpread": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "87D"
+                }
+              }
+            }
+          }
+        }
       ]
     },
-    "drillFilterOtherVisuals": true,
-    "objects": {}
+    "drillFilterOtherVisuals": true
   }
 }

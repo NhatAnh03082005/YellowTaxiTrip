@@ -1,10 +1,50 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
   "name": "a01b0000000000000008",
-  "displayName": "Chi tiết kỳ & yếu tố doanh thu",
+  "displayName": "Period & Revenue Drivers",
   "displayOption": "FitToPage",
   "height": 900,
   "width": 1600,
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "Filter567af4d689a85d75972ae8d6",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Calendar"
+              }
+            },
+            "Property": "Month Key"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough"
+      }
+    ]
+  },
+  "pageBinding": {
+    "name": "09afa3a19dab557ab60b",
+    "type": "Drillthrough",
+    "parameters": [
+      {
+        "name": "Param_Filter567af4d689a85d75972ae8d6",
+        "boundFilter": "Filter567af4d689a85d75972ae8d6",
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Calendar"
+              }
+            },
+            "Property": "Month Key"
+          }
+        }
+      }
+    ],
+    "acceptsFilterContext": "None"
+  },
   "objects": {
     "background": [
       {
@@ -59,47 +99,6 @@
     ]
   },
   "visibility": "HiddenInViewMode",
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "Filter567af4d689a85d75972ae8d6",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Calendar"
-              }
-            },
-            "Property": "Month Key"
-          }
-        },
-        "type": "Categorical",
-        "howCreated": "Drillthrough"
-      }
-    ]
-  },
-  "pageBinding": {
-    "name": "09afa3a19dab557ab60b",
-    "type": "Drillthrough",
-    "referenceScope": "Default",
-    "acceptsFilterContext": "None",
-    "parameters": [
-      {
-        "name": "Param_Filter567af4d689a85d75972ae8d6",
-        "boundFilter": "Filter567af4d689a85d75972ae8d6",
-        "fieldExpr": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Calendar"
-              }
-            },
-            "Property": "Month Key"
-          }
-        }
-      }
-    ]
-  },
   "visualInteractions": [
     {
       "source": "e60e241a4927efc0b0e0",

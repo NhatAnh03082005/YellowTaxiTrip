@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "8a906d82d322577fbf7f",
   "position": {
     "x": 250,
     "y": 99,
-    "width": 260,
+    "z": 26000,
     "height": 36,
-    "z": 9000,
-    "tabOrder": 9000
+    "width": 260,
+    "tabOrder": 24000
   },
   "visual": {
     "visualType": "actionButton",
@@ -52,9 +52,6 @@
           }
         },
         {
-          "selector": {
-            "id": "default"
-          },
           "properties": {
             "show": {
               "expr": {
@@ -81,12 +78,12 @@
                 }
               }
             }
+          },
+          "selector": {
+            "id": "default"
           }
         },
         {
-          "selector": {
-            "id": "hover"
-          },
           "properties": {
             "show": {
               "expr": {
@@ -113,12 +110,12 @@
                 }
               }
             }
+          },
+          "selector": {
+            "id": "hover"
           }
         },
         {
-          "selector": {
-            "id": "selected"
-          },
           "properties": {
             "show": {
               "expr": {
@@ -145,44 +142,44 @@
                 }
               }
             }
+          },
+          "selector": {
+            "id": "selected"
           }
         },
         {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fillColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFCF0'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          },
           "selector": {
             "id": "disabled"
-          },
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "fillColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#FFFCF0'"
-                    }
-                  }
-                }
-              }
-            },
-            "transparency": {
-              "expr": {
-                "Literal": {
-                  "Value": "0D"
-                }
-              }
-            }
           }
         },
         {
-          "selector": {
-            "id": "loading"
-          },
           "properties": {
             "show": {
               "expr": {
@@ -209,6 +206,9 @@
                 }
               }
             }
+          },
+          "selector": {
+            "id": "loading"
           }
         }
       ],
@@ -225,9 +225,38 @@
           }
         },
         {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "lineColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#C8B77A'"
+                    }
+                  }
+                }
+              }
+            },
+            "weight": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          },
           "selector": {
             "id": "default"
-          },
+          }
+        },
+        {
           "properties": {
             "show": {
               "expr": {
@@ -254,44 +283,12 @@
                 }
               }
             }
-          }
-        },
-        {
+          },
           "selector": {
             "id": "hover"
-          },
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "lineColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#C8B77A'"
-                    }
-                  }
-                }
-              }
-            },
-            "weight": {
-              "expr": {
-                "Literal": {
-                  "Value": "1D"
-                }
-              }
-            }
           }
         },
         {
-          "selector": {
-            "id": "selected"
-          },
           "properties": {
             "show": {
               "expr": {
@@ -318,44 +315,44 @@
                 }
               }
             }
+          },
+          "selector": {
+            "id": "selected"
           }
         },
         {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "lineColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#C8B77A'"
+                    }
+                  }
+                }
+              }
+            },
+            "weight": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          },
           "selector": {
             "id": "disabled"
-          },
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "lineColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#C8B77A'"
-                    }
-                  }
-                }
-              }
-            },
-            "weight": {
-              "expr": {
-                "Literal": {
-                  "Value": "1D"
-                }
-              }
-            }
           }
         },
         {
-          "selector": {
-            "id": "loading"
-          },
           "properties": {
             "show": {
               "expr": {
@@ -382,6 +379,9 @@
                 }
               }
             }
+          },
+          "selector": {
+            "id": "loading"
           }
         }
       ],
@@ -398,7 +398,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Phạm vi'"
+                  "Value": "'Scope'"
                 }
               }
             },
@@ -412,9 +412,87 @@
           }
         },
         {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Scope'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#493500'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI'"
+                }
+              }
+            },
+            "horizontalAlignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'center'"
+                }
+              }
+            },
+            "verticalAlignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'middle'"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "topMargin": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
+                }
+              }
+            },
+            "bottomMargin": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
+                }
+              }
+            }
+          },
           "selector": {
             "id": "default"
-          },
+          }
+        },
+        {
           "properties": {
             "show": {
               "expr": {
@@ -426,7 +504,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Phạm vi'"
+                  "Value": "'Scope'"
                 }
               }
             },
@@ -490,12 +568,12 @@
                 }
               }
             }
-          }
-        },
-        {
+          },
           "selector": {
             "id": "hover"
-          },
+          }
+        },
+        {
           "properties": {
             "show": {
               "expr": {
@@ -507,7 +585,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Phạm vi'"
+                  "Value": "'Scope'"
                 }
               }
             },
@@ -571,12 +649,12 @@
                 }
               }
             }
-          }
-        },
-        {
+          },
           "selector": {
             "id": "selected"
-          },
+          }
+        },
+        {
           "properties": {
             "show": {
               "expr": {
@@ -588,7 +666,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Phạm vi'"
+                  "Value": "'Scope'"
                 }
               }
             },
@@ -652,93 +730,12 @@
                 }
               }
             }
-          }
-        },
-        {
+          },
           "selector": {
             "id": "disabled"
-          },
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "text": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Phạm vi'"
-                }
-              }
-            },
-            "fontColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#493500'"
-                    }
-                  }
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "11D"
-                }
-              }
-            },
-            "fontFamily": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Segoe UI'"
-                }
-              }
-            },
-            "horizontalAlignment": {
-              "expr": {
-                "Literal": {
-                  "Value": "'center'"
-                }
-              }
-            },
-            "verticalAlignment": {
-              "expr": {
-                "Literal": {
-                  "Value": "'middle'"
-                }
-              }
-            },
-            "bold": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            },
-            "topMargin": {
-              "expr": {
-                "Literal": {
-                  "Value": "2D"
-                }
-              }
-            },
-            "bottomMargin": {
-              "expr": {
-                "Literal": {
-                  "Value": "2D"
-                }
-              }
-            }
           }
         },
         {
-          "selector": {
-            "id": "loading"
-          },
           "properties": {
             "show": {
               "expr": {
@@ -750,7 +747,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Phạm vi'"
+                  "Value": "'Scope'"
                 }
               }
             },
@@ -814,6 +811,32 @@
                 }
               }
             }
+          },
+          "selector": {
+            "id": "loading"
+          }
+        }
+      ],
+      "shape": [
+        {
+          "properties": {
+            "tileShape": {
+              "expr": {
+                "Literal": {
+                  "Value": "'rectangleRounded'"
+                }
+              }
+            },
+            "roundEdge": {
+              "expr": {
+                "Literal": {
+                  "Value": "8L"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
           }
         }
       ]
@@ -879,7 +902,80 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Phạm vi'"
+                  "Value": "'Scope'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#163542'"
+                    }
+                  }
+                }
+              }
+            },
+            "position": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Outer'"
+                }
+              }
+            },
+            "preset": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Custom'"
+                }
+              }
+            },
+            "angle": {
+              "expr": {
+                "Literal": {
+                  "Value": "90D"
+                }
+              }
+            },
+            "shadowDistance": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            },
+            "shadowBlur": {
+              "expr": {
+                "Literal": {
+                  "Value": "4D"
+                }
+              }
+            },
+            "shadowSpread": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "93D"
                 }
               }
             }
@@ -889,6 +985,6 @@
     },
     "drillFilterOtherVisuals": true
   },
-  "howCreated": "InsertVisualButton",
-  "isHidden": true
+  "isHidden": true,
+  "howCreated": "InsertVisualButton"
 }

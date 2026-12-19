@@ -1,24 +1,18 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "3517d21f93bd458dc325",
   "position": {
     "x": 1134,
     "y": 602,
-    "z": 45,
-    "width": 424,
+    "z": 17000,
     "height": 268,
-    "tabOrder": 45
+    "width": 424,
+    "tabOrder": 15000
   },
   "visual": {
     "visualType": "pivotTable",
     "query": {
       "queryState": {
-        "Rows": {
-          "projections": []
-        },
-        "Columns": {
-          "projections": []
-        },
         "Values": {
           "projections": [
             {
@@ -34,7 +28,7 @@
               },
               "queryRef": "KPI Measures.Monthly Revenue A",
               "nativeQueryRef": "Monthly Revenue A",
-              "displayName": "DT segment A"
+              "displayName": "Seg. Rev. A"
             },
             {
               "field": {
@@ -49,7 +43,7 @@
               },
               "queryRef": "KPI Measures.Monthly Revenue B",
               "nativeQueryRef": "Monthly Revenue B",
-              "displayName": "DT segment B"
+              "displayName": "Seg. Rev. B"
             },
             {
               "field": {
@@ -64,7 +58,7 @@
               },
               "queryRef": "KPI Measures.Rate Mix Effect per Trip",
               "nativeQueryRef": "Rate Mix Effect per Trip",
-              "displayName": "Mix (USD/chuyến)"
+              "displayName": "Mix (USD/Trip)"
             },
             {
               "field": {
@@ -79,7 +73,7 @@
               },
               "queryRef": "KPI Measures.Within Rate Effect per Trip",
               "nativeQueryRef": "Within Rate Effect per Trip",
-              "displayName": "Trong biểu phí (USD/chuyến)"
+              "displayName": "Within-Rate"
             },
             {
               "field": {
@@ -94,7 +88,7 @@
               },
               "queryRef": "KPI Measures.Rate Decomposition Residual",
               "nativeQueryRef": "Rate Decomposition Residual",
-              "displayName": "Residual ΔRPT"
+              "displayName": "RPT Residual"
             },
             {
               "field": {
@@ -169,7 +163,7 @@
               },
               "queryRef": "KPI Measures.CBD Fee Observed Trips A",
               "nativeQueryRef": "CBD Fee Observed Trips A",
-              "displayName": "CBD quan sát A"
+              "displayName": "CBD Obs. A"
             },
             {
               "field": {
@@ -184,7 +178,7 @@
               },
               "queryRef": "KPI Measures.CBD Fee Observed Trips B",
               "nativeQueryRef": "CBD Fee Observed Trips B",
-              "displayName": "CBD quan sát B"
+              "displayName": "CBD Obs. B"
             }
           ]
         }
@@ -202,7 +196,7 @@
             "autoSizeColumnWidth": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },
@@ -245,7 +239,14 @@
             "wordWrap": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
+                }
+              }
+            },
+            "columnAdjustment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'growToFit'"
                 }
               }
             }
@@ -258,7 +259,7 @@
             "rowPadding": {
               "expr": {
                 "Literal": {
-                  "Value": "3D"
+                  "Value": "4D"
                 }
               }
             },
@@ -278,7 +279,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "11D"
                 }
               }
             },
@@ -329,7 +330,7 @@
             "wordWrap": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
@@ -633,7 +634,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Segment — đối soát đóng góp và quan sát tiền'"
+                  "Value": "'Segment Contributions and Observed Amounts'"
                 }
               }
             },
@@ -756,7 +757,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Monthly Zone. Các tổng reported/component có population quan sát riêng; không trừ hai tổng khác population rồi gọi là residual. Rate Decomposition Residual có đơn vị USD/chuyến.'"
+                  "Value": "'Reported amounts and their components can cover different sets of observed trips. The rate decomposition residual is in USD per trip.'"
                 }
               }
             },
@@ -764,6 +765,117 @@
               "expr": {
                 "Literal": {
                   "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E5E8EC'"
+                    }
+                  }
+                }
+              }
+            },
+            "width": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#163542'"
+                    }
+                  }
+                }
+              }
+            },
+            "position": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Outer'"
+                }
+              }
+            },
+            "preset": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Custom'"
+                }
+              }
+            },
+            "angle": {
+              "expr": {
+                "Literal": {
+                  "Value": "90D"
+                }
+              }
+            },
+            "shadowDistance": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
+                }
+              }
+            },
+            "shadowBlur": {
+              "expr": {
+                "Literal": {
+                  "Value": "7D"
+                }
+              }
+            },
+            "shadowSpread": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "87D"
                 }
               }
             }

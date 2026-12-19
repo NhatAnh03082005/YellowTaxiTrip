@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "8db718c056501f327303",
   "position": {
     "x": 250,
     "y": 616,
-    "z": 64,
-    "width": 646,
+    "z": 36000,
     "height": 254,
-    "tabOrder": 64
+    "width": 646,
+    "tabOrder": 34000
   },
   "visual": {
     "visualType": "tableEx",
@@ -28,7 +28,7 @@
               },
               "queryRef": "Calendar.Month",
               "nativeQueryRef": "Month",
-              "displayName": "Tháng"
+              "displayName": "Month"
             },
             {
               "field": {
@@ -43,7 +43,7 @@
               },
               "queryRef": "KPI Measures.MoM Comparison Status",
               "nativeQueryRef": "MoM Comparison Status",
-              "displayName": "Phạm vi MoM"
+              "displayName": "MoM Coverage"
             },
             {
               "field": {
@@ -58,7 +58,7 @@
               },
               "queryRef": "KPI Measures.YoY Comparison Status",
               "nativeQueryRef": "YoY Comparison Status",
-              "displayName": "Phạm vi YoY"
+              "displayName": "YoY Coverage"
             },
             {
               "field": {
@@ -73,7 +73,7 @@
               },
               "queryRef": "Calendar.Month Key",
               "nativeQueryRef": "Month Key",
-              "displayName": "Mã tháng"
+              "displayName": "Month ID"
             },
             {
               "field": {
@@ -88,7 +88,7 @@
               },
               "queryRef": "KPI Measures.Gross Accepted Revenue",
               "nativeQueryRef": "Gross Accepted Revenue",
-              "displayName": "Doanh thu"
+              "displayName": "Revenue"
             },
             {
               "field": {
@@ -103,7 +103,7 @@
               },
               "queryRef": "KPI Measures.Gross Accepted Revenue Prior MoM",
               "nativeQueryRef": "Gross Accepted Revenue Prior MoM",
-              "displayName": "DT tháng trước"
+              "displayName": "Prior Mo. Rev."
             },
             {
               "field": {
@@ -118,7 +118,7 @@
               },
               "queryRef": "KPI Measures.Gross Accepted Revenue MoM Delta",
               "nativeQueryRef": "Gross Accepted Revenue MoM Delta",
-              "displayName": "ΔDT MoM"
+              "displayName": "Rev. Δ MoM"
             },
             {
               "field": {
@@ -133,7 +133,7 @@
               },
               "queryRef": "KPI Measures.Gross Accepted Revenue MoM %",
               "nativeQueryRef": "Gross Accepted Revenue MoM %",
-              "displayName": "DT MoM %"
+              "displayName": "Rev. MoM %"
             },
             {
               "field": {
@@ -148,7 +148,7 @@
               },
               "queryRef": "KPI Measures.Gross Accepted Revenue Prior YoY",
               "nativeQueryRef": "Gross Accepted Revenue Prior YoY",
-              "displayName": "DT năm trước"
+              "displayName": "Prior Yr. Rev."
             },
             {
               "field": {
@@ -163,7 +163,7 @@
               },
               "queryRef": "KPI Measures.Gross Accepted Revenue YoY Delta",
               "nativeQueryRef": "Gross Accepted Revenue YoY Delta",
-              "displayName": "ΔDT YoY"
+              "displayName": "Rev. Δ YoY"
             },
             {
               "field": {
@@ -178,7 +178,7 @@
               },
               "queryRef": "KPI Measures.Gross Accepted Revenue YoY %",
               "nativeQueryRef": "Gross Accepted Revenue YoY %",
-              "displayName": "DT YoY %"
+              "displayName": "Rev. YoY %"
             },
             {
               "field": {
@@ -193,7 +193,7 @@
               },
               "queryRef": "KPI Measures.Trips",
               "nativeQueryRef": "Trips",
-              "displayName": "Chuyến"
+              "displayName": "Trips"
             },
             {
               "field": {
@@ -208,7 +208,7 @@
               },
               "queryRef": "KPI Measures.Trips Prior MoM",
               "nativeQueryRef": "Trips Prior MoM",
-              "displayName": "Chuyến tháng trước"
+              "displayName": "Prior Mo. Trips"
             },
             {
               "field": {
@@ -223,7 +223,7 @@
               },
               "queryRef": "KPI Measures.Trips MoM Delta",
               "nativeQueryRef": "Trips MoM Delta",
-              "displayName": "ΔChuyến MoM"
+              "displayName": "Trips Δ MoM"
             },
             {
               "field": {
@@ -238,7 +238,7 @@
               },
               "queryRef": "KPI Measures.Trips MoM %",
               "nativeQueryRef": "Trips MoM %",
-              "displayName": "Chuyến MoM %"
+              "displayName": "Trips MoM %"
             },
             {
               "field": {
@@ -253,7 +253,7 @@
               },
               "queryRef": "KPI Measures.Trips Prior YoY",
               "nativeQueryRef": "Trips Prior YoY",
-              "displayName": "Chuyến năm trước"
+              "displayName": "Prior Yr. Trips"
             },
             {
               "field": {
@@ -268,7 +268,7 @@
               },
               "queryRef": "KPI Measures.Trips YoY Delta",
               "nativeQueryRef": "Trips YoY Delta",
-              "displayName": "ΔChuyến YoY"
+              "displayName": "Trips Δ YoY"
             },
             {
               "field": {
@@ -283,7 +283,7 @@
               },
               "queryRef": "KPI Measures.Trips YoY %",
               "nativeQueryRef": "Trips YoY %",
-              "displayName": "Chuyến YoY %"
+              "displayName": "Trips YoY %"
             }
           ]
         }
@@ -301,7 +301,7 @@
             "autoSizeColumnWidth": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },
@@ -344,7 +344,21 @@
             "wordWrap": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
+                }
+              }
+            },
+            "columnAdjustment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'fitToContent'"
+                }
+              }
+            },
+            "defaultColumnWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "90D"
                 }
               }
             }
@@ -357,7 +371,7 @@
             "rowPadding": {
               "expr": {
                 "Literal": {
-                  "Value": "2D"
+                  "Value": "3D"
                 }
               }
             },
@@ -428,7 +442,7 @@
             "wordWrap": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             }
@@ -1233,7 +1247,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "100D"
+                  "Value": "92D"
                 }
               }
             }
@@ -1247,7 +1261,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "220D"
+                  "Value": "180D"
                 }
               }
             }
@@ -1261,7 +1275,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "220D"
+                  "Value": "180D"
                 }
               }
             }
@@ -1275,7 +1289,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "155D"
+                  "Value": "105D"
                 }
               }
             }
@@ -1289,7 +1303,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "155D"
+                  "Value": "142D"
                 }
               }
             }
@@ -1303,7 +1317,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "155D"
+                  "Value": "146D"
                 }
               }
             }
@@ -1317,7 +1331,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "155D"
+                  "Value": "146D"
                 }
               }
             }
@@ -1331,7 +1345,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "155D"
+                  "Value": "118D"
                 }
               }
             }
@@ -1345,7 +1359,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "155D"
+                  "Value": "146D"
                 }
               }
             }
@@ -1359,7 +1373,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "155D"
+                  "Value": "146D"
                 }
               }
             }
@@ -1373,7 +1387,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "155D"
+                  "Value": "118D"
                 }
               }
             }
@@ -1387,7 +1401,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "155D"
+                  "Value": "112D"
                 }
               }
             }
@@ -1401,7 +1415,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "155D"
+                  "Value": "138D"
                 }
               }
             }
@@ -1415,7 +1429,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "155D"
+                  "Value": "125D"
                 }
               }
             }
@@ -1429,7 +1443,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "155D"
+                  "Value": "126D"
                 }
               }
             }
@@ -1443,7 +1457,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "155D"
+                  "Value": "132D"
                 }
               }
             }
@@ -1457,7 +1471,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "155D"
+                  "Value": "126D"
                 }
               }
             }
@@ -1471,7 +1485,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "155D"
+                  "Value": "118D"
                 }
               }
             }
@@ -1488,6 +1502,13 @@
               "expr": {
                 "Literal": {
                   "Value": "true"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
                 }
               }
             }
@@ -1509,7 +1530,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'So tháng · trạng thái và số liệu; cuộn ngang'"
+                  "Value": "'Monthly Comparison · Status and Metrics'"
                 }
               }
             },
@@ -1598,9 +1619,376 @@
             }
           }
         }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E5E8EC'"
+                    }
+                  }
+                }
+              }
+            },
+            "width": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#163542'"
+                    }
+                  }
+                }
+              }
+            },
+            "position": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Outer'"
+                }
+              }
+            },
+            "preset": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Custom'"
+                }
+              }
+            },
+            "angle": {
+              "expr": {
+                "Literal": {
+                  "Value": "90D"
+                }
+              }
+            },
+            "shadowDistance": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
+                }
+              }
+            },
+            "shadowBlur": {
+              "expr": {
+                "Literal": {
+                  "Value": "7D"
+                }
+              }
+            },
+            "shadowSpread": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "87D"
+                }
+              }
+            }
+          }
+        }
       ]
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "01bcf9df09e649c97a5e",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Calendar"
+              }
+            },
+            "Property": "Month"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "2e0defd030b0087b970c",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "KPI Measures"
+              }
+            },
+            "Property": "MoM Comparison Status"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "c4a715eea19d5e5d4218",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "KPI Measures"
+              }
+            },
+            "Property": "YoY Comparison Status"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "cedac5c14900603ae020",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Calendar"
+              }
+            },
+            "Property": "Month Key"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "0a83f44c178c018ad9e7",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "KPI Measures"
+              }
+            },
+            "Property": "Gross Accepted Revenue"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "afe81f4149a8e0bc21d9",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "KPI Measures"
+              }
+            },
+            "Property": "Gross Accepted Revenue Prior MoM"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "028fb54cd58de64b3104",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "KPI Measures"
+              }
+            },
+            "Property": "Gross Accepted Revenue MoM Delta"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "e0438023134928041a78",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "KPI Measures"
+              }
+            },
+            "Property": "Gross Accepted Revenue MoM %"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "9f0ef5d7dae4861e4220",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "KPI Measures"
+              }
+            },
+            "Property": "Gross Accepted Revenue Prior YoY"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "7772575d2e83334aeee3",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "KPI Measures"
+              }
+            },
+            "Property": "Gross Accepted Revenue YoY Delta"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "3964b875d7a5b6288c0c",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "KPI Measures"
+              }
+            },
+            "Property": "Gross Accepted Revenue YoY %"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "7ecae639dd8c7eca9400",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "KPI Measures"
+              }
+            },
+            "Property": "Trips"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "ea0e0ed1782e8b6041bb",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "KPI Measures"
+              }
+            },
+            "Property": "Trips Prior MoM"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "356e891c66dc06d9194b",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "KPI Measures"
+              }
+            },
+            "Property": "Trips MoM Delta"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "276ca50298caebed15cd",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "KPI Measures"
+              }
+            },
+            "Property": "Trips MoM %"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "ba88d7e33942b0e7d092",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "KPI Measures"
+              }
+            },
+            "Property": "Trips Prior YoY"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "792b59c26e7b84db3084",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "KPI Measures"
+              }
+            },
+            "Property": "Trips YoY Delta"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "84ba27dcc55ea63d0170",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "KPI Measures"
+              }
+            },
+            "Property": "Trips YoY %"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
   },
   "isHidden": true
 }

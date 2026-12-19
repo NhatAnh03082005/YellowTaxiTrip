@@ -86,4 +86,3 @@ table olap_source_file_coverage
 				    Source = PostgreSQL.Database(Server, Database, [CreateNavigationProperties=false]),
 				    Data = Source{[Schema=ReportingSchema,Item="olap_source_file_coverage"]}[Data]
 				in Data
-

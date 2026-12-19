@@ -77,4 +77,3 @@ relationship fa81d337-4c25-4f60-a956-d42f0c486ca4
 relationship 1e6ac80d-8dc9-4f19-a6d7-a65c463a2a0b
 	fromColumn: olap_monthly_route_kpi.route_key
 	toColumn: Route.route_key
-

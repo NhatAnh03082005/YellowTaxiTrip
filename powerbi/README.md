@@ -1,37 +1,31 @@
 # NYC Yellow Taxi Power BI
 
-## Mở báo cáo
+## Mở bản Full24 đã có dữ liệu
 
-- Nguồn chỉnh sửa là [NYCYellowTaxi.pbip](project/NYCYellowTaxi/NYCYellowTaxi.pbip). Giữ cả hai thư mục Report và SemanticModel bên cạnh PBIP.
-- [PBIX demo4](reports/NYCYellowTaxi_5Pages_Demo4_CSVSnapshot.pbix) đã kiểm chứng bằng dữ liệu DDS xuất ra CSV. Khi mở bản này, xem dữ liệu đã nhập sẵn. Để cập nhật số liệu từ PostgreSQL hoặc chuyển sang full24, dùng PBIP nguồn và đặt lại các tham số ở dưới.
-- [PBIX ngày 07/12](reports/NYCYellowTaxi_SidebarCompact_Final_20261207.pbix) là bản bàn giao lịch sử sử dụng 05–06/2024.
-- [Mapping yêu cầu đề bài](docs/ASSIGNMENT_ACCEPTANCE.md) và [biên bản nghiệm thu](docs/FINAL_HANDOVER.md) ghi phạm vi, KPI và tình trạng kiểm chứng của bản 5 trang.
-- [SQL phân tích](../olap/queries/analysis.sql) là nguồn đối chiếu nghiệp vụ. [Bộ truy vấn nghiệm thu](evidence/five_pages_demo4) lưu kết quả SQL và DAX dùng cho demo4.
+1. Tải [NYCYellowTaxi.zip](reports/NYCYellowTaxi.zip) từ GitHub và giải nén toàn bộ vào một thư mục trên máy.
+2. Mở **NYCYellowTaxi.pbip** trong thư mục vừa giải nén bằng Power BI Desktop. Giữ hai thư mục Report và SemanticModel cạnh file PBIP.
+3. Xem số liệu ngay tại **Overview** hoặc kiểm tra scope `full24` trong **Coverage & Audit**. Gói chứa dữ liệu tổng hợp đã nạp cho 24 tháng từ `2024-01` đến `2025-12`. Bạn có thể xem và lọc dữ liệu ngay sau khi mở.
+
+File `cache.abf` nằm trong thư mục `.pbi` của SemanticModel trong gói ZIP. Giữ file này khi giải nén để Power BI Desktop đọc dữ liệu đã lưu.
+
+Nguồn chỉnh sửa của cùng báo cáo nằm tại [NYCYellowTaxi.pbip](project/NYCYellowTaxi/NYCYellowTaxi.pbip). Gói ZIP dùng để chia sẻ bản đã nạp dữ liệu. [Mapping yêu cầu đồ án](docs/ASSIGNMENT_ACCEPTANCE.md) và [biên bản nghiệm thu](docs/FINAL_HANDOVER.md) ghi phạm vi kiểm chứng. [SQL phân tích](../olap/queries/analysis.sql) là nguồn đối chiếu nghiệp vụ.
 
 ## Cấu trúc báo cáo
 
-Năm trang chính là Tổng quan, Doanh thu & thời gian, Khu vực & tuyến, Hành khách & vận hành, Phạm vi & đối soát. Ba trang chi tiết ẩn dành cho drill-through khu vực, tuyến và kỳ doanh thu. Các chế độ nội dung dùng bookmark chỉ lưu trạng thái hiển thị. Bộ lọc của từng chế độ được cấu hình riêng theo grain.
+Năm trang chính gồm **Overview**, **Revenue & Time**, **Zones & Routes**, **Riders & Operations** và **Coverage & Audit**. Ba trang chi tiết ẩn dùng cho drill-through theo khu vực, tuyến và kỳ doanh thu. Bookmark chuyển chế độ hiển thị trong cùng trang.
 
-Chọn một điểm bản đồ, một dòng tuyến có khóa, hoặc một dòng tháng rồi dùng nút chi tiết. Trên trang chi tiết dùng nút Quay lại. Nếu cần lọc thêm kỳ hoặc vai trò ở trang chi tiết khu vực/tuyến, sử dụng slicer của chính trang đó. Với trang chi tiết kỳ, chọn A độc lập và để B trống khi muốn dùng tháng nhận từ drill-through. Xóa bộ lọc để bắt đầu lượt phân tích khác.
+Chọn một điểm bản đồ, một dòng tuyến hoặc một dòng tháng rồi dùng nút chi tiết. Dùng **Back** để quay lại. Với trang chi tiết kỳ, chọn A độc lập và để B trống nếu muốn dùng tháng nhận từ drill-through. Dùng **Clear Filters** để bắt đầu lượt phân tích khác. Trong **Zones & Routes → Map & Activity**, cuộn để phóng to hoặc thu nhỏ bản đồ.
 
-## Kết nối và dữ liệu
+## Làm mới từ PostgreSQL
 
-PBIP hiện được cấu hình cho publication demo4 cục bộ đã xác nhận.
+Chỉ cần bước này khi muốn cập nhật dữ liệu đã lưu. Trong Power Query, đặt các tham số theo môi trường có publication `full24`.
 
-| Tham số Power Query | Giá trị trên máy kiểm chứng |
+| Tham số | Giá trị trên máy kiểm chứng |
 |---|---|
-| Server | `127.0.0.1:15445` |
-| Database | `nyc_taxi_demo4` |
-| ReportingSchema | `olap_run_20261206t024844_f7846aabc5` |
+| Server | `127.0.0.1:5433` |
+| Database | `nyc_taxi` |
+| ReportingSchema | `olap_run_20261212t133401_e9ecf64338` |
 
-Trên máy khác, đặt lại ba tham số theo database và schema đã công bố tại môi trường đó. Truy vấn `SELECT snapshot_schema, published_at, manifest FROM olap.reporting_publication WHERE scope = 'demo4';` giúp xác nhận schema, phạm vi 05–06/2024 và 05–06/2025, cùng `data_kind=dds`. Xem [quy trình OLAP](../docs/olap_dashboard_design/RUN_OLAP_REPORTING.md) khi cần công bố.
+Truy vấn `SELECT snapshot_schema, published_at, manifest FROM olap.reporting_publication WHERE scope = 'full24';` để lấy schema. Nhập thông tin đăng nhập PostgreSQL trong Power BI Desktop rồi chạy **Refresh**. Kiểm tra phạm vi và số liệu tại **Coverage & Audit**. [Quy trình OLAP](../docs/olap_dashboard_design/RUN_OLAP_REPORTING.md)
 
-Nhập thông tin đăng nhập PostgreSQL ở Power BI Desktop. Chạy Refresh và kiểm trang Phạm vi & đối soát. Với bản nộp đủ 24 tháng, chọn publication `full24` được nhóm trưởng xác nhận và kiểm coverage trước khi trình bày tăng trưởng cả năm.
-
-Trong lần nghiệm thu này, Desktop chưa xác thực kết nối PostgreSQL. Bản demo dùng 16 CSV đã kiểm checksum, trùng manifest của publication thật, và giữ cùng bố cục, model, relationships, DAX. Chỉ các partition Power Query nhập CSV thay cho PostgreSQL. PBIX demo có dữ liệu cache; đường dẫn CSV của bản kiểm thử thuộc máy này. Chi tiết số liệu và các bước còn cần xác minh nằm trong biên bản nghiệm thu.
-
-## Lưu ý
-
-MR1 sử dụng tỷ lệ boa theo tổng fare hợp lệ và vận tốc theo tổng cự ly/thời gian, giữ nguyên định nghĩa hiện có. Trung bình số học trên từng chuyến cần thống kê từ grain Fact và cần chốt riêng.
-
-File mẫu ban đầu trong Downloads từng bị lưu lại ngoài ý muốn ở bước khám phá trước đây. Bản PBIP này là bản triển khai riêng từ source repo.
+MR1 sử dụng tỷ lệ boa theo tổng fare hợp lệ và vận tốc theo tổng cự ly và thời gian. Trung bình số học theo từng chuyến cần thống kê ở cấp Fact.

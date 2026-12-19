@@ -1,6 +1,6 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.1.0/schema.json",
-  "displayName": "Top tuyến",
+  "displayName": "Top Routes",
   "name": "d37b4a511b5d5b6eae8d",
   "options": {
     "targetVisualNames": [
@@ -30,13 +30,11 @@
       "e37c7d4f2c393f9df1f9",
       "ed054fa5b2255bc09671"
     ],
-    "suppressData": true,
-    "suppressDisplay": false,
     "suppressActiveSection": true,
-    "applyOnlyToTargetVisuals": false
+    "suppressData": true
   },
   "explorationState": {
-    "version": "1.3",
+    "version": "1.0",
     "activeSection": "a01b0000000000000003",
     "sections": {
       "a01b0000000000000003": {

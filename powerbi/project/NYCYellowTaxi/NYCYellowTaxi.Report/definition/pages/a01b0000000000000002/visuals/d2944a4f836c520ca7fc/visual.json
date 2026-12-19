@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "d2944a4f836c520ca7fc",
   "position": {
-    "x": 1330,
-    "y": 99,
-    "width": 228,
+    "x": 1180,
+    "y": 99.531352271239683,
+    "z": 49000,
     "height": 36,
-    "z": 9000,
-    "tabOrder": 9000
+    "width": 228,
+    "tabOrder": 47000
   },
   "visual": {
     "visualType": "actionButton",
@@ -52,9 +52,6 @@
           }
         },
         {
-          "selector": {
-            "id": "default"
-          },
           "properties": {
             "show": {
               "expr": {
@@ -81,12 +78,12 @@
                 }
               }
             }
+          },
+          "selector": {
+            "id": "default"
           }
         },
         {
-          "selector": {
-            "id": "hover"
-          },
           "properties": {
             "show": {
               "expr": {
@@ -113,12 +110,12 @@
                 }
               }
             }
+          },
+          "selector": {
+            "id": "hover"
           }
         },
         {
-          "selector": {
-            "id": "selected"
-          },
           "properties": {
             "show": {
               "expr": {
@@ -145,12 +142,12 @@
                 }
               }
             }
+          },
+          "selector": {
+            "id": "selected"
           }
         },
         {
-          "selector": {
-            "id": "disabled"
-          },
           "properties": {
             "show": {
               "expr": {
@@ -177,12 +174,12 @@
                 }
               }
             }
+          },
+          "selector": {
+            "id": "disabled"
           }
         },
         {
-          "selector": {
-            "id": "loading"
-          },
           "properties": {
             "show": {
               "expr": {
@@ -209,6 +206,9 @@
                 }
               }
             }
+          },
+          "selector": {
+            "id": "loading"
           }
         }
       ],
@@ -225,9 +225,38 @@
           }
         },
         {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "lineColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#C8B77A'"
+                    }
+                  }
+                }
+              }
+            },
+            "weight": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          },
           "selector": {
             "id": "default"
-          },
+          }
+        },
+        {
           "properties": {
             "show": {
               "expr": {
@@ -254,44 +283,12 @@
                 }
               }
             }
-          }
-        },
-        {
+          },
           "selector": {
             "id": "hover"
-          },
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "lineColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#C8B77A'"
-                    }
-                  }
-                }
-              }
-            },
-            "weight": {
-              "expr": {
-                "Literal": {
-                  "Value": "1D"
-                }
-              }
-            }
           }
         },
         {
-          "selector": {
-            "id": "selected"
-          },
           "properties": {
             "show": {
               "expr": {
@@ -318,12 +315,12 @@
                 }
               }
             }
+          },
+          "selector": {
+            "id": "selected"
           }
         },
         {
-          "selector": {
-            "id": "disabled"
-          },
           "properties": {
             "show": {
               "expr": {
@@ -350,12 +347,12 @@
                 }
               }
             }
+          },
+          "selector": {
+            "id": "disabled"
           }
         },
         {
-          "selector": {
-            "id": "loading"
-          },
           "properties": {
             "show": {
               "expr": {
@@ -382,6 +379,9 @@
                 }
               }
             }
+          },
+          "selector": {
+            "id": "loading"
           }
         }
       ],
@@ -398,7 +398,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Chi tiết kỳ'"
+                  "Value": "'Period Details'"
                 }
               }
             },
@@ -412,9 +412,87 @@
           }
         },
         {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Period Details'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#493500'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI'"
+                }
+              }
+            },
+            "horizontalAlignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'center'"
+                }
+              }
+            },
+            "verticalAlignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'middle'"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "topMargin": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
+                }
+              }
+            },
+            "bottomMargin": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
+                }
+              }
+            }
+          },
           "selector": {
             "id": "default"
-          },
+          }
+        },
+        {
           "properties": {
             "show": {
               "expr": {
@@ -426,7 +504,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Chi tiết kỳ'"
+                  "Value": "'Period Details'"
                 }
               }
             },
@@ -490,12 +568,12 @@
                 }
               }
             }
-          }
-        },
-        {
+          },
           "selector": {
             "id": "hover"
-          },
+          }
+        },
+        {
           "properties": {
             "show": {
               "expr": {
@@ -507,7 +585,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Chi tiết kỳ'"
+                  "Value": "'Period Details'"
                 }
               }
             },
@@ -571,93 +649,12 @@
                 }
               }
             }
-          }
-        },
-        {
+          },
           "selector": {
             "id": "selected"
-          },
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "text": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Chi tiết kỳ'"
-                }
-              }
-            },
-            "fontColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#493500'"
-                    }
-                  }
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "11D"
-                }
-              }
-            },
-            "fontFamily": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Segoe UI'"
-                }
-              }
-            },
-            "horizontalAlignment": {
-              "expr": {
-                "Literal": {
-                  "Value": "'center'"
-                }
-              }
-            },
-            "verticalAlignment": {
-              "expr": {
-                "Literal": {
-                  "Value": "'middle'"
-                }
-              }
-            },
-            "bold": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            },
-            "topMargin": {
-              "expr": {
-                "Literal": {
-                  "Value": "2D"
-                }
-              }
-            },
-            "bottomMargin": {
-              "expr": {
-                "Literal": {
-                  "Value": "2D"
-                }
-              }
-            }
           }
         },
         {
-          "selector": {
-            "id": "disabled"
-          },
           "properties": {
             "show": {
               "expr": {
@@ -669,7 +666,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Chi tiết kỳ'"
+                  "Value": "'Period Details'"
                 }
               }
             },
@@ -733,12 +730,12 @@
                 }
               }
             }
+          },
+          "selector": {
+            "id": "disabled"
           }
         },
         {
-          "selector": {
-            "id": "loading"
-          },
           "properties": {
             "show": {
               "expr": {
@@ -750,7 +747,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Chi tiết kỳ'"
+                  "Value": "'Period Details'"
                 }
               }
             },
@@ -814,6 +811,32 @@
                 }
               }
             }
+          },
+          "selector": {
+            "id": "loading"
+          }
+        }
+      ],
+      "shape": [
+        {
+          "properties": {
+            "tileShape": {
+              "expr": {
+                "Literal": {
+                  "Value": "'rectangleRounded'"
+                }
+              }
+            },
+            "roundEdge": {
+              "expr": {
+                "Literal": {
+                  "Value": "8L"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
           }
         }
       ]
@@ -846,14 +869,14 @@
             "disabledTooltip": {
               "expr": {
                 "Literal": {
-                  "Value": "'Chọn một dòng hoặc điểm có khóa chi tiết'"
+                  "Value": "'Select a row or point to open its details'"
                 }
               }
             },
             "enabledTooltip": {
               "expr": {
                 "Literal": {
-                  "Value": "'Chi tiết kỳ'"
+                  "Value": "'Period Details'"
                 }
               }
             }
@@ -893,7 +916,80 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Chi tiết kỳ'"
+                  "Value": "'Period Details'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#163542'"
+                    }
+                  }
+                }
+              }
+            },
+            "position": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Outer'"
+                }
+              }
+            },
+            "preset": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Custom'"
+                }
+              }
+            },
+            "angle": {
+              "expr": {
+                "Literal": {
+                  "Value": "90D"
+                }
+              }
+            },
+            "shadowDistance": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            },
+            "shadowBlur": {
+              "expr": {
+                "Literal": {
+                  "Value": "4D"
+                }
+              }
+            },
+            "shadowSpread": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "93D"
                 }
               }
             }
@@ -903,6 +999,6 @@
     },
     "drillFilterOtherVisuals": true
   },
-  "howCreated": "InsertVisualButton",
-  "isHidden": true
+  "isHidden": true,
+  "howCreated": "InsertVisualButton"
 }

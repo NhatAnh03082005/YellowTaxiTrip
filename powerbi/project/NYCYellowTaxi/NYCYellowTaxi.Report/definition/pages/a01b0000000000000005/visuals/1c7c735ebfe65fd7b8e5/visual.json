@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "1c7c735ebfe65fd7b8e5",
   "position": {
     "x": 248,
     "y": 14,
-    "z": 50,
+    "z": 14000,
     "height": 72,
     "width": 474,
-    "tabOrder": 50
+    "tabOrder": 12000
   },
   "visual": {
     "visualType": "textbox",
@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Phạm vi & đối soát",
+                    "value": "Coverage & Audit",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "24pt",

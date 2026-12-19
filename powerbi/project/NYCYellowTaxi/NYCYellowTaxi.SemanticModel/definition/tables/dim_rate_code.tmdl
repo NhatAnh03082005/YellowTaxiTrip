@@ -38,4 +38,3 @@ table dim_rate_code
 				    Source = PostgreSQL.Database(Server, Database, [CreateNavigationProperties=false]),
 				    Data = Source{[Schema=ReportingSchema,Item="dim_rate_code"]}[Data]
 				in Data
-

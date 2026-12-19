@@ -1,8 +1,50 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "a01b0000000000000006",
+  "displayName": "Zone Activity Details",
   "displayOption": "FitToPage",
   "height": 900,
   "width": 1600,
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "Filtercc1ed865b5a659838d327b4e",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_zone"
+              }
+            },
+            "Property": "LocationID"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough"
+      }
+    ]
+  },
+  "pageBinding": {
+    "name": "981e8fc3cf005a509d0b",
+    "type": "Drillthrough",
+    "parameters": [
+      {
+        "name": "Param_Filtercc1ed865b5a659838d327b4e",
+        "boundFilter": "Filtercc1ed865b5a659838d327b4e",
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_zone"
+              }
+            },
+            "Property": "LocationID"
+          }
+        }
+      }
+    ],
+    "acceptsFilterContext": "None"
+  },
   "objects": {
     "background": [
       {
@@ -56,48 +98,5 @@
       }
     ]
   },
-  "name": "a01b0000000000000006",
-  "displayName": "Chi tiết hoạt động khu vực",
-  "visibility": "HiddenInViewMode",
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "Filtercc1ed865b5a659838d327b4e",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "dim_zone"
-              }
-            },
-            "Property": "LocationID"
-          }
-        },
-        "type": "Categorical",
-        "howCreated": "Drillthrough"
-      }
-    ]
-  },
-  "pageBinding": {
-    "name": "981e8fc3cf005a509d0b",
-    "type": "Drillthrough",
-    "referenceScope": "Default",
-    "acceptsFilterContext": "None",
-    "parameters": [
-      {
-        "name": "Param_Filtercc1ed865b5a659838d327b4e",
-        "boundFilter": "Filtercc1ed865b5a659838d327b4e",
-        "fieldExpr": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "dim_zone"
-              }
-            },
-            "Property": "LocationID"
-          }
-        }
-      }
-    ]
-  }
+  "visibility": "HiddenInViewMode"
 }

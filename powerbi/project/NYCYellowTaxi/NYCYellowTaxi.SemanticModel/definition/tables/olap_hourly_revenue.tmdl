@@ -50,4 +50,3 @@ table olap_hourly_revenue
 				    Source = PostgreSQL.Database(Server, Database, [CreateNavigationProperties=false]),
 				    Data = Source{[Schema=ReportingSchema,Item="olap_hourly_revenue"]}[Data]
 				in Data
-

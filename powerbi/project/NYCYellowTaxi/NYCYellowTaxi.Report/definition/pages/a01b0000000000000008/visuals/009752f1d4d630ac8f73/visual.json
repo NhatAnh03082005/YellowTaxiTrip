@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "009752f1d4d630ac8f73",
   "position": {
     "x": 250,
     "y": 602,
-    "z": 43,
-    "width": 424,
+    "z": 15000,
     "height": 268,
-    "tabOrder": 43
+    "width": 424,
+    "tabOrder": 13000
   },
   "visual": {
     "visualType": "waterfallChart",
@@ -28,7 +28,8 @@
               },
               "queryRef": "Revenue Driver.Driver",
               "nativeQueryRef": "Driver",
-              "displayName": "Đóng góp"
+              "active": true,
+              "displayName": "Contribution"
             }
           ]
         },
@@ -47,7 +48,7 @@
               },
               "queryRef": "KPI Measures.Revenue Driver Amount",
               "nativeQueryRef": "Revenue Driver Amount",
-              "displayName": "Đóng góp (USD)"
+              "displayName": "Contribution (USD)"
             }
           ]
         }
@@ -67,7 +68,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Toàn hệ thống — ΔDT theo lượng chuyến / RPT'"
+                  "Value": "'Systemwide Revenue Change by Volume and RPT'"
                 }
               }
             },
@@ -190,7 +191,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Daily KPI toàn hệ thống; borough/vendor chỉ lọc bảng phân rã tháng và thành phần tiền. Volume+RPT=Revenue B−Revenue A.'"
+                  "Value": "'Daily KPI covers the full system. Borough and vendor filters apply to the monthly breakdown and fare components. Volume + RPT contribution = Revenue B − Revenue A.'"
                 }
               }
             },
@@ -203,9 +204,119 @@
             }
           }
         }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E5E8EC'"
+                    }
+                  }
+                }
+              }
+            },
+            "width": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#163542'"
+                    }
+                  }
+                }
+              }
+            },
+            "position": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Outer'"
+                }
+              }
+            },
+            "preset": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Custom'"
+                }
+              }
+            },
+            "angle": {
+              "expr": {
+                "Literal": {
+                  "Value": "90D"
+                }
+              }
+            },
+            "shadowDistance": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
+                }
+              }
+            },
+            "shadowBlur": {
+              "expr": {
+                "Literal": {
+                  "Value": "7D"
+                }
+              }
+            },
+            "shadowSpread": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "87D"
+                }
+              }
+            }
+          }
+        }
       ]
     },
-    "drillFilterOtherVisuals": true,
-    "objects": {}
+    "drillFilterOtherVisuals": true
   }
 }

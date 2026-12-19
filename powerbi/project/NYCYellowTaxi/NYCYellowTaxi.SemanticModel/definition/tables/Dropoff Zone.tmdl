@@ -50,4 +50,3 @@ table 'Dropoff Zone'
 				    Source = PostgreSQL.Database(Server, Database, [CreateNavigationProperties=false]),
 				    Data = Source{[Schema=ReportingSchema,Item="dim_zone"]}[Data]
 				in Data
-

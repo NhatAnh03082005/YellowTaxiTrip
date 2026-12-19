@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "5e366de51e392da132bd",
   "position": {
     "x": 250,
     "y": 310,
-    "z": 41,
-    "width": 804,
+    "z": 13000,
     "height": 278,
-    "tabOrder": 41
+    "width": 804,
+    "tabOrder": 11000
   },
   "visual": {
     "visualType": "tableEx",
@@ -28,7 +28,7 @@
               },
               "queryRef": "dim_rate_code.rate_code_name",
               "nativeQueryRef": "rate_code_name",
-              "displayName": "Biểu phí"
+              "displayName": "Rate Code"
             },
             {
               "field": {
@@ -43,7 +43,7 @@
               },
               "queryRef": "KPI Measures.Monthly Trips A",
               "nativeQueryRef": "Monthly Trips A",
-              "displayName": "Chuyến A"
+              "displayName": "Trips A"
             },
             {
               "field": {
@@ -58,7 +58,7 @@
               },
               "queryRef": "KPI Measures.Monthly Trips B",
               "nativeQueryRef": "Monthly Trips B",
-              "displayName": "Chuyến B"
+              "displayName": "Trips B"
             },
             {
               "field": {
@@ -148,7 +148,7 @@
               },
               "queryRef": "KPI Measures.Within Rate Effect per Trip",
               "nativeQueryRef": "Within Rate Effect per Trip",
-              "displayName": "Trong biểu phí"
+              "displayName": "Within Rate"
             },
             {
               "field": {
@@ -163,7 +163,7 @@
               },
               "queryRef": "KPI Measures.Rate Presence",
               "nativeQueryRef": "Rate Presence",
-              "displayName": "Hiện diện"
+              "displayName": "Rate Presence"
             }
           ]
         }
@@ -224,7 +224,14 @@
             "wordWrap": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
+                }
+              }
+            },
+            "columnAdjustment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'fixedWidth'"
                 }
               }
             }
@@ -237,7 +244,7 @@
             "rowPadding": {
               "expr": {
                 "Literal": {
-                  "Value": "6D"
+                  "Value": "4D"
                 }
               }
             },
@@ -308,7 +315,7 @@
             "wordWrap": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             }
@@ -642,7 +649,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Phân rã tháng theo segment — mix / trong biểu phí (USD/chuyến)'"
+                  "Value": "'Monthly Segment Breakdown · Mix and Within-Rate (USD/Trip)'"
                 }
               }
             },
@@ -765,7 +772,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Monthly Zone; giữ bộ lọc borough/vendor phía trên. Các share và đóng góp cộng theo biểu phí. Biểu phí chỉ có một kỳ dùng carry observed RPT, không coi RPT thiếu là 0. Cuộn ngang để xem đủ.'"
+                  "Value": "'The borough and vendor filters apply here. Shares and contributions aggregate by rate code. A rate code present in one period uses its observed RPT for both periods. Scroll horizontally for more columns.'"
                 }
               }
             },
@@ -773,6 +780,117 @@
               "expr": {
                 "Literal": {
                   "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E5E8EC'"
+                    }
+                  }
+                }
+              }
+            },
+            "width": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#163542'"
+                    }
+                  }
+                }
+              }
+            },
+            "position": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Outer'"
+                }
+              }
+            },
+            "preset": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Custom'"
+                }
+              }
+            },
+            "angle": {
+              "expr": {
+                "Literal": {
+                  "Value": "90D"
+                }
+              }
+            },
+            "shadowDistance": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
+                }
+              }
+            },
+            "shadowBlur": {
+              "expr": {
+                "Literal": {
+                  "Value": "7D"
+                }
+              }
+            },
+            "shadowSpread": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "87D"
                 }
               }
             }

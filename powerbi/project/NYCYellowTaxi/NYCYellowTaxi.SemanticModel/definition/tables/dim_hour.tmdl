@@ -8,18 +8,18 @@ table dim_hour
 		sourceColumn: hour_of_day
 
 	column time_band
-		sortByColumn: time_band_sort
 		dataType: string
 		lineageTag: a43bc8d4-4dd3-40b4-8390-4967a0c2462e
 		summarizeBy: none
 		sourceColumn: time_band
+		sortByColumn: time_band_sort
 
 	column time_band_sort
 		dataType: int64
 		isHidden
+		lineageTag: 1c6639f5-fbe1-4a0a-a52e-b93dd05d1016
 		summarizeBy: none
 		sourceColumn: time_band_sort
-		lineageTag: 1c6639f5-fbe1-4a0a-a52e-b93dd05d1016
 
 	partition dim_hour = m
 		mode: import
@@ -29,4 +29,3 @@ table dim_hour
 				    Data = Source{[Schema=ReportingSchema,Item="dim_hour"]}[Data],
 				    SortedBands = Table.AddColumn(Data, "time_band_sort", (current) => List.Min(Table.SelectRows(Data, each [time_band] = current[time_band])[hour_of_day]), Int64.Type)
 				in SortedBands
-

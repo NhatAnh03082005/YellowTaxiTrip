@@ -3,17 +3,17 @@ table 'Revenue Component'
 
 	column Component
 		dataType: string
+		lineageTag: 9fb7d696-82e8-41cc-858a-b6db9216aa67
 		summarizeBy: none
 		sourceColumn: [Component]
 		sortByColumn: Sort
-		lineageTag: 9fb7d696-82e8-41cc-858a-b6db9216aa67
 
 	column Sort
 		dataType: int64
 		isHidden
+		lineageTag: f3fcfafa-cf4a-477f-bff4-e37d8c42079f
 		summarizeBy: none
 		sourceColumn: [Sort]
-		lineageTag: f3fcfafa-cf4a-477f-bff4-e37d8c42079f
 
 	partition 'Revenue Component' = calculated
 		mode: import

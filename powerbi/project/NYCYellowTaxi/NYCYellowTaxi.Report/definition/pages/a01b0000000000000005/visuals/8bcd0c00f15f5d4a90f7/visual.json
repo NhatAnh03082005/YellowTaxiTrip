@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "8bcd0c00f15f5d4a90f7",
   "position": {
     "x": 250,
     "y": 150,
-    "z": 30,
+    "z": 9000,
     "height": 333,
     "width": 1308,
-    "tabOrder": 30
+    "tabOrder": 7000
   },
   "visual": {
     "visualType": "tableEx",
@@ -43,7 +43,7 @@
               },
               "queryRef": "KPI Measures.Reported Total",
               "nativeQueryRef": "Reported Total",
-              "displayName": "Reported total / observed"
+              "displayName": "Reported Total"
             },
             {
               "field": {
@@ -58,7 +58,7 @@
               },
               "queryRef": "KPI Measures.Observed Components",
               "nativeQueryRef": "Observed Components",
-              "displayName": "Components / available"
+              "displayName": "Avail. Components"
             },
             {
               "field": {
@@ -73,7 +73,7 @@
               },
               "queryRef": "KPI Measures.Component Difference",
               "nativeQueryRef": "Component Difference",
-              "displayName": "Difference / paired trips"
+              "displayName": "Paired Diff."
             },
             {
               "field": {
@@ -103,7 +103,7 @@
               },
               "queryRef": "KPI Measures.Component Warning Trips",
               "nativeQueryRef": "Component Warning Trips",
-              "displayName": "Paired warning trips"
+              "displayName": "Paired Warnings"
             },
             {
               "field": {
@@ -118,7 +118,7 @@
               },
               "queryRef": "KPI Measures.CBD Fee Observed Trips",
               "nativeQueryRef": "CBD Fee Observed Trips",
-              "displayName": "CBD observed trips"
+              "displayName": "CBD Obs. Trips"
             }
           ]
         }
@@ -136,7 +136,7 @@
             "autoSizeColumnWidth": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },
@@ -179,7 +179,21 @@
             "wordWrap": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
+                }
+              }
+            },
+            "columnAdjustment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'fitToContent'"
+                }
+              }
+            },
+            "defaultColumnWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "90D"
                 }
               }
             }
@@ -192,7 +206,7 @@
             "rowPadding": {
               "expr": {
                 "Literal": {
-                  "Value": "6D"
+                  "Value": "4D"
                 }
               }
             },
@@ -263,7 +277,7 @@
             "wordWrap": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             }
@@ -770,7 +784,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "146.8D"
+                  "Value": "158D"
                 }
               }
             }
@@ -784,7 +798,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "173.5D"
+                  "Value": "187D"
                 }
               }
             }
@@ -798,7 +812,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "173.5D"
+                  "Value": "187D"
                 }
               }
             }
@@ -812,7 +826,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "173.5D"
+                  "Value": "187D"
                 }
               }
             }
@@ -826,7 +840,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "173.5D"
+                  "Value": "187D"
                 }
               }
             }
@@ -840,7 +854,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "173.5D"
+                  "Value": "187D"
                 }
               }
             }
@@ -854,7 +868,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "173.5D"
+                  "Value": "187D"
                 }
               }
             }
@@ -1279,6 +1293,117 @@
                       "Value": "'#493500'"
                     }
                   }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E5E8EC'"
+                    }
+                  }
+                }
+              }
+            },
+            "width": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#163542'"
+                    }
+                  }
+                }
+              }
+            },
+            "position": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Outer'"
+                }
+              }
+            },
+            "preset": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Custom'"
+                }
+              }
+            },
+            "angle": {
+              "expr": {
+                "Literal": {
+                  "Value": "90D"
+                }
+              }
+            },
+            "shadowDistance": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
+                }
+              }
+            },
+            "shadowBlur": {
+              "expr": {
+                "Literal": {
+                  "Value": "7D"
+                }
+              }
+            },
+            "shadowSpread": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "87D"
                 }
               }
             }

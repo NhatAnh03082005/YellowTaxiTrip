@@ -1,11 +1,15 @@
 # Bàn giao Power BI 5 trang
 
+Bản hiện hành là [Full24 có dữ liệu sẵn](../reports/NYCYellowTaxi.zip). Giải nén toàn bộ và mở `NYCYellowTaxi.pbip` bằng Power BI Desktop. Bản Full24 dùng cùng phạm vi thiết kế gồm 5 trang chính và 3 trang drill-through, giao diện tiếng Anh và dữ liệu 24 tháng. [Hướng dẫn mở và cập nhật dữ liệu](../README.md)
+
+## Nghiệm thu lịch sử trên demo4
+
 Bản chỉnh sửa lấy từ `main` tại `332ab80`, nhánh `feature/powerbi-five-page-dashboard`. Báo cáo gồm 5 trang chính, 3 trang drill-through ẩn và 9 bookmark chuyển chế độ. Background, theme, TopoJSON Taxi Zones và phong cách vàng/xanh của nhóm được giữ. Tiêu đề biểu đồ/table dùng thuộc tính Title của visual, Segoe UI 12 pt, đậm, căn trái.
 
 ## Sản phẩm bàn giao
 
 - [PBIP nguồn](../project/NYCYellowTaxi/NYCYellowTaxi.pbip), gồm Report và SemanticModel cùng thư mục, sử dụng PostgreSQL.
-- [PBIX demo4](../reports/NYCYellowTaxi_5Pages_Demo4_CSVSnapshot.pbix), xuất bằng Power BI Desktop từ bản kiểm thử có dữ liệu DDS thật. File dài 14.883.471 byte, có DataModel và định nghĩa 8 trang. PBIX dùng dữ liệu đã nhập từ snapshot CSV.
+- Bản PBIX demo4 đã được xuất bằng Power BI Desktop từ bản kiểm thử có dữ liệu DDS thật. Bản này dùng dữ liệu nhập từ CSV và đã được thay thế bằng gói Full24.
 - [Mapping yêu cầu đề bài và dictionary measure](ASSIGNMENT_ACCEPTANCE.md), [hướng dẫn kết nối](../README.md).
 
 ## Publication và số liệu
@@ -63,7 +67,7 @@ Power BI Desktop lưu lại hai khóa drill gần nhất tại DT01 (132) và DT
 - [Kiểm tĩnh](../evidence/five_pages_demo4/static_validation.json), [xác minh snapshot](../evidence/five_pages_demo4/csv_snapshot_validation.json), [fixture năm đầy đủ](../evidence/five_pages_demo4/synthetic_complete24_result.json).
 - [Kiểm định PBIX package](../evidence/five_pages_demo4/pbix_package_validation.json), [đồng bộ report/source](../evidence/five_pages_demo4/csv_final_report_sync.json).
 
-## Các điểm cần hoàn tất trước báo cáo final
+## Hạn chế ghi nhận ở lần nghiệm thu demo4
 
 1. Đăng nhập PostgreSQL trong PBIP nguồn, refresh và đối soát publication trực tiếp. PBIX snapshot chạy với dữ liệu cache, nguồn CSV là đường dẫn máy kiểm thử. Khi nhóm trưởng chuẩn bị full24, cập nhật ba tham số trong PBIP, kiểm coverage đủ 24 tháng và đối chiếu lại số trước lúc xuất bản final.
 2. Chốt MR1 với người phụ trách học thuật nếu đề cần trung bình số học từng chuyến. Để tính đúng cần thêm tổng các tỷ lệ/vận tốc từng chuyến và số chuyến hợp lệ từ Fact. Task backend phải được giao riêng.

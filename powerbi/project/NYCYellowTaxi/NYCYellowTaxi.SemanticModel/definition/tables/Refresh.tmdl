@@ -11,4 +11,3 @@ table Refresh
 	partition Refresh = m
 		mode: import
 		source = #table(type table [UTC=datetime],{{DateTimeZone.RemoveZone(DateTimeZone.FixedUtcNow())}})
-

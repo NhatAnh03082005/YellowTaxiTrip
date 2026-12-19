@@ -1,8 +1,50 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "a01b0000000000000007",
+  "displayName": "Route Details",
   "displayOption": "FitToPage",
   "height": 900,
   "width": 1600,
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "Filter2ae84dd3b9765eeab9dea7ec",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Route"
+              }
+            },
+            "Property": "route_key"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough"
+      }
+    ]
+  },
+  "pageBinding": {
+    "name": "ec3af3abd07a5b2aaa4d",
+    "type": "Drillthrough",
+    "parameters": [
+      {
+        "name": "Param_Filter2ae84dd3b9765eeab9dea7ec",
+        "boundFilter": "Filter2ae84dd3b9765eeab9dea7ec",
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Route"
+              }
+            },
+            "Property": "route_key"
+          }
+        }
+      }
+    ],
+    "acceptsFilterContext": "None"
+  },
   "objects": {
     "background": [
       {
@@ -56,48 +98,5 @@
       }
     ]
   },
-  "name": "a01b0000000000000007",
-  "displayName": "Chi tiết tuyến",
-  "visibility": "HiddenInViewMode",
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "Filter2ae84dd3b9765eeab9dea7ec",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Route"
-              }
-            },
-            "Property": "route_key"
-          }
-        },
-        "type": "Categorical",
-        "howCreated": "Drillthrough"
-      }
-    ]
-  },
-  "pageBinding": {
-    "name": "ec3af3abd07a5b2aaa4d",
-    "type": "Drillthrough",
-    "referenceScope": "Default",
-    "acceptsFilterContext": "None",
-    "parameters": [
-      {
-        "name": "Param_Filter2ae84dd3b9765eeab9dea7ec",
-        "boundFilter": "Filter2ae84dd3b9765eeab9dea7ec",
-        "fieldExpr": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Route"
-              }
-            },
-            "Property": "route_key"
-          }
-        }
-      }
-    ]
-  }
+  "visibility": "HiddenInViewMode"
 }

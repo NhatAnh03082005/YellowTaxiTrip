@@ -3,7 +3,7 @@
   "items": [
     {
       "name": "1edc9f8c9e33586da309",
-      "displayName": "05 Phạm vi & đối soát",
+      "displayName": "05 Coverage & Audit",
       "children": [
         "3bd91b1368495f7dbc16",
         "a665975d3fb75b05b19b"
@@ -11,7 +11,7 @@
     },
     {
       "name": "8ce46d11b6855a9baac9",
-      "displayName": "03 Khu vực & tuyến",
+      "displayName": "03 Zones & Routes",
       "children": [
         "ddb92384b721520c8e2d",
         "d37b4a511b5d5b6eae8d"
@@ -19,7 +19,7 @@
     },
     {
       "name": "27d1c3faf2ac5e8082b4",
-      "displayName": "04 Hành khách & vận hành",
+      "displayName": "04 Riders & Operations",
       "children": [
         "0e5a6d208a0e5d0899e0",
         "09862e7e6d355f9286fc"
@@ -27,7 +27,7 @@
     },
     {
       "name": "e3c0aa47e95558a6b4e6",
-      "displayName": "02 Doanh thu & thời gian",
+      "displayName": "02 Revenue & Time",
       "children": [
         "0b659cb545e257e2b0a4",
         "66a94b49b27b55598ea8",

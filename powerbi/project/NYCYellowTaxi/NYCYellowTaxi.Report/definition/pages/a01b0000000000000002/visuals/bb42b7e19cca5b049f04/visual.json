@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "bb42b7e19cca5b049f04",
   "position": {
     "x": 914,
     "y": 616,
-    "z": 65,
-    "width": 646,
+    "z": 37000,
     "height": 254,
-    "tabOrder": 65
+    "width": 646,
+    "tabOrder": 35000
   },
   "visual": {
     "visualType": "tableEx",
@@ -28,7 +28,7 @@
               },
               "queryRef": "Calendar.Year",
               "nativeQueryRef": "Year",
-              "displayName": "Năm"
+              "displayName": "Year"
             },
             {
               "field": {
@@ -43,7 +43,7 @@
               },
               "queryRef": "KPI Measures.Full Year Comparison Status",
               "nativeQueryRef": "Full Year Comparison Status",
-              "displayName": "Phạm vi hai năm"
+              "displayName": "2-Yr. Coverage"
             },
             {
               "field": {
@@ -58,7 +58,7 @@
               },
               "queryRef": "KPI Measures.Full Year Revenue",
               "nativeQueryRef": "Full Year Revenue",
-              "displayName": "Doanh thu đủ năm"
+              "displayName": "Full-Yr. Rev."
             },
             {
               "field": {
@@ -73,7 +73,7 @@
               },
               "queryRef": "KPI Measures.Prior Full Year Revenue",
               "nativeQueryRef": "Prior Full Year Revenue",
-              "displayName": "DT năm trước"
+              "displayName": "Prior Yr. Rev."
             },
             {
               "field": {
@@ -88,7 +88,7 @@
               },
               "queryRef": "KPI Measures.Full Year Revenue Delta",
               "nativeQueryRef": "Full Year Revenue Delta",
-              "displayName": "ΔDoanh thu"
+              "displayName": "Revenue Change"
             },
             {
               "field": {
@@ -103,7 +103,7 @@
               },
               "queryRef": "KPI Measures.Full Year Revenue YoY %",
               "nativeQueryRef": "Full Year Revenue YoY %",
-              "displayName": "DT YoY %"
+              "displayName": "Rev. YoY %"
             },
             {
               "field": {
@@ -118,7 +118,7 @@
               },
               "queryRef": "KPI Measures.Full Year Trips",
               "nativeQueryRef": "Full Year Trips",
-              "displayName": "Chuyến đủ năm"
+              "displayName": "Full-Yr. Trips"
             },
             {
               "field": {
@@ -133,7 +133,7 @@
               },
               "queryRef": "KPI Measures.Prior Full Year Trips",
               "nativeQueryRef": "Prior Full Year Trips",
-              "displayName": "Chuyến năm trước"
+              "displayName": "Prior Yr. Trips"
             },
             {
               "field": {
@@ -148,7 +148,7 @@
               },
               "queryRef": "KPI Measures.Full Year Trips Delta",
               "nativeQueryRef": "Full Year Trips Delta",
-              "displayName": "ΔChuyến"
+              "displayName": "Trip Change"
             },
             {
               "field": {
@@ -163,7 +163,7 @@
               },
               "queryRef": "KPI Measures.Full Year Trips YoY %",
               "nativeQueryRef": "Full Year Trips YoY %",
-              "displayName": "Chuyến YoY %"
+              "displayName": "Trips YoY %"
             }
           ]
         }
@@ -181,7 +181,7 @@
             "autoSizeColumnWidth": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },
@@ -224,7 +224,21 @@
             "wordWrap": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
+                }
+              }
+            },
+            "columnAdjustment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'fitToContent'"
+                }
+              }
+            },
+            "defaultColumnWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "90D"
                 }
               }
             }
@@ -237,7 +251,7 @@
             "rowPadding": {
               "expr": {
                 "Literal": {
-                  "Value": "2D"
+                  "Value": "3D"
                 }
               }
             },
@@ -308,7 +322,7 @@
             "wordWrap": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             }
@@ -717,7 +731,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "80D"
+                  "Value": "86D"
                 }
               }
             }
@@ -731,7 +745,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "420D"
+                  "Value": "200D"
                 }
               }
             }
@@ -745,7 +759,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "155D"
+                  "Value": "145D"
                 }
               }
             }
@@ -759,7 +773,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "155D"
+                  "Value": "145D"
                 }
               }
             }
@@ -773,7 +787,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "155D"
+                  "Value": "151D"
                 }
               }
             }
@@ -787,7 +801,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "155D"
+                  "Value": "112D"
                 }
               }
             }
@@ -801,7 +815,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "155D"
+                  "Value": "128D"
                 }
               }
             }
@@ -815,7 +829,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "155D"
+                  "Value": "128D"
                 }
               }
             }
@@ -829,7 +843,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "155D"
+                  "Value": "122D"
                 }
               }
             }
@@ -843,7 +857,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "155D"
+                  "Value": "116D"
                 }
               }
             }
@@ -860,6 +874,13 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
                 }
               }
             }
@@ -881,7 +902,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Đủ năm (12/12 tháng) · trạng thái; cuộn ngang'"
+                  "Value": "'Full-Year Comparison · 12-Month Coverage'"
                 }
               }
             },
@@ -970,9 +991,264 @@
             }
           }
         }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E5E8EC'"
+                    }
+                  }
+                }
+              }
+            },
+            "width": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#163542'"
+                    }
+                  }
+                }
+              }
+            },
+            "position": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Outer'"
+                }
+              }
+            },
+            "preset": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Custom'"
+                }
+              }
+            },
+            "angle": {
+              "expr": {
+                "Literal": {
+                  "Value": "90D"
+                }
+              }
+            },
+            "shadowDistance": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
+                }
+              }
+            },
+            "shadowBlur": {
+              "expr": {
+                "Literal": {
+                  "Value": "7D"
+                }
+              }
+            },
+            "shadowSpread": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "87D"
+                }
+              }
+            }
+          }
+        }
       ]
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "0d0721052500750dc978",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Calendar"
+              }
+            },
+            "Property": "Year"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "a60a121d36abb50ab4a9",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "KPI Measures"
+              }
+            },
+            "Property": "Full Year Comparison Status"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "2266e5f5b89033bd8417",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "KPI Measures"
+              }
+            },
+            "Property": "Full Year Revenue"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "79bf8cc525b37e290e04",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "KPI Measures"
+              }
+            },
+            "Property": "Prior Full Year Revenue"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "8b3b378a42ec09cd05c4",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "KPI Measures"
+              }
+            },
+            "Property": "Full Year Revenue Delta"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "aa34e5d0a22a863d007c",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "KPI Measures"
+              }
+            },
+            "Property": "Full Year Revenue YoY %"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "1d9314b3024b04cc3b1e",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "KPI Measures"
+              }
+            },
+            "Property": "Full Year Trips"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "46cc769033999e1a9120",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "KPI Measures"
+              }
+            },
+            "Property": "Prior Full Year Trips"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "a163bddbde0417760a00",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "KPI Measures"
+              }
+            },
+            "Property": "Full Year Trips Delta"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "5fb49437b240eca46a77",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "KPI Measures"
+              }
+            },
+            "Property": "Full Year Trips YoY %"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
   },
   "isHidden": true
 }

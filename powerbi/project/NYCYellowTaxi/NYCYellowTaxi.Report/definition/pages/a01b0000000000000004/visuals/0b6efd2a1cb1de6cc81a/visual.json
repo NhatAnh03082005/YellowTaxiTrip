@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "0b6efd2a1cb1de6cc81a",
   "position": {
     "x": 250,
     "y": 530,
-    "width": 1308,
+    "z": 3000,
     "height": 340,
-    "z": 30,
-    "tabOrder": 23
+    "width": 1308,
+    "tabOrder": 22000
   },
   "visual": {
     "visualType": "tableEx",
@@ -73,7 +73,7 @@
               },
               "queryRef": "KPI Measures.Tip Eligible Trips",
               "nativeQueryRef": "Tip Eligible Trips",
-              "displayName": "Tip-eligible trips"
+              "displayName": "Tip-Eligible"
             },
             {
               "field": {
@@ -88,7 +88,7 @@
               },
               "queryRef": "KPI Measures.Speed Eligible Trips",
               "nativeQueryRef": "Speed Eligible Trips",
-              "displayName": "Speed-eligible trips"
+              "displayName": "Speed-Eligible"
             },
             {
               "field": {
@@ -108,7 +108,7 @@
               },
               "queryRef": "Sum(olap_monthly_zone_kpi.eligible_fare_amount)",
               "nativeQueryRef": "Eligible fare (USD)",
-              "displayName": "Eligible fare (USD)",
+              "displayName": "Elig. Fare (USD)",
               "format": "$#,0.00"
             },
             {
@@ -129,7 +129,7 @@
               },
               "queryRef": "Sum(olap_monthly_zone_kpi.speed_duration_seconds)",
               "nativeQueryRef": "Eligible speed seconds",
-              "displayName": "Eligible speed seconds",
+              "displayName": "Elig. Time (s)",
               "format": "#,0"
             }
           ]
@@ -148,7 +148,7 @@
             "autoSizeColumnWidth": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },
@@ -191,7 +191,21 @@
             "wordWrap": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
+                }
+              }
+            },
+            "columnAdjustment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'fitToContent'"
+                }
+              }
+            },
+            "defaultColumnWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "90D"
                 }
               }
             }
@@ -204,7 +218,7 @@
             "rowPadding": {
               "expr": {
                 "Literal": {
-                  "Value": "6D"
+                  "Value": "4D"
                 }
               }
             },
@@ -275,7 +289,7 @@
             "wordWrap": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             }
@@ -612,7 +626,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "230D"
+                  "Value": "210D"
                 }
               }
             }
@@ -626,7 +640,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "155D"
+                  "Value": "148D"
                 }
               }
             }
@@ -640,7 +654,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "145D"
+                  "Value": "142D"
                 }
               }
             }
@@ -654,7 +668,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "155D"
+                  "Value": "171D"
                 }
               }
             }
@@ -668,7 +682,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "155D"
+                  "Value": "175D"
                 }
               }
             }
@@ -682,7 +696,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "180D"
+                  "Value": "210D"
                 }
               }
             }
@@ -696,7 +710,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "195D"
+                  "Value": "220D"
                 }
               }
             }
@@ -1126,6 +1140,117 @@
             }
           }
         }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E5E8EC'"
+                    }
+                  }
+                }
+              }
+            },
+            "width": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#163542'"
+                    }
+                  }
+                }
+              }
+            },
+            "position": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Outer'"
+                }
+              }
+            },
+            "preset": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Custom'"
+                }
+              }
+            },
+            "angle": {
+              "expr": {
+                "Literal": {
+                  "Value": "90D"
+                }
+              }
+            },
+            "shadowDistance": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
+                }
+              }
+            },
+            "shadowBlur": {
+              "expr": {
+                "Literal": {
+                  "Value": "7D"
+                }
+              }
+            },
+            "shadowSpread": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "87D"
+                }
+              }
+            }
+          }
+        }
       ]
     },
     "drillFilterOtherVisuals": true
@@ -1133,7 +1258,7 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "74e922bf9e5e015c6284",
+        "name": "44b54850b401e3052946",
         "field": {
           "Column": {
             "Expression": {
@@ -1147,7 +1272,7 @@
         "type": "Categorical"
       },
       {
-        "name": "ef95ad7e5ef3859404c6",
+        "name": "a6df490e98c4d069a831",
         "field": {
           "Measure": {
             "Expression": {
@@ -1161,7 +1286,7 @@
         "type": "Advanced"
       },
       {
-        "name": "d8351d91e44c13cf8ad6",
+        "name": "e83545a59a027951aa7e",
         "field": {
           "Measure": {
             "Expression": {
@@ -1175,7 +1300,7 @@
         "type": "Advanced"
       },
       {
-        "name": "ec7e0f68c4883b81acb3",
+        "name": "74bcf337781820240555",
         "field": {
           "Measure": {
             "Expression": {
@@ -1189,7 +1314,7 @@
         "type": "Advanced"
       },
       {
-        "name": "cf982da33e1ca4e82997",
+        "name": "6a43c65507e3578c1d38",
         "field": {
           "Measure": {
             "Expression": {
@@ -1201,8 +1326,45 @@
           }
         },
         "type": "Advanced"
+      },
+      {
+        "name": "df894f80270c7b57d733",
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "olap_monthly_zone_kpi"
+                  }
+                },
+                "Property": "eligible_fare_amount"
+              }
+            },
+            "Function": 0
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "d8dec370b7e802edd69a",
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "olap_monthly_zone_kpi"
+                  }
+                },
+                "Property": "speed_duration_seconds"
+              }
+            },
+            "Function": 0
+          }
+        },
+        "type": "Advanced"
       }
     ]
-  },
-  "isHidden": true
+  }
 }

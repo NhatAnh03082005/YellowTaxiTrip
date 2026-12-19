@@ -39,4 +39,3 @@ table Publication
 				        in if Value.Is(Metadata, type record) then Record.FieldOrDefault(Metadata, "data_kind") else null, type nullable text),
 				    Result = Table.SelectColumns(WithKind,{"scope","snapshot_schema","published_at","data_kind"})
 				in Result
-

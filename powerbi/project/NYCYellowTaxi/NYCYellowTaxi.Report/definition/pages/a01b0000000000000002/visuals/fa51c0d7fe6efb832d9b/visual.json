@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "fa51c0d7fe6efb832d9b",
   "position": {
     "x": 692,
     "y": 430,
-    "z": 62,
-    "width": 424,
+    "z": 34000,
     "height": 174,
-    "tabOrder": 62
+    "width": 424,
+    "tabOrder": 32000
   },
   "visual": {
     "visualType": "clusteredColumnChart",
@@ -28,7 +28,8 @@
               },
               "queryRef": "dim_rate_code.rate_code_name",
               "nativeQueryRef": "rate_code_name",
-              "displayName": "Biểu phí"
+              "active": true,
+              "displayName": "Rate Code"
             }
           ]
         },
@@ -47,7 +48,7 @@
               },
               "queryRef": "KPI Measures.Rate Mix Effect per Trip",
               "nativeQueryRef": "Rate Mix Effect per Trip",
-              "displayName": "Mix (USD/chuyến)"
+              "displayName": "Mix (USD/Trip)"
             },
             {
               "field": {
@@ -62,7 +63,7 @@
               },
               "queryRef": "KPI Measures.Within Rate Effect per Trip",
               "nativeQueryRef": "Within Rate Effect per Trip",
-              "displayName": "Trong biểu phí (USD/chuyến)"
+              "displayName": "Within Rate (USD/Trip)"
             }
           ]
         }
@@ -82,7 +83,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'ΔRPT: mix và trong biểu phí (USD/chuyến)'"
+                  "Value": "'RPT Change by Mix and Within-Rate (USD/Trip)'"
                 }
               }
             },
@@ -205,7 +206,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Monthly Zone theo hai kỳ A/B; không cộng USD/chuyến với waterfall USD. Điều kiện MR3 và ngưỡng 2% hiển thị phía trên. Xem DT03 để đối chiếu shares và residual.'"
+                  "Value": "'Monthly Zone compares periods A and B in USD per trip. The waterfall uses USD. See the MR3 2% threshold above and Period Details for shares and the residual.'"
                 }
               }
             },
@@ -218,10 +219,120 @@
             }
           }
         }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E5E8EC'"
+                    }
+                  }
+                }
+              }
+            },
+            "width": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#163542'"
+                    }
+                  }
+                }
+              }
+            },
+            "position": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Outer'"
+                }
+              }
+            },
+            "preset": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Custom'"
+                }
+              }
+            },
+            "angle": {
+              "expr": {
+                "Literal": {
+                  "Value": "90D"
+                }
+              }
+            },
+            "shadowDistance": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
+                }
+              }
+            },
+            "shadowBlur": {
+              "expr": {
+                "Literal": {
+                  "Value": "7D"
+                }
+              }
+            },
+            "shadowSpread": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "87D"
+                }
+              }
+            }
+          }
+        }
       ]
     },
-    "drillFilterOtherVisuals": true,
-    "objects": {}
+    "drillFilterOtherVisuals": true
   },
   "isHidden": true
 }

@@ -51,4 +51,3 @@ table Route
 				    K = Table.AddColumn(Label,"route_key",each ([pickup_zone_key]+10)*10000+[dropoff_zone_key]+10,Int64.Type),
 				    Result = Table.SelectColumns(K,{"route_key","pickup_zone_key","dropoff_zone_key","Route"})
 				in Result
-
