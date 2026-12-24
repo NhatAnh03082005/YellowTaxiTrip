@@ -10,3 +10,4 @@ table 'Top N'
 	partition 'Top N' = calculated
 		mode: import
 		source = SELECTCOLUMNS(GENERATESERIES(1,50,1),"N",[Value])
+

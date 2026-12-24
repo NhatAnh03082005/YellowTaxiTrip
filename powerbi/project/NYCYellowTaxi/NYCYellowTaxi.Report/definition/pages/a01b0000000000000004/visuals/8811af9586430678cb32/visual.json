@@ -83,7 +83,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Time-weighted speed (mph)'"
+                  "Value": "'Avg. speed per trip (mph)'"
                 }
               }
             },

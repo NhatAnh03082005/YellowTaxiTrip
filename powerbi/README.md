@@ -2,13 +2,10 @@
 
 ## Mở bản Full24 đã có dữ liệu
 
-1. Tải [NYCYellowTaxi.zip](reports/NYCYellowTaxi.zip) từ GitHub và giải nén toàn bộ vào một thư mục trên máy.
-2. Mở **NYCYellowTaxi.pbip** trong thư mục vừa giải nén bằng Power BI Desktop. Giữ hai thư mục Report và SemanticModel cạnh file PBIP.
-3. Xem số liệu ngay tại **Overview** hoặc kiểm tra scope `full24` trong **Coverage & Audit**. Gói chứa dữ liệu tổng hợp đã nạp cho 24 tháng từ `2024-01` đến `2025-12`. Bạn có thể xem và lọc dữ liệu ngay sau khi mở.
+1. Tải [NYCYellowTaxi.pbix](reports/NYCYellowTaxi.pbix) từ GitHub và mở bằng Power BI Desktop.
+2. Xem số liệu tại **Overview** hoặc kiểm tra scope `full24` trong **Coverage & Audit**. Tệp lưu dữ liệu tổng hợp cho 24 tháng từ `2024-01` đến `2025-12` để xem và lọc ngay sau khi mở.
 
-File `cache.abf` nằm trong thư mục `.pbi` của SemanticModel trong gói ZIP. Giữ file này khi giải nén để Power BI Desktop đọc dữ liệu đã lưu.
-
-Nguồn chỉnh sửa của cùng báo cáo nằm tại [NYCYellowTaxi.pbip](project/NYCYellowTaxi/NYCYellowTaxi.pbip). Gói ZIP dùng để chia sẻ bản đã nạp dữ liệu. [Mapping yêu cầu đồ án](docs/ASSIGNMENT_ACCEPTANCE.md) và [biên bản nghiệm thu](docs/FINAL_HANDOVER.md) ghi phạm vi kiểm chứng. [SQL phân tích](../olap/queries/analysis.sql) là nguồn đối chiếu nghiệp vụ.
+Nguồn chỉnh sửa của cùng báo cáo nằm tại [NYCYellowTaxi.pbip](project/NYCYellowTaxi/NYCYellowTaxi.pbip). [Mapping yêu cầu đồ án](docs/ASSIGNMENT_ACCEPTANCE.md) và [biên bản nghiệm thu](docs/FINAL_HANDOVER.md) ghi phạm vi kiểm chứng. [SQL phân tích](../olap/queries/analysis.sql) là nguồn đối chiếu nghiệp vụ.
 
 ## Cấu trúc báo cáo
 
@@ -28,4 +25,4 @@ Chỉ cần bước này khi muốn cập nhật dữ liệu đã lưu. Trong Po
 
 Truy vấn `SELECT snapshot_schema, published_at, manifest FROM olap.reporting_publication WHERE scope = 'full24';` để lấy schema. Nhập thông tin đăng nhập PostgreSQL trong Power BI Desktop rồi chạy **Refresh**. Kiểm tra phạm vi và số liệu tại **Coverage & Audit**. [Quy trình OLAP](../docs/olap_dashboard_design/RUN_OLAP_REPORTING.md)
 
-MR1 sử dụng tỷ lệ boa theo tổng fare hợp lệ và vận tốc theo tổng cự ly và thời gian. Trung bình số học theo từng chuyến cần thống kê ở cấp Fact.
+MR1 tính trung bình số học theo chuyến đủ điều kiện. Khi làm mới từ một publication mới, chạy [SQL chuẩn bị thành phần MR1](../olap/queries/install_mr1_trip_components.sql) trên database có publication trước khi refresh Power BI.

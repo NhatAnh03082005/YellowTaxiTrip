@@ -18,3 +18,4 @@ table 'Revenue Driver'
 	partition 'Revenue Driver' = calculated
 		mode: import
 		source = DATATABLE("Driver", STRING, "Sort", INTEGER, {{"Volume", 1}, {"Revenue per trip", 2}})
+

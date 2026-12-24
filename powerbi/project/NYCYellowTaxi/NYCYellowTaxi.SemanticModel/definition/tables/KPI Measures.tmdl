@@ -65,11 +65,13 @@ table 'KPI Measures'
 		formatString: $#,0.00;($#,0.00);$0.00
 		lineageTag: 8f3c06f8-59a4-46fb-9208-1008f4fc6de4
 
-	measure 'Recorded Credit-card Tip Rate' = DIVIDE(SUM(olap_monthly_zone_kpi[recorded_tip_amount]),SUM(olap_monthly_zone_kpi[eligible_fare_amount]))
+	/// Arithmetic mean of the recorded tip-to-fare ratios on eligible credit-card trips.
+	measure 'Recorded Credit-card Tip Rate' = DIVIDE(SUM(olap_monthly_zone_kpi[trip_tip_rate_sum]),SUM(olap_monthly_zone_kpi[trip_tip_rate_count]))
 		formatString: 0.0%
 		lineageTag: dc752d0c-c29b-4ea7-957e-1c7299ffd796
 
-	measure 'Speed mph' = DIVIDE(3600*SUM(olap_monthly_zone_kpi[speed_distance_miles]),SUM(olap_monthly_zone_kpi[speed_duration_seconds]))
+	/// Arithmetic mean of eligible trip speeds in miles per hour.
+	measure 'Speed mph' = DIVIDE(SUM(olap_monthly_zone_kpi[trip_speed_mph_sum]),SUM(olap_monthly_zone_kpi[trip_speed_count]))
 		formatString: 0.00
 		lineageTag: 28d7eb87-4d00-42e4-b7d5-18c9ca3f1853
 
@@ -748,3 +750,4 @@ table 'KPI Measures'
 	partition 'KPI Measures' = calculated
 		mode: import
 		source = {1}
+

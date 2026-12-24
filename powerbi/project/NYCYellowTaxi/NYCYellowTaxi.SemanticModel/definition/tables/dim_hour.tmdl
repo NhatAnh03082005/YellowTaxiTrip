@@ -29,3 +29,4 @@ table dim_hour
 				    Data = Source{[Schema=ReportingSchema,Item="dim_hour"]}[Data],
 				    SortedBands = Table.AddColumn(Data, "time_band_sort", (current) => List.Min(Table.SelectRows(Data, each [time_band] = current[time_band])[hour_of_day]), Int64.Type)
 				in SortedBands
+

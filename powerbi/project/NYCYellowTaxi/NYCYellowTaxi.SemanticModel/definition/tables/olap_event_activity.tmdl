@@ -38,3 +38,4 @@ table olap_event_activity
 				    Source = PostgreSQL.Database(Server, Database, [CreateNavigationProperties=false]),
 				    Data = Source{[Schema=ReportingSchema,Item="olap_event_activity"]}[Data]
 				in Data
+

@@ -86,7 +86,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Recorded card tip / eligible fare by rate'"
+                  "Value": "'Avg. card tip rate by rate code'"
                 }
               }
             },

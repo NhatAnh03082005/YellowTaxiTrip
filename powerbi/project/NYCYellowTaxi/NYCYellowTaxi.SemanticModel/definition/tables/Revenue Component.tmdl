@@ -18,3 +18,4 @@ table 'Revenue Component'
 	partition 'Revenue Component' = calculated
 		mode: import
 		source = DATATABLE("Component", STRING, "Sort", INTEGER, {{"Fare", 1}, {"Tip", 2}, {"Tolls", 3}, {"Extra", 4}, {"MTA Tax", 5}, {"Improvement Surcharge", 6}, {"Congestion Surcharge", 7}, {"Airport Fee", 8}, {"CBD Congestion Fee", 9}})
+

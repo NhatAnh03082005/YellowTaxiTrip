@@ -1,6 +1,6 @@
 # Bàn giao Power BI 5 trang
 
-Bản hiện hành là [Full24 có dữ liệu sẵn](../reports/NYCYellowTaxi.zip). Giải nén toàn bộ và mở `NYCYellowTaxi.pbip` bằng Power BI Desktop. Bản Full24 dùng cùng phạm vi thiết kế gồm 5 trang chính và 3 trang drill-through, giao diện tiếng Anh và dữ liệu 24 tháng. [Hướng dẫn mở và cập nhật dữ liệu](../README.md)
+Bản hiện hành là [NYCYellowTaxi.pbix](../reports/NYCYellowTaxi.pbix). Mở trực tiếp bằng Power BI Desktop để xem 5 trang chính và 3 trang drill-through với giao diện tiếng Anh và dữ liệu Full24. [Hướng dẫn mở và cập nhật dữ liệu](../README.md)
 
 ## Nghiệm thu lịch sử trên demo4
 

@@ -277,10 +277,50 @@ table olap_monthly_zone_kpi
 		summarizeBy: none
 		sourceColumn: warning_trip_count
 
+	column trip_tip_rate_sum
+		dataType: double
+		isHidden
+		lineageTag: c1e826bc-e18f-4635-a7c8-994c15d52592
+		summarizeBy: none
+		sourceColumn: trip_tip_rate_sum
+
+	column trip_tip_rate_count
+		dataType: int64
+		isHidden
+		lineageTag: fbfb1e34-2526-4d01-9c4b-ed35fef207c8
+		summarizeBy: none
+		sourceColumn: trip_tip_rate_count
+
+	column trip_speed_mph_sum
+		dataType: double
+		isHidden
+		lineageTag: 32639ab9-9a0b-42e2-afa3-2f9536664ca8
+		summarizeBy: none
+		sourceColumn: trip_speed_mph_sum
+
+	column trip_speed_count
+		dataType: int64
+		isHidden
+		lineageTag: b50786d3-ce80-410e-8424-f38267373eda
+		summarizeBy: none
+		sourceColumn: trip_speed_count
+
 	partition olap_monthly_zone_kpi = m
 		mode: import
 		source =
 				let
 				    Source = PostgreSQL.Database(Server, Database, [CreateNavigationProperties=false]),
-				    Data = Source{[Schema=ReportingSchema,Item="olap_monthly_zone_kpi"]}[Data]
-				in Data
+				    Data = Source{[Schema=ReportingSchema,Item="olap_monthly_zone_kpi"]}[Data],
+				    Keys = {"pickup_month_key", "pickup_zone_key", "vendor_key", "payment_type_key", "rate_code_key"},
+				    Fields = {"trip_tip_rate_sum", "trip_tip_rate_count", "trip_speed_mph_sum", "trip_speed_count"},
+				    Companion = Table.SelectRows(Source, each [Schema] = "olap" and [Item] = "v_mr1_trip_components"),
+				    MR1 = if Table.IsEmpty(Companion) then
+				        List.Accumulate(Fields, Data, (state, field) => Table.AddColumn(state, field, each null))
+				    else
+				        let
+				            Components = Table.SelectRows(Companion{0}[Data], each [snapshot_schema] = ReportingSchema),
+				            Joined = Table.NestedJoin(Data, Keys, Components, Keys, "MR1", JoinKind.LeftOuter)
+				        in Table.ExpandTableColumn(Joined, "MR1", Fields),
+				    Typed = Table.TransformColumnTypes(MR1, {{"trip_tip_rate_sum", type number}, {"trip_tip_rate_count", Int64.Type}, {"trip_speed_mph_sum", type number}, {"trip_speed_count", Int64.Type}})
+				in Typed
+

@@ -12,3 +12,4 @@ expression ReportingSchema = "olap_run_20261212t133401_e9ecf64338" meta [IsParam
 	lineageTag: a73d52a8-ff84-404c-9b68-b61a7443676b
 
 	annotation PBI_ResultType = Text
+

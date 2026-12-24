@@ -104,7 +104,23 @@ LIMIT greatest(0, :'top_n'::integer);
 SELECT sum(total_revenue) AS revenue_usd, sum(revenue_eligible_trip_count) AS eligible_trips
 FROM olap_daily_kpi;
 
-\echo 'Advanced 1 | Recorded card-tip rate and time-weighted speed by fare type'
+SELECT to_regclass('olap.v_mr1_trip_components') IS NOT NULL AS mr1_companion_installed \gset
+\if :mr1_companion_installed
+\echo 'Advanced 1 | Arithmetic average of eligible trip tip rates and speeds by fare type'
+SELECT r.rate_code_name, sum(k.trip_count) AS trips,
+       sum(m.trip_tip_rate_sum) / nullif(sum(m.trip_tip_rate_count), 0) AS average_trip_tip_rate,
+       sum(m.trip_tip_rate_count) AS tip_eligible_trips,
+       sum(m.trip_speed_mph_sum) / nullif(sum(m.trip_speed_count), 0) AS average_trip_speed_mph,
+       sum(m.trip_speed_count) AS speed_eligible_trips
+FROM olap_monthly_zone_kpi k
+JOIN dim_rate_code r ON r.rate_code_key = k.rate_code_key
+LEFT JOIN (SELECT * FROM olap.v_mr1_trip_components WHERE snapshot_schema = :'snapshot') m
+  ON (m.pickup_month_key, m.pickup_zone_key, m.vendor_key, m.payment_type_key, m.rate_code_key)
+   = (k.pickup_month_key, k.pickup_zone_key, k.vendor_key, k.payment_type_key, k.rate_code_key)
+GROUP BY r.rate_code_name
+ORDER BY r.rate_code_name;
+\else
+\echo 'Advanced 1 | Weighted metrics for a deployment without MR1 trip components'
 SELECT r.rate_code_name, sum(k.trip_count) AS trips,
        sum(k.recorded_tip_amount) / nullif(sum(k.eligible_fare_amount), 0) AS recorded_tip_rate,
        sum(k.tip_eligible_trip_count) AS tip_eligible_trips,
@@ -114,6 +130,7 @@ FROM olap_monthly_zone_kpi k
 JOIN dim_rate_code r ON r.rate_code_key = k.rate_code_key
 GROUP BY r.rate_code_name
 ORDER BY r.rate_code_name;
+\endif
 
 \echo 'Advanced 2 | May versus June, volume and revenue-per-trip effects'
 WITH monthly AS (

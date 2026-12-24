@@ -86,7 +86,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Time-weighted speed by rate (mph)'"
+                  "Value": "'Avg. trip speed by rate code (mph)'"
                 }
               }
             },

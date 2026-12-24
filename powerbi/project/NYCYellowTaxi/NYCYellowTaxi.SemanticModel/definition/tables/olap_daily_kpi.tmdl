@@ -44,3 +44,4 @@ table olap_daily_kpi
 				    Source = PostgreSQL.Database(Server, Database, [CreateNavigationProperties=false]),
 				    Data = Source{[Schema=ReportingSchema,Item="olap_daily_kpi"]}[Data]
 				in Data
+
