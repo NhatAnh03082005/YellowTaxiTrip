@@ -23,11 +23,11 @@
                       "Entity": "KPI Measures"
                     }
                   },
-                  "Property": "Hourly Revenue"
+                  "Property": "Hourly Revenue Card Label"
                 }
               },
-              "queryRef": "KPI Measures.Hourly Revenue",
-              "nativeQueryRef": "Hourly Revenue",
+              "queryRef": "KPI Measures.Hourly Revenue Card Label",
+              "nativeQueryRef": "Hourly Revenue Card Label",
               "displayName": "Revenue (USD)"
             }
           ]

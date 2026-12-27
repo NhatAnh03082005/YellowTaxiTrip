@@ -69,8 +69,15 @@ BEGIN
     END LOOP;
 END $validate$;
 
-CREATE OR REPLACE VIEW olap.v_mr1_trip_components AS
+CREATE OR REPLACE VIEW olap.v_mr1_trip_components WITH (security_barrier = true) AS
 SELECT snapshot_schema, pickup_month_key, pickup_zone_key, vendor_key, payment_type_key, rate_code_key,
        trip_tip_rate_sum, trip_tip_rate_count, trip_speed_mph_sum, trip_speed_count
-FROM olap.mr1_trip_components;
+FROM olap.mr1_trip_components
+WHERE has_schema_privilege(current_user, to_regnamespace(snapshot_schema), 'USAGE');
+
+-- Use the same existing reader as --reader-role when installing after publish.
+\if :{?reader_role}
+GRANT USAGE ON SCHEMA olap TO :"reader_role";
+GRANT SELECT ON olap.v_mr1_trip_components TO :"reader_role";
+\endif
 COMMIT;

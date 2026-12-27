@@ -1,4 +1,5 @@
--- Read-only acceptance queries. Change search_path to one accepted publication.
+-- Historical demo queries, with weighted MR1 metrics and a demo snapshot.
+-- For Full24 acceptance use ../../olap/queries/analysis.sql with -v snapshot=...
 BEGIN READ ONLY;
 SET LOCAL search_path TO olap_run_20261207t055711_1328c03e80, public;
 -- B1/B8: pickup population, never full-file count or pickup+dropoff sum.

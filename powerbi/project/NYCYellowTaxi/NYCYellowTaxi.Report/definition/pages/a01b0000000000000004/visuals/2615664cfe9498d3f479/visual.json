@@ -209,7 +209,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Recorded tip rate = SUM(recorded_tip_amount) / SUM(eligible_fare_amount), for eligible card-paid trips. Speed = 3600 × SUM(speed_distance_miles) / SUM(speed_duration_seconds), mph. These are ratios of sums, not arithmetic means of trip-level rates; cash tips are not observed. Undefined denominators remain blank.'"
+                  "Value": "'For each eligible card-paid trip, divide the recorded tip by the fare and average those trip ratios. For speed, divide each eligible trip distance in miles by its duration in hours and average those trip speeds. Each KPI uses its own eligible-trip count. Cash tips are unobserved. A KPI is blank if no trip qualifies.'"
                 }
               }
             },

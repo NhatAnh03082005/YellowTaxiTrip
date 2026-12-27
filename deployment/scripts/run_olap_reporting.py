@@ -313,6 +313,10 @@ def publish(cursor, snapshot, reader_role):
             sql.Identifier(reader_role)))
         cursor.execute(sql.SQL('GRANT SELECT ON ALL TABLES IN SCHEMA {} TO {}').format(
             sql.Identifier(snapshot['snapshot_schema']), sql.Identifier(reader_role)))
+        cursor.execute("SELECT to_regclass('olap.v_mr1_trip_components') IS NOT NULL")
+        if cursor.fetchone()[0]:
+            cursor.execute(sql.SQL('GRANT SELECT ON olap.v_mr1_trip_components TO {}').format(
+                sql.Identifier(reader_role)))
     cursor.execute("""
         INSERT INTO olap.reporting_publication (scope, snapshot_schema, manifest)
         VALUES (%s, %s, %s) ON CONFLICT (scope) DO UPDATE SET

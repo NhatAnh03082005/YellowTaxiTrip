@@ -15,6 +15,7 @@ class ReconciliationFixtureSQL(unittest.TestCase):
             config=lambda **kwargs: '',
             source=lambda schema, table: 'pg_temp.' + table,
             ref=lambda name: 'pg_temp.' + name,
+            var={'dbt_minimal_mode': False}.get,
         )
         model = env.from_string(model_path.read_text(encoding='utf-8')).render()
         sql = r"""

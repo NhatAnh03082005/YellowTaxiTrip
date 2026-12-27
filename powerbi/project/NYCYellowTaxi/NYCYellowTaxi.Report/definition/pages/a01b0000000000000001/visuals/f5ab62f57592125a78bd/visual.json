@@ -23,11 +23,11 @@
                       "Entity": "KPI Measures"
                     }
                   },
-                  "Property": "Trips"
+                  "Property": "Trips Card Label"
                 }
               },
-              "queryRef": "KPI Measures.Trips",
-              "nativeQueryRef": "Trips",
+              "queryRef": "KPI Measures.Trips Card Label",
+              "nativeQueryRef": "Trips Card Label",
               "displayName": "Trips"
             }
           ]

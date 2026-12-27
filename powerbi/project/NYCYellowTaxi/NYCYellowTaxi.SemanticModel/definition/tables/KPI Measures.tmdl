@@ -1,6 +1,21 @@
 table 'KPI Measures'
 	lineageTag: 9ba814da-b0a8-4812-b833-a033f5577f39
 
+	measure 'Gross Accepted Revenue Card Label' = IF(NOT ISBLANK([Gross Accepted Revenue]), SUBSTITUTE(FORMAT([Gross Accepted Revenue], "$#,0.00;($#,0.00);$0.00", "en-US"), ",", UNICHAR(8239)))
+		isHidden
+
+	measure 'Hourly Revenue Card Label' = IF(NOT ISBLANK([Hourly Revenue]), SUBSTITUTE(FORMAT([Hourly Revenue], "$#,0.00;($#,0.00);$0.00", "en-US"), ",", UNICHAR(8239)))
+		isHidden
+
+	measure 'Trips Card Label' = IF(NOT ISBLANK([Trips]), FORMAT([Trips], "#,0", "en-US"))
+		isHidden
+
+	measure 'Hourly Trips Card Label' = IF(NOT ISBLANK([Hourly Trips]), FORMAT([Hourly Trips], "#,0", "en-US"))
+		isHidden
+
+	measure 'Passengers Card Label' = IF(NOT ISBLANK([Passengers]), FORMAT([Passengers], "#,0", "en-US"))
+		isHidden
+
 	measure Trips = SUM(olap_daily_kpi[trip_count])
 		formatString: #,0
 		lineageTag: 9f9f37ab-f7ba-4156-8121-dfdb45ca1a4f

@@ -25,4 +25,4 @@ Chỉ cần bước này khi muốn cập nhật dữ liệu đã lưu. Trong Po
 
 Truy vấn `SELECT snapshot_schema, published_at, manifest FROM olap.reporting_publication WHERE scope = 'full24';` để lấy schema. Nhập thông tin đăng nhập PostgreSQL trong Power BI Desktop rồi chạy **Refresh**. Kiểm tra phạm vi và số liệu tại **Coverage & Audit**. [Quy trình OLAP](../docs/olap_dashboard_design/RUN_OLAP_REPORTING.md)
 
-MR1 tính trung bình số học theo chuyến đủ điều kiện. Khi làm mới từ một publication mới, chạy [SQL chuẩn bị thành phần MR1](../olap/queries/install_mr1_trip_components.sql) trên database có publication trước khi refresh Power BI.
+MR1 tính trung bình số học theo chuyến đủ điều kiện. Khi làm mới từ một publication mới, chạy [SQL chuẩn bị thành phần MR1](../olap/queries/install_mr1_trip_components.sql) trên database có publication trước khi refresh Power BI. Nếu báo cáo dùng tài khoản đọc riêng, truyền `-v reader_role=<role>` cho `psql`, dùng role được cấp khi công bố snapshot qua `--reader-role`. Đăng nhập bằng tài khoản refresh và xác nhận `SELECT count(*) FROM olap.v_mr1_trip_components WHERE snapshot_schema = '<ReportingSchema>';` trả số lớn hơn 0 trước khi refresh.

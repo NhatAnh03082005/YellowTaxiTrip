@@ -23,11 +23,11 @@
                       "Entity": "KPI Measures"
                     }
                   },
-                  "Property": "Gross Accepted Revenue"
+                  "Property": "Gross Accepted Revenue Card Label"
                 }
               },
-              "queryRef": "KPI Measures.Gross Accepted Revenue",
-              "nativeQueryRef": "Gross Accepted Revenue",
+              "queryRef": "KPI Measures.Gross Accepted Revenue Card Label",
+              "nativeQueryRef": "Gross Accepted Revenue Card Label",
               "displayName": "Revenue (USD)"
             }
           ]

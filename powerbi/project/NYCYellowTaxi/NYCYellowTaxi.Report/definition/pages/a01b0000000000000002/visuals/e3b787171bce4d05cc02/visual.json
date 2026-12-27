@@ -23,11 +23,11 @@
                       "Entity": "KPI Measures"
                     }
                   },
-                  "Property": "Hourly Trips"
+                  "Property": "Hourly Trips Card Label"
                 }
               },
-              "queryRef": "KPI Measures.Hourly Trips",
-              "nativeQueryRef": "Hourly Trips",
+              "queryRef": "KPI Measures.Hourly Trips Card Label",
+              "nativeQueryRef": "Hourly Trips Card Label",
               "displayName": "Trips"
             }
           ]

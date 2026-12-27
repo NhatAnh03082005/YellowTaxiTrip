@@ -23,11 +23,11 @@
                       "Entity": "KPI Measures"
                     }
                   },
-                  "Property": "Passengers"
+                  "Property": "Passengers Card Label"
                 }
               },
-              "queryRef": "KPI Measures.Passengers",
-              "nativeQueryRef": "Passengers",
+              "queryRef": "KPI Measures.Passengers Card Label",
+              "nativeQueryRef": "Passengers Card Label",
               "displayName": "Eligible Passengers"
             }
           ]
