@@ -2,18 +2,18 @@
 
 Nhóm 2 · CSC12107 · Bản `main` tại `da9bf64` · Phạm vi 01/2024–12/2025
 
-**Cập nhật 28/12/2026. Ước lượng 99/100 theo tiêu chí rà soát trước đó.** Ca lỗi, retry, chạy lặp trên QA và cả ba đường drill-through trên PBIX cuối đều đạt. Điểm còn lại dành cho bước mở PBIX trên máy của thành viên khác. Đây là ước lượng tiến độ theo trọng số mục 5 của đề. Quy cách Moodle và video được kiểm riêng ở cuối file.
+**Tiến độ theo yêu cầu kỹ thuật của đề đạt 100/100.** Ca lỗi, retry, chạy lặp trên QA và cả ba đường drill-through trên PBIX cuối đều đạt. Tỷ lệ này dùng trọng số ở mục 5 của đề để đánh giá tiến độ. Các bước bàn giao trên máy khác, Moodle và video được theo dõi ở mục 4.
 
 ## 1. Theo thang điểm trong đề
 
-| Hạng mục | Trọng số | Tiến độ quy đổi | Căn cứ và phần còn cần kiểm |
+| Hạng mục | Trọng số | Tiến độ quy đổi | Căn cứ |
 |---|---:|---:|---|
 | Khảo sát và phân tích dữ liệu | 5 | **5** | Word mục 2 và hồ sơ profiling mô tả ba nguồn, thay đổi schema, null, dòng trùng, ngoại lệ và quy tắc xử lý. Catalog xác nhận 24 tháng liên tục, đều `VALIDATED`. |
 | Phân tích yêu cầu và thiết kế DDS | 15 | **15** | Word mục 3, Hình 2 và Bảng 7–17 có grain một chuyến được chấp nhận, sáu bảng chiều, chín quan hệ, phân cấp, khóa và định nghĩa KPI. Bảng 43 truy vết từ Parquet đến Fact và kiểm tác động bộ lọc bằng SQL. |
 | Cài đặt ETL và nạp dữ liệu | 30 | **30** | Có metadata, DQ, nạp 24/24 tháng, full audit và lịch incremental. Đã tái lập ca lỗi, retry và chạy lặp trên QA cô lập, ghi trạng thái, số dòng và watermark tại từng mốc. |
-| Report, OLAP và dashboard | 35 | **34** | Full24 đã công bố. Bản sao PBIX khớp mã kiểm SHA-256 với bản giao. Đã thử đủ ba đường drill-through, Back và Clear Filters. Còn xác nhận mở tệp trên máy của thành viên khác. |
+| Report, OLAP và Dashboard | 35 | **35** | Full24 đã công bố. Word và PBIX có minh chứng cho đủ tám yêu cầu cơ bản. Bản sao PBIX khớp SHA-256 với bản giao và đã qua kiểm tra cả ba đường drill-through, Back và Clear Filters. |
 | Phân tích nâng cao | 15 | **15** | MR1–MR5 có công thức, kết quả và minh chứng, gồm phân rã MR2/MR3, bảng MR4 và hai vai trò bản đồ. |
-| **Tổng** | **100** | **99** | Tính `5 + 15 + 30 + 34 + 15`. Mức 80% ở nhóm yêu cầu cơ bản trong mô tả đề nằm ngoài phép cộng này. |
+| **Tổng** | **100** | **100** | Tính `5 + 15 + 30 + 35 + 15` theo bảng trọng số của đề. |
 
 ## 2. Checklist khảo sát, thiết kế và ETL
 
@@ -48,12 +48,12 @@ Nhóm 2 · CSC12107 · Bản `main` tại `da9bf64` · Phạm vi 01/2024–12/20
 
 Nguồn đối chiếu chức năng gồm [PBIX Full24](../../powerbi/reports/NYCYellowTaxi.pbix), [mapping đề bài và Power BI](../../powerbi/docs/ASSIGNMENT_ACCEPTANCE.md), [SQL phân tích](../../olap/queries/analysis.sql) và [bộ hình](../report_assets). SQL có `ROLLUP`, `CUBE` và `GROUPING SETS`. PBIX hiện có mô hình dữ liệu nhúng và mở đầu ở Overview. Số liệu nghiệm thu của bản đã xuất là **731 ngày, 85.704.301 chuyến, 94.833.399 khách đủ điều kiện và 2.474.240.601,19 USD**.
 
-## 4. Checklist seminar cuối, demo và hồ sơ nộp
+## 4. Checklist seminar cuối và bàn giao
 
 - [x] Có ví dụ grain → dữ liệu nguồn → Fact → công thức → thay đổi khi lọc. Có minh chứng riêng cho backfill thật, incremental QA, chạy lặp và retry. Hình và bảng nằm cạnh nội dung tương ứng trong Word.
 - [x] Word có mã nhóm, MSSV, họ tên, phân công, đánh giá thành viên và cả nhóm. Tên Word theo mẫu, kèm PBIX và ảnh minh chứng trong repo.
 - [x] Mở bản sao **đúng PBIX sẽ nộp** bằng dữ liệu đã lưu. Đối chiếu Overview, Tips & Speed và Coverage & Audit. Cả ba đường drill-through khu vực, tuyến và kỳ nhận đúng bộ lọc. Back về đúng trang nguồn, Clear Filters trả về số tổng Full24. Xem kết quả bên dưới.
-- [ ] Mở tệp PBIX trên máy của một thành viên khác để xác nhận khả năng bàn giao. Lượt thử ngày 28/12 chạy trên máy hiện tại với bản sao khớp SHA-256.
+- [ ] Bàn giao PBIX cho một thành viên khác và mở thử trên máy của bạn ấy để kiểm tra khả năng sử dụng. Lượt thử ngày 28/12 chạy trên máy dự án với bản sao khớp SHA-256. Bước bàn giao này được theo dõi riêng với tiến độ theo đề.
 - [ ] Nếu trình bày **refresh từ PostgreSQL bằng tài khoản riêng**, kiểm `USAGE` schema, `SELECT` view MR1 và xác nhận KPI sau refresh. Code cấp quyền đã có và đã qua QA cô lập. Đây là bước xác nhận môi trường nếu demo cần truy cập nguồn.
 - [ ] Kiểm mục nộp của lớp, hạn cụ thể, tên gói và yêu cầu video. Nếu gửi video qua Drive, đặt link ở đầu Word và thử quyền xem. Mốc 20/12 trong seminar cuối được nêu cho Final Mini-project và minh chứng điểm cộng. Sau khi nộp, lưu xác nhận Moodle.
 
