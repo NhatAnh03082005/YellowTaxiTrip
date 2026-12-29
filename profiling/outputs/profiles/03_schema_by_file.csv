@@ -1,134 +1,343 @@
-﻿file,year,month,column_order,column_name,physical_type,logical_type,nullable,metadata_null_count,metadata_null_rate,row_groups_with_statistics,metadata_min,metadata_max
-yellow_tripdata_2009-01.parquet,2009,1,1,vendor_name,BYTE_ARRAY,string,True,0,0.0,1,CMT,VTS
-yellow_tripdata_2009-01.parquet,2009,1,2,Trip_Pickup_DateTime,BYTE_ARRAY,string,True,0,0.0,1,2009-01-01 00:00:00,2009-01-31 23:59:59
-yellow_tripdata_2009-01.parquet,2009,1,3,Trip_Dropoff_DateTime,BYTE_ARRAY,string,True,0,0.0,1,2009-01-01 00:00:00,2009-03-09 21:40:20
-yellow_tripdata_2009-01.parquet,2009,1,4,Passenger_Count,INT64,int64,True,0,0.0,1,0,113
-yellow_tripdata_2009-01.parquet,2009,1,5,Trip_Distance,DOUBLE,double,True,0,0.0,1,-0.0,50.0
-yellow_tripdata_2009-01.parquet,2009,1,6,Start_Lon,DOUBLE,double,True,0,0.0,1,-775.45,3555.912803
-yellow_tripdata_2009-01.parquet,2009,1,7,Start_Lat,DOUBLE,double,True,0,0.0,1,-7.335107,935.525308
-yellow_tripdata_2009-01.parquet,2009,1,8,Rate_Code,DOUBLE,double,True,14092413,1.0,1,,
-yellow_tripdata_2009-01.parquet,2009,1,9,store_and_forward,DOUBLE,double,True,14091189,0.9999131447538473,1,-0.0,1.0
-yellow_tripdata_2009-01.parquet,2009,1,10,End_Lon,DOUBLE,double,True,0,0.0,1,-784.2999999999998,0.101405
-yellow_tripdata_2009-01.parquet,2009,1,11,End_Lat,DOUBLE,double,True,0,0.0,1,-7.335107,1809.957805
-yellow_tripdata_2009-01.parquet,2009,1,12,Payment_Type,BYTE_ARRAY,string,True,0,0.0,1,CASH,No Charge
-yellow_tripdata_2009-01.parquet,2009,1,13,Fare_Amt,DOUBLE,double,True,0,0.0,1,2.5,200.0
-yellow_tripdata_2009-01.parquet,2009,1,14,surcharge,DOUBLE,double,True,0,0.0,1,-0.0,5.0
-yellow_tripdata_2009-01.parquet,2009,1,15,mta_tax,DOUBLE,double,True,14092413,1.0,1,,
-yellow_tripdata_2009-01.parquet,2009,1,16,Tip_Amt,DOUBLE,double,True,0,0.0,1,-0.0,100.0
-yellow_tripdata_2009-01.parquet,2009,1,17,Tolls_Amt,DOUBLE,double,True,0,0.0,1,-0.0,20.0
-yellow_tripdata_2009-01.parquet,2009,1,18,Total_Amt,DOUBLE,double,True,0,0.0,1,2.5,234.0
-yellow_tripdata_2010-01.parquet,2010,1,1,vendor_id,BYTE_ARRAY,string,True,0,0.0,1,CMT,VTS
-yellow_tripdata_2010-01.parquet,2010,1,2,pickup_datetime,BYTE_ARRAY,string,True,0,0.0,1,2010-01-01 00:00:00,2010-01-31 23:59:59
-yellow_tripdata_2010-01.parquet,2010,1,3,dropoff_datetime,BYTE_ARRAY,string,True,0,0.0,1,2010-01-01 00:00:00,2010-02-12 11:13:23
-yellow_tripdata_2010-01.parquet,2010,1,4,passenger_count,INT64,int64,True,0,0.0,1,0,208
-yellow_tripdata_2010-01.parquet,2010,1,5,trip_distance,DOUBLE,double,True,0,0.0,1,-0.0,50.0
-yellow_tripdata_2010-01.parquet,2010,1,6,pickup_longitude,DOUBLE,double,True,0,0.0,1,-783.216667,84.34618
-yellow_tripdata_2010-01.parquet,2010,1,7,pickup_latitude,DOUBLE,double,True,0,0.0,1,-3538.40679,1541.86725
-yellow_tripdata_2010-01.parquet,2010,1,8,rate_code,BYTE_ARRAY,string,True,0,0.0,1,1,1
-yellow_tripdata_2010-01.parquet,2010,1,9,store_and_fwd_flag,BYTE_ARRAY,string,True,8292619,0.5579078885596919,1,*,2
-yellow_tripdata_2010-01.parquet,2010,1,10,dropoff_longitude,DOUBLE,double,True,0,0.0,1,-2069.478952,42.760112
-yellow_tripdata_2010-01.parquet,2010,1,11,dropoff_latitude,DOUBLE,double,True,0,0.0,1,-2.269701,1541.86725
-yellow_tripdata_2010-01.parquet,2010,1,12,payment_type,BYTE_ARRAY,string,True,0,0.0,1,CAS,No 
-yellow_tripdata_2010-01.parquet,2010,1,13,fare_amount,DOUBLE,double,True,0,0.0,1,2.5,200.0
-yellow_tripdata_2010-01.parquet,2010,1,14,surcharge,DOUBLE,double,True,0,0.0,1,-0.0,10.5
-yellow_tripdata_2010-01.parquet,2010,1,15,mta_tax,DOUBLE,double,True,0,0.0,1,-1.0,0.5
-yellow_tripdata_2010-01.parquet,2010,1,16,tip_amount,DOUBLE,double,True,0,0.0,1,-0.0,100.0
-yellow_tripdata_2010-01.parquet,2010,1,17,tolls_amount,DOUBLE,double,True,0,0.0,1,-0.0,20.0
-yellow_tripdata_2010-01.parquet,2010,1,18,total_amount,DOUBLE,double,True,0,0.0,1,2.5,236.0
-yellow_tripdata_2015-01.parquet,2015,1,1,VendorID,INT64,int64,True,0,0.0,1,1,2
-yellow_tripdata_2015-01.parquet,2015,1,2,tpep_pickup_datetime,INT64,timestamp[us],True,0,0.0,1,2015-01-01 00:00:00,2015-01-31 23:59:59
-yellow_tripdata_2015-01.parquet,2015,1,3,tpep_dropoff_datetime,INT64,timestamp[us],True,0,0.0,1,2015-01-01 00:00:00,2016-02-02 16:30:52
-yellow_tripdata_2015-01.parquet,2015,1,4,passenger_count,INT64,int64,True,0,0.0,1,0,9
-yellow_tripdata_2015-01.parquet,2015,1,5,trip_distance,DOUBLE,double,True,0,0.0,1,-0.0,15420004.5
-yellow_tripdata_2015-01.parquet,2015,1,6,RatecodeID,INT64,int64,True,0,0.0,1,1,99
-yellow_tripdata_2015-01.parquet,2015,1,7,store_and_fwd_flag,BYTE_ARRAY,string,True,0,0.0,1,N,Y
-yellow_tripdata_2015-01.parquet,2015,1,8,PULocationID,INT64,int64,True,0,0.0,1,1,265
-yellow_tripdata_2015-01.parquet,2015,1,9,DOLocationID,INT64,int64,True,0,0.0,1,1,265
-yellow_tripdata_2015-01.parquet,2015,1,10,payment_type,INT64,int64,True,0,0.0,1,1,5
-yellow_tripdata_2015-01.parquet,2015,1,11,fare_amount,DOUBLE,double,True,0,0.0,1,-450.0,4008.0
-yellow_tripdata_2015-01.parquet,2015,1,12,extra,DOUBLE,double,True,0,0.0,1,-79.0,648.02
-yellow_tripdata_2015-01.parquet,2015,1,13,mta_tax,DOUBLE,double,True,0,0.0,1,-0.5,0.5
-yellow_tripdata_2015-01.parquet,2015,1,14,tip_amount,DOUBLE,double,True,0,0.0,1,-92.42,3950588.8
-yellow_tripdata_2015-01.parquet,2015,1,15,tolls_amount,DOUBLE,double,True,0,0.0,1,-26.0,1450.09
-yellow_tripdata_2015-01.parquet,2015,1,16,improvement_surcharge,DOUBLE,double,True,3,2.3545967811877135e-07,1,-0.0,0.3
-yellow_tripdata_2015-01.parquet,2015,1,17,total_amount,DOUBLE,double,True,0,0.0,1,-450.3,3950611.6
-yellow_tripdata_2015-01.parquet,2015,1,18,congestion_surcharge,INT32,null,True,0,0.0,0,,
-yellow_tripdata_2015-01.parquet,2015,1,19,airport_fee,INT32,null,True,0,0.0,0,,
-yellow_tripdata_2019-01.parquet,2019,1,1,VendorID,INT64,int64,True,0,0.0,1,1,5
-yellow_tripdata_2019-01.parquet,2019,1,2,tpep_pickup_datetime,INT64,timestamp[us],True,0,0.0,1,2001-02-02 14:55:07,2088-01-24 00:25:39
-yellow_tripdata_2019-01.parquet,2019,1,3,tpep_dropoff_datetime,INT64,timestamp[us],True,0,0.0,1,2001-02-02 15:07:27,2088-01-24 07:28:25
-yellow_tripdata_2019-01.parquet,2019,1,4,passenger_count,DOUBLE,double,True,28672,0.0037252730647763816,1,-0.0,9.0
-yellow_tripdata_2019-01.parquet,2019,1,5,trip_distance,DOUBLE,double,True,0,0.0,1,-0.0,831.8
-yellow_tripdata_2019-01.parquet,2019,1,6,RatecodeID,DOUBLE,double,True,28672,0.0037252730647763816,1,1.0,99.0
-yellow_tripdata_2019-01.parquet,2019,1,7,store_and_fwd_flag,BYTE_ARRAY,string,True,28672,0.0037252730647763816,1,N,Y
-yellow_tripdata_2019-01.parquet,2019,1,8,PULocationID,INT64,int64,True,0,0.0,1,1,265
-yellow_tripdata_2019-01.parquet,2019,1,9,DOLocationID,INT64,int64,True,0,0.0,1,1,265
-yellow_tripdata_2019-01.parquet,2019,1,10,payment_type,INT64,int64,True,0,0.0,1,0,4
-yellow_tripdata_2019-01.parquet,2019,1,11,fare_amount,DOUBLE,double,True,0,0.0,1,-362.0,623259.86
-yellow_tripdata_2019-01.parquet,2019,1,12,extra,DOUBLE,double,True,0,0.0,1,-60.0,535.38
-yellow_tripdata_2019-01.parquet,2019,1,13,mta_tax,DOUBLE,double,True,0,0.0,1,-0.5,60.8
-yellow_tripdata_2019-01.parquet,2019,1,14,tip_amount,DOUBLE,double,True,0,0.0,1,-63.5,787.25
-yellow_tripdata_2019-01.parquet,2019,1,15,tolls_amount,DOUBLE,double,True,0,0.0,1,-70.0,3288.0
-yellow_tripdata_2019-01.parquet,2019,1,16,improvement_surcharge,DOUBLE,double,True,0,0.0,1,-0.3,0.6
-yellow_tripdata_2019-01.parquet,2019,1,17,total_amount,DOUBLE,double,True,0,0.0,1,-362.8,623261.66
-yellow_tripdata_2019-01.parquet,2019,1,18,congestion_surcharge,DOUBLE,double,True,4884887,0.6346797560538611,1,-0.0,2.5
-yellow_tripdata_2019-01.parquet,2019,1,19,airport_fee,INT32,null,True,0,0.0,0,,
-yellow_tripdata_2024-04.parquet,2024,4,1,VendorID,INT32,int32,True,0,0.0,0,,
-yellow_tripdata_2024-04.parquet,2024,4,2,tpep_pickup_datetime,INT64,timestamp[us],True,0,0.0,0,,
-yellow_tripdata_2024-04.parquet,2024,4,3,tpep_dropoff_datetime,INT64,timestamp[us],True,0,0.0,0,,
-yellow_tripdata_2024-04.parquet,2024,4,4,passenger_count,INT64,int64,True,0,0.0,0,,
-yellow_tripdata_2024-04.parquet,2024,4,5,trip_distance,DOUBLE,double,True,0,0.0,0,,
-yellow_tripdata_2024-04.parquet,2024,4,6,RatecodeID,INT64,int64,True,0,0.0,0,,
-yellow_tripdata_2024-04.parquet,2024,4,7,store_and_fwd_flag,BYTE_ARRAY,large_string,True,0,0.0,0,,
-yellow_tripdata_2024-04.parquet,2024,4,8,PULocationID,INT32,int32,True,0,0.0,0,,
-yellow_tripdata_2024-04.parquet,2024,4,9,DOLocationID,INT32,int32,True,0,0.0,0,,
-yellow_tripdata_2024-04.parquet,2024,4,10,payment_type,INT64,int64,True,0,0.0,0,,
-yellow_tripdata_2024-04.parquet,2024,4,11,fare_amount,DOUBLE,double,True,0,0.0,0,,
-yellow_tripdata_2024-04.parquet,2024,4,12,extra,DOUBLE,double,True,0,0.0,0,,
-yellow_tripdata_2024-04.parquet,2024,4,13,mta_tax,DOUBLE,double,True,0,0.0,0,,
-yellow_tripdata_2024-04.parquet,2024,4,14,tip_amount,DOUBLE,double,True,0,0.0,0,,
-yellow_tripdata_2024-04.parquet,2024,4,15,tolls_amount,DOUBLE,double,True,0,0.0,0,,
-yellow_tripdata_2024-04.parquet,2024,4,16,improvement_surcharge,DOUBLE,double,True,0,0.0,0,,
-yellow_tripdata_2024-04.parquet,2024,4,17,total_amount,DOUBLE,double,True,0,0.0,0,,
-yellow_tripdata_2024-04.parquet,2024,4,18,congestion_surcharge,DOUBLE,double,True,0,0.0,0,,
-yellow_tripdata_2024-04.parquet,2024,4,19,Airport_fee,DOUBLE,double,True,0,0.0,0,,
-yellow_tripdata_2025-01.parquet,2025,1,1,VendorID,INT32,int32,True,0,0.0,4,1,7
-yellow_tripdata_2025-01.parquet,2025,1,2,tpep_pickup_datetime,INT64,timestamp[us],True,0,0.0,4,2024-12-31 20:47:55,2025-02-01 00:00:44
-yellow_tripdata_2025-01.parquet,2025,1,3,tpep_dropoff_datetime,INT64,timestamp[us],True,0,0.0,4,2024-12-18 07:52:40,2025-02-01 23:44:11
-yellow_tripdata_2025-01.parquet,2025,1,4,passenger_count,INT64,int64,True,540149,0.1554284527107014,4,0,9
-yellow_tripdata_2025-01.parquet,2025,1,5,trip_distance,DOUBLE,double,True,0,0.0,4,-0.0,276423.57
-yellow_tripdata_2025-01.parquet,2025,1,6,RatecodeID,INT64,int64,True,540149,0.1554284527107014,4,1,99
-yellow_tripdata_2025-01.parquet,2025,1,7,store_and_fwd_flag,BYTE_ARRAY,large_string,True,540149,0.1554284527107014,4,N,Y
-yellow_tripdata_2025-01.parquet,2025,1,8,PULocationID,INT32,int32,True,0,0.0,4,1,265
-yellow_tripdata_2025-01.parquet,2025,1,9,DOLocationID,INT32,int32,True,0,0.0,4,1,265
-yellow_tripdata_2025-01.parquet,2025,1,10,payment_type,INT64,int64,True,0,0.0,4,0,5
-yellow_tripdata_2025-01.parquet,2025,1,11,fare_amount,DOUBLE,double,True,0,0.0,4,-900.0,863372.12
-yellow_tripdata_2025-01.parquet,2025,1,12,extra,DOUBLE,double,True,0,0.0,4,-7.5,15.0
-yellow_tripdata_2025-01.parquet,2025,1,13,mta_tax,DOUBLE,double,True,0,0.0,4,-0.5,10.5
-yellow_tripdata_2025-01.parquet,2025,1,14,tip_amount,DOUBLE,double,True,0,0.0,4,-86.0,400.0
-yellow_tripdata_2025-01.parquet,2025,1,15,tolls_amount,DOUBLE,double,True,0,0.0,4,-126.94,170.94
-yellow_tripdata_2025-01.parquet,2025,1,16,improvement_surcharge,DOUBLE,double,True,0,0.0,4,-1.0,1.0
-yellow_tripdata_2025-01.parquet,2025,1,17,total_amount,DOUBLE,double,True,0,0.0,4,-901.0,863380.37
-yellow_tripdata_2025-01.parquet,2025,1,18,congestion_surcharge,DOUBLE,double,True,540149,0.1554284527107014,4,-2.5,2.5
-yellow_tripdata_2025-01.parquet,2025,1,19,Airport_fee,DOUBLE,double,True,540149,0.1554284527107014,4,-1.75,6.75
-yellow_tripdata_2025-01.parquet,2025,1,20,cbd_congestion_fee,DOUBLE,double,True,0,0.0,4,-0.75,0.75
-yellow_tripdata_2026-01.parquet,2026,1,1,VendorID,INT32,int32,True,0,0.0,4,1,7
-yellow_tripdata_2026-01.parquet,2026,1,2,tpep_pickup_datetime,INT64,timestamp[us],True,0,0.0,4,2025-12-31 23:57:29,2026-02-01 00:45:01
-yellow_tripdata_2026-01.parquet,2026,1,3,tpep_dropoff_datetime,INT64,timestamp[us],True,0,0.0,4,2025-12-31 23:57:32,2026-02-01 23:35:31
-yellow_tripdata_2026-01.parquet,2026,1,4,passenger_count,INT64,int64,True,1088058,0.2921048117138524,4,0,9
-yellow_tripdata_2026-01.parquet,2026,1,5,trip_distance,DOUBLE,double,True,0,0.0,4,-0.0,269097.48
-yellow_tripdata_2026-01.parquet,2026,1,6,RatecodeID,INT64,int64,True,1088058,0.2921048117138524,4,1,99
-yellow_tripdata_2026-01.parquet,2026,1,7,store_and_fwd_flag,BYTE_ARRAY,large_string,True,1088058,0.2921048117138524,4,N,Y
-yellow_tripdata_2026-01.parquet,2026,1,8,PULocationID,INT32,int32,True,0,0.0,4,1,265
-yellow_tripdata_2026-01.parquet,2026,1,9,DOLocationID,INT32,int32,True,0,0.0,4,1,265
-yellow_tripdata_2026-01.parquet,2026,1,10,payment_type,INT64,int64,True,0,0.0,4,0,4
-yellow_tripdata_2026-01.parquet,2026,1,11,fare_amount,DOUBLE,double,True,0,0.0,4,-2555.2,2555.2
-yellow_tripdata_2026-01.parquet,2026,1,12,extra,DOUBLE,double,True,0,0.0,4,-7.5,17.46
-yellow_tripdata_2026-01.parquet,2026,1,13,mta_tax,DOUBLE,double,True,0,0.0,4,-0.5,4.75
-yellow_tripdata_2026-01.parquet,2026,1,14,tip_amount,DOUBLE,double,True,0,0.0,4,-88.88,766.0
-yellow_tripdata_2026-01.parquet,2026,1,15,tolls_amount,DOUBLE,double,True,0,0.0,4,-94.5,122.22
-yellow_tripdata_2026-01.parquet,2026,1,16,improvement_surcharge,DOUBLE,double,True,0,0.0,4,-1.0,1.0
-yellow_tripdata_2026-01.parquet,2026,1,17,total_amount,DOUBLE,double,True,0,0.0,4,-2560.2,2560.2
-yellow_tripdata_2026-01.parquet,2026,1,18,congestion_surcharge,DOUBLE,double,True,1088058,0.2921048117138524,4,-2.5,2.5
-yellow_tripdata_2026-01.parquet,2026,1,19,Airport_fee,DOUBLE,double,True,1088058,0.2921048117138524,4,-1.75,26.75
-yellow_tripdata_2026-01.parquet,2026,1,20,cbd_congestion_fee,DOUBLE,double,True,0,0.0,4,-0.75,0.75
+﻿"file","year","month","column_order","column_name","physical_type","logical_type","nullable","metadata_null_count","metadata_null_rate","row_groups_with_statistics","metadata_min","metadata_max"
+"yellow_tripdata_2009-01.parquet","2009","1","1","vendor_name","BYTE_ARRAY","string","True","0.0","0.0","1","CMT","VTS"
+"yellow_tripdata_2009-01.parquet","2009","1","2","Trip_Pickup_DateTime","BYTE_ARRAY","string","True","0.0","0.0","1","2009-01-01 00:00:00","2009-01-31 23:59:59"
+"yellow_tripdata_2009-01.parquet","2009","1","3","Trip_Dropoff_DateTime","BYTE_ARRAY","string","True","0.0","0.0","1","2009-01-01 00:00:00","2009-03-09 21:40:20"
+"yellow_tripdata_2009-01.parquet","2009","1","4","Passenger_Count","INT64","int64","True","0.0","0.0","1","0","113"
+"yellow_tripdata_2009-01.parquet","2009","1","5","Trip_Distance","DOUBLE","double","True","0.0","0.0","1","-0.0","50.0"
+"yellow_tripdata_2009-01.parquet","2009","1","6","Start_Lon","DOUBLE","double","True","0.0","0.0","1","-775.45","3555.912803"
+"yellow_tripdata_2009-01.parquet","2009","1","7","Start_Lat","DOUBLE","double","True","0.0","0.0","1","-7.335107","935.525308"
+"yellow_tripdata_2009-01.parquet","2009","1","8","Rate_Code","DOUBLE","double","True","14092413.0","1.0","1","",""
+"yellow_tripdata_2009-01.parquet","2009","1","9","store_and_forward","DOUBLE","double","True","14091189.0","0.9999131447538473","1","-0.0","1.0"
+"yellow_tripdata_2009-01.parquet","2009","1","10","End_Lon","DOUBLE","double","True","0.0","0.0","1","-784.2999999999998","0.101405"
+"yellow_tripdata_2009-01.parquet","2009","1","11","End_Lat","DOUBLE","double","True","0.0","0.0","1","-7.335107","1809.957805"
+"yellow_tripdata_2009-01.parquet","2009","1","12","Payment_Type","BYTE_ARRAY","string","True","0.0","0.0","1","CASH","No Charge"
+"yellow_tripdata_2009-01.parquet","2009","1","13","Fare_Amt","DOUBLE","double","True","0.0","0.0","1","2.5","200.0"
+"yellow_tripdata_2009-01.parquet","2009","1","14","surcharge","DOUBLE","double","True","0.0","0.0","1","-0.0","5.0"
+"yellow_tripdata_2009-01.parquet","2009","1","15","mta_tax","DOUBLE","double","True","14092413.0","1.0","1","",""
+"yellow_tripdata_2009-01.parquet","2009","1","16","Tip_Amt","DOUBLE","double","True","0.0","0.0","1","-0.0","100.0"
+"yellow_tripdata_2009-01.parquet","2009","1","17","Tolls_Amt","DOUBLE","double","True","0.0","0.0","1","-0.0","20.0"
+"yellow_tripdata_2009-01.parquet","2009","1","18","Total_Amt","DOUBLE","double","True","0.0","0.0","1","2.5","234.0"
+"yellow_tripdata_2010-01.parquet","2010","1","1","vendor_id","BYTE_ARRAY","string","True","0.0","0.0","1","CMT","VTS"
+"yellow_tripdata_2010-01.parquet","2010","1","2","pickup_datetime","BYTE_ARRAY","string","True","0.0","0.0","1","2010-01-01 00:00:00","2010-01-31 23:59:59"
+"yellow_tripdata_2010-01.parquet","2010","1","3","dropoff_datetime","BYTE_ARRAY","string","True","0.0","0.0","1","2010-01-01 00:00:00","2010-02-12 11:13:23"
+"yellow_tripdata_2010-01.parquet","2010","1","4","passenger_count","INT64","int64","True","0.0","0.0","1","0","208"
+"yellow_tripdata_2010-01.parquet","2010","1","5","trip_distance","DOUBLE","double","True","0.0","0.0","1","-0.0","50.0"
+"yellow_tripdata_2010-01.parquet","2010","1","6","pickup_longitude","DOUBLE","double","True","0.0","0.0","1","-783.216667","84.34618"
+"yellow_tripdata_2010-01.parquet","2010","1","7","pickup_latitude","DOUBLE","double","True","0.0","0.0","1","-3538.40679","1541.86725"
+"yellow_tripdata_2010-01.parquet","2010","1","8","rate_code","BYTE_ARRAY","string","True","0.0","0.0","1","1","1"
+"yellow_tripdata_2010-01.parquet","2010","1","9","store_and_fwd_flag","BYTE_ARRAY","string","True","8292619.0","0.5579078885596919","1","*","2"
+"yellow_tripdata_2010-01.parquet","2010","1","10","dropoff_longitude","DOUBLE","double","True","0.0","0.0","1","-2069.478952","42.760112"
+"yellow_tripdata_2010-01.parquet","2010","1","11","dropoff_latitude","DOUBLE","double","True","0.0","0.0","1","-2.269701","1541.86725"
+"yellow_tripdata_2010-01.parquet","2010","1","12","payment_type","BYTE_ARRAY","string","True","0.0","0.0","1","CAS","No "
+"yellow_tripdata_2010-01.parquet","2010","1","13","fare_amount","DOUBLE","double","True","0.0","0.0","1","2.5","200.0"
+"yellow_tripdata_2010-01.parquet","2010","1","14","surcharge","DOUBLE","double","True","0.0","0.0","1","-0.0","10.5"
+"yellow_tripdata_2010-01.parquet","2010","1","15","mta_tax","DOUBLE","double","True","0.0","0.0","1","-1.0","0.5"
+"yellow_tripdata_2010-01.parquet","2010","1","16","tip_amount","DOUBLE","double","True","0.0","0.0","1","-0.0","100.0"
+"yellow_tripdata_2010-01.parquet","2010","1","17","tolls_amount","DOUBLE","double","True","0.0","0.0","1","-0.0","20.0"
+"yellow_tripdata_2010-01.parquet","2010","1","18","total_amount","DOUBLE","double","True","0.0","0.0","1","2.5","236.0"
+"yellow_tripdata_2011-01.parquet","2011","1","1","VendorID","INT64","int64","True","0.0","0.0","1","1","2"
+"yellow_tripdata_2011-01.parquet","2011","1","2","tpep_pickup_datetime","INT64","timestamp[us]","True","0.0","0.0","1","2011-01-01 00:00:00","2011-01-31 23:59:59"
+"yellow_tripdata_2011-01.parquet","2011","1","3","tpep_dropoff_datetime","INT64","timestamp[us]","True","0.0","0.0","1","2011-01-01 00:01:40","2011-04-01 06:33:27"
+"yellow_tripdata_2011-01.parquet","2011","1","4","passenger_count","INT64","int64","True","0.0","0.0","1","0","211"
+"yellow_tripdata_2011-01.parquet","2011","1","5","trip_distance","DOUBLE","double","True","0.0","0.0","1","-0.0","100.0"
+"yellow_tripdata_2011-01.parquet","2011","1","6","RatecodeID","INT64","int64","True","0.0","0.0","1","1","99"
+"yellow_tripdata_2011-01.parquet","2011","1","7","store_and_fwd_flag","BYTE_ARRAY","string","True","6738339.0","0.5004337542741376","1","N","Y"
+"yellow_tripdata_2011-01.parquet","2011","1","8","PULocationID","INT64","int64","True","0.0","0.0","1","1","265"
+"yellow_tripdata_2011-01.parquet","2011","1","9","DOLocationID","INT64","int64","True","0.0","0.0","1","1","265"
+"yellow_tripdata_2011-01.parquet","2011","1","10","payment_type","INT64","int64","True","0.0","0.0","1","1","2"
+"yellow_tripdata_2011-01.parquet","2011","1","11","fare_amount","DOUBLE","double","True","0.0","0.0","1","2.5","500.0"
+"yellow_tripdata_2011-01.parquet","2011","1","12","extra","DOUBLE","double","True","0.0","0.0","1","-0.0","10.32"
+"yellow_tripdata_2011-01.parquet","2011","1","13","mta_tax","DOUBLE","double","True","0.0","0.0","1","-0.0","0.5"
+"yellow_tripdata_2011-01.parquet","2011","1","14","tip_amount","DOUBLE","double","True","0.0","0.0","1","-0.0","200.0"
+"yellow_tripdata_2011-01.parquet","2011","1","15","tolls_amount","DOUBLE","double","True","0.0","0.0","1","-0.0","20.0"
+"yellow_tripdata_2011-01.parquet","2011","1","16","improvement_surcharge","DOUBLE","double","True","0.0","0.0","1","-0.0","0.3"
+"yellow_tripdata_2011-01.parquet","2011","1","17","total_amount","DOUBLE","double","True","0.0","0.0","1","2.5","500.0"
+"yellow_tripdata_2011-01.parquet","2011","1","18","congestion_surcharge","DOUBLE","double","True","13464996.0","0.9999999257333663","1","-0.0","0.0"
+"yellow_tripdata_2011-01.parquet","2011","1","19","airport_fee","DOUBLE","double","True","13464996.0","0.9999999257333663","1","-0.0","0.0"
+"yellow_tripdata_2012-01.parquet","2012","1","1","VendorID","INT64","int64","True","0.0","0.0","1","1","2"
+"yellow_tripdata_2012-01.parquet","2012","1","2","tpep_pickup_datetime","INT64","timestamp[us]","True","0.0","0.0","1","2012-01-01 00:00:01","2012-01-31 23:59:59"
+"yellow_tripdata_2012-01.parquet","2012","1","3","tpep_dropoff_datetime","INT64","timestamp[us]","True","0.0","0.0","1","2012-01-01 00:00:11","2012-02-01 08:21:35"
+"yellow_tripdata_2012-01.parquet","2012","1","4","passenger_count","INT64","int64","True","0.0","0.0","1","0","208"
+"yellow_tripdata_2012-01.parquet","2012","1","5","trip_distance","DOUBLE","double","True","0.0","0.0","1","-0.0","100.0"
+"yellow_tripdata_2012-01.parquet","2012","1","6","RatecodeID","INT64","int64","True","0.0","0.0","1","1","99"
+"yellow_tripdata_2012-01.parquet","2012","1","7","store_and_fwd_flag","BYTE_ARRAY","string","True","5810180.0","0.4449398959194532","1","N","Y"
+"yellow_tripdata_2012-01.parquet","2012","1","8","PULocationID","INT64","int64","True","0.0","0.0","1","1","265"
+"yellow_tripdata_2012-01.parquet","2012","1","9","DOLocationID","INT64","int64","True","0.0","0.0","1","1","265"
+"yellow_tripdata_2012-01.parquet","2012","1","10","payment_type","INT64","int64","True","0.0","0.0","1","1","4"
+"yellow_tripdata_2012-01.parquet","2012","1","11","fare_amount","DOUBLE","double","True","0.0","0.0","1","2.5","500.0"
+"yellow_tripdata_2012-01.parquet","2012","1","12","extra","DOUBLE","double","True","0.0","0.0","1","-0.0","5.0"
+"yellow_tripdata_2012-01.parquet","2012","1","13","mta_tax","DOUBLE","double","True","0.0","0.0","1","-0.0","0.5"
+"yellow_tripdata_2012-01.parquet","2012","1","14","tip_amount","DOUBLE","double","True","0.0","0.0","1","-0.0","200.0"
+"yellow_tripdata_2012-01.parquet","2012","1","15","tolls_amount","DOUBLE","double","True","0.0","0.0","1","-0.0","20.0"
+"yellow_tripdata_2012-01.parquet","2012","1","16","improvement_surcharge","DOUBLE","double","True","0.0","0.0","1","-0.0","0.0"
+"yellow_tripdata_2012-01.parquet","2012","1","17","total_amount","DOUBLE","double","True","0.0","0.0","1","2.5","540.0"
+"yellow_tripdata_2012-01.parquet","2012","1","18","congestion_surcharge","INT32","null","True","13058348.0","1.0","1","",""
+"yellow_tripdata_2012-01.parquet","2012","1","19","airport_fee","INT32","null","True","13058348.0","1.0","1","",""
+"yellow_tripdata_2013-01.parquet","2013","1","1","VendorID","INT64","int64","True","0.0","0.0","1","1","2"
+"yellow_tripdata_2013-01.parquet","2013","1","2","tpep_pickup_datetime","INT64","timestamp[us]","True","0.0","0.0","1","2013-01-01 00:00:00","2013-01-31 23:59:59"
+"yellow_tripdata_2013-01.parquet","2013","1","3","tpep_dropoff_datetime","INT64","timestamp[us]","True","0.0","0.0","1","2013-01-01 00:00:36","2015-04-18 23:24:37"
+"yellow_tripdata_2013-01.parquet","2013","1","4","passenger_count","INT64","int64","True","0.0","0.0","1","0","255"
+"yellow_tripdata_2013-01.parquet","2013","1","5","trip_distance","DOUBLE","double","True","0.0","0.0","1","-0.0","100.0"
+"yellow_tripdata_2013-01.parquet","2013","1","6","RatecodeID","INT64","int64","True","0.0","0.0","1","1","99"
+"yellow_tripdata_2013-01.parquet","2013","1","7","store_and_fwd_flag","BYTE_ARRAY","string","True","7326207.0","0.4957973127407985","1","N","Y"
+"yellow_tripdata_2013-01.parquet","2013","1","8","PULocationID","INT64","int64","True","0.0","0.0","1","1","265"
+"yellow_tripdata_2013-01.parquet","2013","1","9","DOLocationID","INT64","int64","True","0.0","0.0","1","1","265"
+"yellow_tripdata_2013-01.parquet","2013","1","10","payment_type","INT64","int64","True","0.0","0.0","1","1","5"
+"yellow_tripdata_2013-01.parquet","2013","1","11","fare_amount","DOUBLE","double","True","0.0","0.0","1","2.5","500.0"
+"yellow_tripdata_2013-01.parquet","2013","1","12","extra","DOUBLE","double","True","0.0","0.0","1","-0.0","12.5"
+"yellow_tripdata_2013-01.parquet","2013","1","13","mta_tax","DOUBLE","double","True","0.0","0.0","1","-0.0","0.5"
+"yellow_tripdata_2013-01.parquet","2013","1","14","tip_amount","DOUBLE","double","True","0.0","0.0","1","-0.0","200.0"
+"yellow_tripdata_2013-01.parquet","2013","1","15","tolls_amount","DOUBLE","double","True","0.0","0.0","1","-0.0","20.0"
+"yellow_tripdata_2013-01.parquet","2013","1","16","improvement_surcharge","DOUBLE","double","True","0.0","0.0","1","-0.0","0.3"
+"yellow_tripdata_2013-01.parquet","2013","1","17","total_amount","DOUBLE","double","True","0.0","0.0","1","2.5","650.0"
+"yellow_tripdata_2013-01.parquet","2013","1","18","congestion_surcharge","INT32","null","True","14776617.0","1.0","1","",""
+"yellow_tripdata_2013-01.parquet","2013","1","19","airport_fee","INT32","null","True","14776617.0","1.0","1","",""
+"yellow_tripdata_2014-01.parquet","2014","1","1","VendorID","INT64","int64","True","0.0","0.0","1","1","2"
+"yellow_tripdata_2014-01.parquet","2014","1","2","tpep_pickup_datetime","INT64","timestamp[us]","True","0.0","0.0","1","2014-01-01 00:00:00","2014-01-31 23:59:59"
+"yellow_tripdata_2014-01.parquet","2014","1","3","tpep_dropoff_datetime","INT64","timestamp[us]","True","0.0","0.0","1","2014-01-01 00:01:00","2015-12-03 09:34:01"
+"yellow_tripdata_2014-01.parquet","2014","1","4","passenger_count","INT64","int64","True","0.0","0.0","1","0","208"
+"yellow_tripdata_2014-01.parquet","2014","1","5","trip_distance","DOUBLE","double","True","0.0","0.0","1","-0.0","100.0"
+"yellow_tripdata_2014-01.parquet","2014","1","6","RatecodeID","INT64","int64","True","0.0","0.0","1","1","99"
+"yellow_tripdata_2014-01.parquet","2014","1","7","store_and_fwd_flag","BYTE_ARRAY","string","True","7005415.0","0.5082827033697837","1","N","Y"
+"yellow_tripdata_2014-01.parquet","2014","1","8","PULocationID","INT64","int64","True","0.0","0.0","1","1","265"
+"yellow_tripdata_2014-01.parquet","2014","1","9","DOLocationID","INT64","int64","True","0.0","0.0","1","1","265"
+"yellow_tripdata_2014-01.parquet","2014","1","10","payment_type","INT64","int64","True","0.0","0.0","1","1","5"
+"yellow_tripdata_2014-01.parquet","2014","1","11","fare_amount","DOUBLE","double","True","0.0","0.0","1","2.5","500.0"
+"yellow_tripdata_2014-01.parquet","2014","1","12","extra","DOUBLE","double","True","0.0","0.0","1","-0.0","13.4"
+"yellow_tripdata_2014-01.parquet","2014","1","13","mta_tax","DOUBLE","double","True","0.0","0.0","1","-0.0","0.5"
+"yellow_tripdata_2014-01.parquet","2014","1","14","tip_amount","DOUBLE","double","True","0.0","0.0","1","-0.0","200.0"
+"yellow_tripdata_2014-01.parquet","2014","1","15","tolls_amount","DOUBLE","double","True","0.0","0.0","1","-0.0","20.0"
+"yellow_tripdata_2014-01.parquet","2014","1","16","improvement_surcharge","DOUBLE","double","True","0.0","0.0","1","-0.0","0.3"
+"yellow_tripdata_2014-01.parquet","2014","1","17","total_amount","DOUBLE","double","True","0.0","0.0","1","2.5","700.0"
+"yellow_tripdata_2014-01.parquet","2014","1","18","congestion_surcharge","DOUBLE","double","True","13782515.0","0.9999998548886245","1","-0.0","2.5"
+"yellow_tripdata_2014-01.parquet","2014","1","19","airport_fee","INT32","null","True","13782517.0","1.0","1","",""
+"yellow_tripdata_2015-01.parquet","2015","1","1","VendorID","INT64","int64","True","0.0","0.0","1","1","2"
+"yellow_tripdata_2015-01.parquet","2015","1","2","tpep_pickup_datetime","INT64","timestamp[us]","True","0.0","0.0","1","2015-01-01 00:00:00","2015-01-31 23:59:59"
+"yellow_tripdata_2015-01.parquet","2015","1","3","tpep_dropoff_datetime","INT64","timestamp[us]","True","0.0","0.0","1","2015-01-01 00:00:00","2016-02-02 16:30:52"
+"yellow_tripdata_2015-01.parquet","2015","1","4","passenger_count","INT64","int64","True","0.0","0.0","1","0","9"
+"yellow_tripdata_2015-01.parquet","2015","1","5","trip_distance","DOUBLE","double","True","0.0","0.0","1","-0.0","15420004.5"
+"yellow_tripdata_2015-01.parquet","2015","1","6","RatecodeID","INT64","int64","True","0.0","0.0","1","1","99"
+"yellow_tripdata_2015-01.parquet","2015","1","7","store_and_fwd_flag","BYTE_ARRAY","string","True","0.0","0.0","1","N","Y"
+"yellow_tripdata_2015-01.parquet","2015","1","8","PULocationID","INT64","int64","True","0.0","0.0","1","1","265"
+"yellow_tripdata_2015-01.parquet","2015","1","9","DOLocationID","INT64","int64","True","0.0","0.0","1","1","265"
+"yellow_tripdata_2015-01.parquet","2015","1","10","payment_type","INT64","int64","True","0.0","0.0","1","1","5"
+"yellow_tripdata_2015-01.parquet","2015","1","11","fare_amount","DOUBLE","double","True","0.0","0.0","1","-450.0","4008.0"
+"yellow_tripdata_2015-01.parquet","2015","1","12","extra","DOUBLE","double","True","0.0","0.0","1","-79.0","648.02"
+"yellow_tripdata_2015-01.parquet","2015","1","13","mta_tax","DOUBLE","double","True","0.0","0.0","1","-0.5","0.5"
+"yellow_tripdata_2015-01.parquet","2015","1","14","tip_amount","DOUBLE","double","True","0.0","0.0","1","-92.42","3950588.8"
+"yellow_tripdata_2015-01.parquet","2015","1","15","tolls_amount","DOUBLE","double","True","0.0","0.0","1","-26.0","1450.09"
+"yellow_tripdata_2015-01.parquet","2015","1","16","improvement_surcharge","DOUBLE","double","True","3.0","2.3545967811877135e-07","1","-0.0","0.3"
+"yellow_tripdata_2015-01.parquet","2015","1","17","total_amount","DOUBLE","double","True","0.0","0.0","1","-450.3","3950611.6"
+"yellow_tripdata_2015-01.parquet","2015","1","18","congestion_surcharge","INT32","null","True","12741035.0","1.0","1","",""
+"yellow_tripdata_2015-01.parquet","2015","1","19","airport_fee","INT32","null","True","12741035.0","1.0","1","",""
+"yellow_tripdata_2016-01.parquet","2016","1","1","VendorID","INT64","int64","True","0.0","0.0","1","1","2"
+"yellow_tripdata_2016-01.parquet","2016","1","2","tpep_pickup_datetime","INT64","timestamp[us]","True","0.0","0.0","1","2016-01-01 00:00:00","2016-01-31 23:59:59"
+"yellow_tripdata_2016-01.parquet","2016","1","3","tpep_dropoff_datetime","INT64","timestamp[us]","True","0.0","0.0","1","2016-01-01 00:00:00","2016-03-28 12:54:26"
+"yellow_tripdata_2016-01.parquet","2016","1","4","passenger_count","INT64","int64","True","0.0","0.0","1","0","9"
+"yellow_tripdata_2016-01.parquet","2016","1","5","trip_distance","DOUBLE","double","True","0.0","0.0","1","-0.0","8000010.0"
+"yellow_tripdata_2016-01.parquet","2016","1","6","RatecodeID","INT64","int64","True","0.0","0.0","1","1","99"
+"yellow_tripdata_2016-01.parquet","2016","1","7","store_and_fwd_flag","BYTE_ARRAY","string","True","0.0","0.0","1","N","Y"
+"yellow_tripdata_2016-01.parquet","2016","1","8","PULocationID","INT64","int64","True","0.0","0.0","1","1","265"
+"yellow_tripdata_2016-01.parquet","2016","1","9","DOLocationID","INT64","int64","True","0.0","0.0","1","1","265"
+"yellow_tripdata_2016-01.parquet","2016","1","10","payment_type","INT64","int64","True","0.0","0.0","1","1","5"
+"yellow_tripdata_2016-01.parquet","2016","1","11","fare_amount","DOUBLE","double","True","0.0","0.0","1","-957.6","111270.85"
+"yellow_tripdata_2016-01.parquet","2016","1","12","extra","DOUBLE","double","True","0.0","0.0","1","-42.61","648.87"
+"yellow_tripdata_2016-01.parquet","2016","1","13","mta_tax","DOUBLE","double","True","0.0","0.0","1","-0.5","89.7"
+"yellow_tripdata_2016-01.parquet","2016","1","14","tip_amount","DOUBLE","double","True","0.0","0.0","1","-220.8","998.14"
+"yellow_tripdata_2016-01.parquet","2016","1","15","tolls_amount","DOUBLE","double","True","0.0","0.0","1","-17.4","980.15"
+"yellow_tripdata_2016-01.parquet","2016","1","16","improvement_surcharge","DOUBLE","double","True","0.0","0.0","1","-0.3","0.3"
+"yellow_tripdata_2016-01.parquet","2016","1","17","total_amount","DOUBLE","double","True","0.0","0.0","1","-958.4","111271.65"
+"yellow_tripdata_2016-01.parquet","2016","1","18","congestion_surcharge","INT32","null","True","10905067.0","1.0","1","",""
+"yellow_tripdata_2016-01.parquet","2016","1","19","airport_fee","INT32","null","True","10905067.0","1.0","1","",""
+"yellow_tripdata_2017-01.parquet","2017","1","1","VendorID","INT64","int64","True","0.0","0.0","1","1","2"
+"yellow_tripdata_2017-01.parquet","2017","1","2","tpep_pickup_datetime","INT64","timestamp[us]","True","0.0","0.0","1","2017-01-01 00:00:00","2017-01-31 23:59:59"
+"yellow_tripdata_2017-01.parquet","2017","1","3","tpep_dropoff_datetime","INT64","timestamp[us]","True","0.0","0.0","1","2016-12-10 16:40:13","2017-02-01 23:41:37"
+"yellow_tripdata_2017-01.parquet","2017","1","4","passenger_count","INT64","int64","True","0.0","0.0","1","0","9"
+"yellow_tripdata_2017-01.parquet","2017","1","5","trip_distance","DOUBLE","double","True","0.0","0.0","1","-0.0","264.71"
+"yellow_tripdata_2017-01.parquet","2017","1","6","RatecodeID","INT64","int64","True","0.0","0.0","1","1","99"
+"yellow_tripdata_2017-01.parquet","2017","1","7","store_and_fwd_flag","BYTE_ARRAY","string","True","0.0","0.0","1","N","Y"
+"yellow_tripdata_2017-01.parquet","2017","1","8","PULocationID","INT64","int64","True","0.0","0.0","1","1","265"
+"yellow_tripdata_2017-01.parquet","2017","1","9","DOLocationID","INT64","int64","True","0.0","0.0","1","1","265"
+"yellow_tripdata_2017-01.parquet","2017","1","10","payment_type","INT64","int64","True","0.0","0.0","1","1","5"
+"yellow_tripdata_2017-01.parquet","2017","1","11","fare_amount","DOUBLE","double","True","0.0","0.0","1","-350.0","625900.8"
+"yellow_tripdata_2017-01.parquet","2017","1","12","extra","DOUBLE","double","True","0.0","0.0","1","-55.2","55.54"
+"yellow_tripdata_2017-01.parquet","2017","1","13","mta_tax","DOUBLE","double","True","0.0","0.0","1","-0.5","56.5"
+"yellow_tripdata_2017-01.parquet","2017","1","14","tip_amount","DOUBLE","double","True","0.0","0.0","1","-41.0","999.99"
+"yellow_tripdata_2017-01.parquet","2017","1","15","tolls_amount","DOUBLE","double","True","0.0","0.0","1","-15.0","911.08"
+"yellow_tripdata_2017-01.parquet","2017","1","16","improvement_surcharge","DOUBLE","double","True","0.0","0.0","1","-0.3","0.3"
+"yellow_tripdata_2017-01.parquet","2017","1","17","total_amount","DOUBLE","double","True","0.0","0.0","1","-350.3","625901.6"
+"yellow_tripdata_2017-01.parquet","2017","1","18","congestion_surcharge","INT32","null","True","9710820.0","1.0","1","",""
+"yellow_tripdata_2017-01.parquet","2017","1","19","airport_fee","INT32","null","True","9710820.0","1.0","1","",""
+"yellow_tripdata_2018-01.parquet","2018","1","1","VendorID","INT64","int64","True","0.0","0.0","1","1","2"
+"yellow_tripdata_2018-01.parquet","2018","1","2","tpep_pickup_datetime","INT64","timestamp[us]","True","0.0","0.0","1","2001-01-05 11:45:23","2018-07-27 04:06:37"
+"yellow_tripdata_2018-01.parquet","2018","1","3","tpep_dropoff_datetime","INT64","timestamp[us]","True","0.0","0.0","1","2001-01-05 11:52:05","2018-07-27 04:46:57"
+"yellow_tripdata_2018-01.parquet","2018","1","4","passenger_count","INT64","int64","True","0.0","0.0","1","0","9"
+"yellow_tripdata_2018-01.parquet","2018","1","5","trip_distance","DOUBLE","double","True","0.0","0.0","1","-0.0","189483.84"
+"yellow_tripdata_2018-01.parquet","2018","1","6","RatecodeID","INT64","int64","True","0.0","0.0","1","1","99"
+"yellow_tripdata_2018-01.parquet","2018","1","7","store_and_fwd_flag","BYTE_ARRAY","string","True","0.0","0.0","1","N","Y"
+"yellow_tripdata_2018-01.parquet","2018","1","8","PULocationID","INT64","int64","True","0.0","0.0","1","1","265"
+"yellow_tripdata_2018-01.parquet","2018","1","9","DOLocationID","INT64","int64","True","0.0","0.0","1","1","265"
+"yellow_tripdata_2018-01.parquet","2018","1","10","payment_type","INT64","int64","True","0.0","0.0","1","1","4"
+"yellow_tripdata_2018-01.parquet","2018","1","11","fare_amount","DOUBLE","double","True","0.0","0.0","1","-450.0","8016.0"
+"yellow_tripdata_2018-01.parquet","2018","1","12","extra","DOUBLE","double","True","0.0","0.0","1","-44.69","60.0"
+"yellow_tripdata_2018-01.parquet","2018","1","13","mta_tax","DOUBLE","double","True","0.0","0.0","1","-0.5","45.49"
+"yellow_tripdata_2018-01.parquet","2018","1","14","tip_amount","DOUBLE","double","True","0.0","0.0","1","-88.8","441.71"
+"yellow_tripdata_2018-01.parquet","2018","1","15","tolls_amount","DOUBLE","double","True","0.0","0.0","1","-15.0","950.7"
+"yellow_tripdata_2018-01.parquet","2018","1","16","improvement_surcharge","DOUBLE","double","True","0.0","0.0","1","-0.3","1.0"
+"yellow_tripdata_2018-01.parquet","2018","1","17","total_amount","DOUBLE","double","True","0.0","0.0","1","-450.3","8016.8"
+"yellow_tripdata_2018-01.parquet","2018","1","18","congestion_surcharge","DOUBLE","double","True","8760675.0","0.9999986302444089","1","2.5","2.5"
+"yellow_tripdata_2018-01.parquet","2018","1","19","airport_fee","DOUBLE","double","True","8760675.0","0.9999986302444089","1","-0.0","0.0"
+"yellow_tripdata_2019-01.parquet","2019","1","1","VendorID","INT64","int64","True","0.0","0.0","1","1","5"
+"yellow_tripdata_2019-01.parquet","2019","1","2","tpep_pickup_datetime","INT64","timestamp[us]","True","0.0","0.0","1","2001-02-02 14:55:07","2088-01-24 00:25:39"
+"yellow_tripdata_2019-01.parquet","2019","1","3","tpep_dropoff_datetime","INT64","timestamp[us]","True","0.0","0.0","1","2001-02-02 15:07:27","2088-01-24 07:28:25"
+"yellow_tripdata_2019-01.parquet","2019","1","4","passenger_count","DOUBLE","double","True","28672.0","0.0037252730647763816","1","-0.0","9.0"
+"yellow_tripdata_2019-01.parquet","2019","1","5","trip_distance","DOUBLE","double","True","0.0","0.0","1","-0.0","831.8"
+"yellow_tripdata_2019-01.parquet","2019","1","6","RatecodeID","DOUBLE","double","True","28672.0","0.0037252730647763816","1","1.0","99.0"
+"yellow_tripdata_2019-01.parquet","2019","1","7","store_and_fwd_flag","BYTE_ARRAY","string","True","28672.0","0.0037252730647763816","1","N","Y"
+"yellow_tripdata_2019-01.parquet","2019","1","8","PULocationID","INT64","int64","True","0.0","0.0","1","1","265"
+"yellow_tripdata_2019-01.parquet","2019","1","9","DOLocationID","INT64","int64","True","0.0","0.0","1","1","265"
+"yellow_tripdata_2019-01.parquet","2019","1","10","payment_type","INT64","int64","True","0.0","0.0","1","0","4"
+"yellow_tripdata_2019-01.parquet","2019","1","11","fare_amount","DOUBLE","double","True","0.0","0.0","1","-362.0","623259.86"
+"yellow_tripdata_2019-01.parquet","2019","1","12","extra","DOUBLE","double","True","0.0","0.0","1","-60.0","535.38"
+"yellow_tripdata_2019-01.parquet","2019","1","13","mta_tax","DOUBLE","double","True","0.0","0.0","1","-0.5","60.8"
+"yellow_tripdata_2019-01.parquet","2019","1","14","tip_amount","DOUBLE","double","True","0.0","0.0","1","-63.5","787.25"
+"yellow_tripdata_2019-01.parquet","2019","1","15","tolls_amount","DOUBLE","double","True","0.0","0.0","1","-70.0","3288.0"
+"yellow_tripdata_2019-01.parquet","2019","1","16","improvement_surcharge","DOUBLE","double","True","0.0","0.0","1","-0.3","0.6"
+"yellow_tripdata_2019-01.parquet","2019","1","17","total_amount","DOUBLE","double","True","0.0","0.0","1","-362.8","623261.66"
+"yellow_tripdata_2019-01.parquet","2019","1","18","congestion_surcharge","DOUBLE","double","True","4884887.0","0.6346797560538611","1","-0.0","2.5"
+"yellow_tripdata_2019-01.parquet","2019","1","19","airport_fee","INT32","null","True","7696617.0","1.0","1","",""
+"yellow_tripdata_2020-01.parquet","2020","1","1","VendorID","INT64","int64","True","0.0","0.0","1","1","5"
+"yellow_tripdata_2020-01.parquet","2020","1","2","tpep_pickup_datetime","INT64","timestamp[us]","True","0.0","0.0","1","2003-01-01 00:07:17","2021-01-02 01:12:10"
+"yellow_tripdata_2020-01.parquet","2020","1","3","tpep_dropoff_datetime","INT64","timestamp[us]","True","0.0","0.0","1","2003-01-01 14:16:59","2021-01-02 01:25:01"
+"yellow_tripdata_2020-01.parquet","2020","1","4","passenger_count","DOUBLE","double","True","65441.0","0.01021716132126611","1","-0.0","9.0"
+"yellow_tripdata_2020-01.parquet","2020","1","5","trip_distance","DOUBLE","double","True","0.0","0.0","1","-30.62","210240.07"
+"yellow_tripdata_2020-01.parquet","2020","1","6","RatecodeID","DOUBLE","double","True","65441.0","0.01021716132126611","1","1.0","99.0"
+"yellow_tripdata_2020-01.parquet","2020","1","7","store_and_fwd_flag","BYTE_ARRAY","string","True","65441.0","0.01021716132126611","1","N","Y"
+"yellow_tripdata_2020-01.parquet","2020","1","8","PULocationID","INT64","int64","True","0.0","0.0","1","1","265"
+"yellow_tripdata_2020-01.parquet","2020","1","9","DOLocationID","INT64","int64","True","0.0","0.0","1","1","265"
+"yellow_tripdata_2020-01.parquet","2020","1","10","payment_type","INT64","int64","True","0.0","0.0","1","0","5"
+"yellow_tripdata_2020-01.parquet","2020","1","11","fare_amount","DOUBLE","double","True","0.0","0.0","1","-1238.0","4265.0"
+"yellow_tripdata_2020-01.parquet","2020","1","12","extra","DOUBLE","double","True","0.0","0.0","1","-27.0","113.01"
+"yellow_tripdata_2020-01.parquet","2020","1","13","mta_tax","DOUBLE","double","True","0.0","0.0","1","-0.5","30.8"
+"yellow_tripdata_2020-01.parquet","2020","1","14","tip_amount","DOUBLE","double","True","0.0","0.0","1","-91.0","1100.0"
+"yellow_tripdata_2020-01.parquet","2020","1","15","tolls_amount","DOUBLE","double","True","0.0","0.0","1","-35.74","910.5"
+"yellow_tripdata_2020-01.parquet","2020","1","16","improvement_surcharge","DOUBLE","double","True","0.0","0.0","1","-0.3","0.3"
+"yellow_tripdata_2020-01.parquet","2020","1","17","total_amount","DOUBLE","double","True","0.0","0.0","1","-1242.3","4268.3"
+"yellow_tripdata_2020-01.parquet","2020","1","18","congestion_surcharge","DOUBLE","double","True","65441.0","0.01021716132126611","1","-2.5","2.75"
+"yellow_tripdata_2020-01.parquet","2020","1","19","airport_fee","INT32","null","True","6405008.0","1.0","1","",""
+"yellow_tripdata_2021-01.parquet","2021","1","1","VendorID","INT64","int64","True","0.0","0.0","1","1","6"
+"yellow_tripdata_2021-01.parquet","2021","1","2","tpep_pickup_datetime","INT64","timestamp[us]","True","0.0","0.0","1","2008-12-31 23:05:14","2021-02-22 16:52:16"
+"yellow_tripdata_2021-01.parquet","2021","1","3","tpep_dropoff_datetime","INT64","timestamp[us]","True","0.0","0.0","1","2008-12-31 23:07:22","2021-02-22 16:56:15"
+"yellow_tripdata_2021-01.parquet","2021","1","4","passenger_count","DOUBLE","double","True","98352.0","0.07180188776355721","1","-0.0","8.0"
+"yellow_tripdata_2021-01.parquet","2021","1","5","trip_distance","DOUBLE","double","True","0.0","0.0","1","-0.0","263163.28"
+"yellow_tripdata_2021-01.parquet","2021","1","6","RatecodeID","DOUBLE","double","True","98352.0","0.07180188776355721","1","1.0","99.0"
+"yellow_tripdata_2021-01.parquet","2021","1","7","store_and_fwd_flag","BYTE_ARRAY","string","True","98352.0","0.07180188776355721","1","N","Y"
+"yellow_tripdata_2021-01.parquet","2021","1","8","PULocationID","INT64","int64","True","0.0","0.0","1","1","265"
+"yellow_tripdata_2021-01.parquet","2021","1","9","DOLocationID","INT64","int64","True","0.0","0.0","1","1","265"
+"yellow_tripdata_2021-01.parquet","2021","1","10","payment_type","INT64","int64","True","0.0","0.0","1","0","4"
+"yellow_tripdata_2021-01.parquet","2021","1","11","fare_amount","DOUBLE","double","True","0.0","0.0","1","-490.0","6960.5"
+"yellow_tripdata_2021-01.parquet","2021","1","12","extra","DOUBLE","double","True","0.0","0.0","1","-5.5","8.25"
+"yellow_tripdata_2021-01.parquet","2021","1","13","mta_tax","DOUBLE","double","True","0.0","0.0","1","-0.5","0.5"
+"yellow_tripdata_2021-01.parquet","2021","1","14","tip_amount","DOUBLE","double","True","0.0","0.0","1","-100.0","1140.44"
+"yellow_tripdata_2021-01.parquet","2021","1","15","tolls_amount","DOUBLE","double","True","0.0","0.0","1","-31.12","811.75"
+"yellow_tripdata_2021-01.parquet","2021","1","16","improvement_surcharge","DOUBLE","double","True","0.0","0.0","1","-0.3","0.3"
+"yellow_tripdata_2021-01.parquet","2021","1","17","total_amount","DOUBLE","double","True","0.0","0.0","1","-492.8","7661.28"
+"yellow_tripdata_2021-01.parquet","2021","1","18","congestion_surcharge","DOUBLE","double","True","98352.0","0.07180188776355721","1","-2.5","3.0"
+"yellow_tripdata_2021-01.parquet","2021","1","19","airport_fee","DOUBLE","double","True","1369764.0","0.9999963497494833","1","-0.0","0.0"
+"yellow_tripdata_2022-01.parquet","2022","1","1","VendorID","INT64","int64","True","0.0","0.0","1","1","6"
+"yellow_tripdata_2022-01.parquet","2022","1","2","tpep_pickup_datetime","INT64","timestamp[us]","True","0.0","0.0","1","2008-12-31 22:23:09","2022-05-18 20:41:57"
+"yellow_tripdata_2022-01.parquet","2022","1","3","tpep_dropoff_datetime","INT64","timestamp[us]","True","0.0","0.0","1","2008-12-31 23:06:56","2022-05-18 20:47:45"
+"yellow_tripdata_2022-01.parquet","2022","1","4","passenger_count","DOUBLE","double","True","71503.0","0.02901988732639023","1","-0.0","9.0"
+"yellow_tripdata_2022-01.parquet","2022","1","5","trip_distance","DOUBLE","double","True","0.0","0.0","1","-0.0","306159.28"
+"yellow_tripdata_2022-01.parquet","2022","1","6","RatecodeID","DOUBLE","double","True","71503.0","0.02901988732639023","1","1.0","99.0"
+"yellow_tripdata_2022-01.parquet","2022","1","7","store_and_fwd_flag","BYTE_ARRAY","string","True","71503.0","0.02901988732639023","1","N","Y"
+"yellow_tripdata_2022-01.parquet","2022","1","8","PULocationID","INT64","int64","True","0.0","0.0","1","1","265"
+"yellow_tripdata_2022-01.parquet","2022","1","9","DOLocationID","INT64","int64","True","0.0","0.0","1","1","265"
+"yellow_tripdata_2022-01.parquet","2022","1","10","payment_type","INT64","int64","True","0.0","0.0","1","0","5"
+"yellow_tripdata_2022-01.parquet","2022","1","11","fare_amount","DOUBLE","double","True","0.0","0.0","1","-480.0","401092.32"
+"yellow_tripdata_2022-01.parquet","2022","1","12","extra","DOUBLE","double","True","0.0","0.0","1","-4.5","33.5"
+"yellow_tripdata_2022-01.parquet","2022","1","13","mta_tax","DOUBLE","double","True","0.0","0.0","1","-0.5","16.59"
+"yellow_tripdata_2022-01.parquet","2022","1","14","tip_amount","DOUBLE","double","True","0.0","0.0","1","-125.22","888.88"
+"yellow_tripdata_2022-01.parquet","2022","1","15","tolls_amount","DOUBLE","double","True","0.0","0.0","1","-31.4","193.3"
+"yellow_tripdata_2022-01.parquet","2022","1","16","improvement_surcharge","DOUBLE","double","True","0.0","0.0","1","-0.3","0.3"
+"yellow_tripdata_2022-01.parquet","2022","1","17","total_amount","DOUBLE","double","True","0.0","0.0","1","-480.3","401095.62"
+"yellow_tripdata_2022-01.parquet","2022","1","18","congestion_surcharge","DOUBLE","double","True","71503.0","0.02901988732639023","1","-2.5","2.5"
+"yellow_tripdata_2022-01.parquet","2022","1","19","airport_fee","DOUBLE","double","True","71503.0","0.02901988732639023","1","-1.25","1.25"
+"yellow_tripdata_2023-01.parquet","2023","1","1","VendorID","INT64","int64","True","0.0","0.0","1","1","2"
+"yellow_tripdata_2023-01.parquet","2023","1","2","tpep_pickup_datetime","INT64","timestamp[us]","True","0.0","0.0","1","2008-12-31 23:01:42","2023-02-01 00:56:53"
+"yellow_tripdata_2023-01.parquet","2023","1","3","tpep_dropoff_datetime","INT64","timestamp[us]","True","0.0","0.0","1","2009-01-01 14:29:11","2023-02-02 09:28:47"
+"yellow_tripdata_2023-01.parquet","2023","1","4","passenger_count","DOUBLE","double","True","71743.0","0.02339369876932247","1","-0.0","9.0"
+"yellow_tripdata_2023-01.parquet","2023","1","5","trip_distance","DOUBLE","double","True","0.0","0.0","1","-0.0","258928.15"
+"yellow_tripdata_2023-01.parquet","2023","1","6","RatecodeID","DOUBLE","double","True","71743.0","0.02339369876932247","1","1.0","99.0"
+"yellow_tripdata_2023-01.parquet","2023","1","7","store_and_fwd_flag","BYTE_ARRAY","string","True","71743.0","0.02339369876932247","1","N","Y"
+"yellow_tripdata_2023-01.parquet","2023","1","8","PULocationID","INT64","int64","True","0.0","0.0","1","1","265"
+"yellow_tripdata_2023-01.parquet","2023","1","9","DOLocationID","INT64","int64","True","0.0","0.0","1","1","265"
+"yellow_tripdata_2023-01.parquet","2023","1","10","payment_type","INT64","int64","True","0.0","0.0","1","0","4"
+"yellow_tripdata_2023-01.parquet","2023","1","11","fare_amount","DOUBLE","double","True","0.0","0.0","1","-900.0","1160.1"
+"yellow_tripdata_2023-01.parquet","2023","1","12","extra","DOUBLE","double","True","0.0","0.0","1","-7.5","12.5"
+"yellow_tripdata_2023-01.parquet","2023","1","13","mta_tax","DOUBLE","double","True","0.0","0.0","1","-0.5","53.16"
+"yellow_tripdata_2023-01.parquet","2023","1","14","tip_amount","DOUBLE","double","True","0.0","0.0","1","-96.22","380.8"
+"yellow_tripdata_2023-01.parquet","2023","1","15","tolls_amount","DOUBLE","double","True","0.0","0.0","1","-65.0","196.99"
+"yellow_tripdata_2023-01.parquet","2023","1","16","improvement_surcharge","DOUBLE","double","True","0.0","0.0","1","-1.0","1.0"
+"yellow_tripdata_2023-01.parquet","2023","1","17","total_amount","DOUBLE","double","True","0.0","0.0","1","-751.0","1169.4"
+"yellow_tripdata_2023-01.parquet","2023","1","18","congestion_surcharge","DOUBLE","double","True","71743.0","0.02339369876932247","1","-2.5","2.5"
+"yellow_tripdata_2023-01.parquet","2023","1","19","airport_fee","DOUBLE","double","True","71743.0","0.02339369876932247","1","-1.25","1.25"
+"yellow_tripdata_2024-01.parquet","2024","1","1","VendorID","INT32","int32","True","","","0","",""
+"yellow_tripdata_2024-01.parquet","2024","1","2","tpep_pickup_datetime","INT64","timestamp[us]","True","","","0","",""
+"yellow_tripdata_2024-01.parquet","2024","1","3","tpep_dropoff_datetime","INT64","timestamp[us]","True","","","0","",""
+"yellow_tripdata_2024-01.parquet","2024","1","4","passenger_count","INT64","int64","True","","","0","",""
+"yellow_tripdata_2024-01.parquet","2024","1","5","trip_distance","DOUBLE","double","True","","","0","",""
+"yellow_tripdata_2024-01.parquet","2024","1","6","RatecodeID","INT64","int64","True","","","0","",""
+"yellow_tripdata_2024-01.parquet","2024","1","7","store_and_fwd_flag","BYTE_ARRAY","large_string","True","","","0","",""
+"yellow_tripdata_2024-01.parquet","2024","1","8","PULocationID","INT32","int32","True","","","0","",""
+"yellow_tripdata_2024-01.parquet","2024","1","9","DOLocationID","INT32","int32","True","","","0","",""
+"yellow_tripdata_2024-01.parquet","2024","1","10","payment_type","INT64","int64","True","","","0","",""
+"yellow_tripdata_2024-01.parquet","2024","1","11","fare_amount","DOUBLE","double","True","","","0","",""
+"yellow_tripdata_2024-01.parquet","2024","1","12","extra","DOUBLE","double","True","","","0","",""
+"yellow_tripdata_2024-01.parquet","2024","1","13","mta_tax","DOUBLE","double","True","","","0","",""
+"yellow_tripdata_2024-01.parquet","2024","1","14","tip_amount","DOUBLE","double","True","","","0","",""
+"yellow_tripdata_2024-01.parquet","2024","1","15","tolls_amount","DOUBLE","double","True","","","0","",""
+"yellow_tripdata_2024-01.parquet","2024","1","16","improvement_surcharge","DOUBLE","double","True","","","0","",""
+"yellow_tripdata_2024-01.parquet","2024","1","17","total_amount","DOUBLE","double","True","","","0","",""
+"yellow_tripdata_2024-01.parquet","2024","1","18","congestion_surcharge","DOUBLE","double","True","","","0","",""
+"yellow_tripdata_2024-01.parquet","2024","1","19","Airport_fee","DOUBLE","double","True","","","0","",""
+"yellow_tripdata_2025-01.parquet","2025","1","1","VendorID","INT32","int32","True","0.0","0.0","4","1","7"
+"yellow_tripdata_2025-01.parquet","2025","1","2","tpep_pickup_datetime","INT64","timestamp[us]","True","0.0","0.0","4","2024-12-31 20:47:55","2025-02-01 00:00:44"
+"yellow_tripdata_2025-01.parquet","2025","1","3","tpep_dropoff_datetime","INT64","timestamp[us]","True","0.0","0.0","4","2024-12-18 07:52:40","2025-02-01 23:44:11"
+"yellow_tripdata_2025-01.parquet","2025","1","4","passenger_count","INT64","int64","True","540149.0","0.1554284527107014","4","0","9"
+"yellow_tripdata_2025-01.parquet","2025","1","5","trip_distance","DOUBLE","double","True","0.0","0.0","4","-0.0","276423.57"
+"yellow_tripdata_2025-01.parquet","2025","1","6","RatecodeID","INT64","int64","True","540149.0","0.1554284527107014","4","1","99"
+"yellow_tripdata_2025-01.parquet","2025","1","7","store_and_fwd_flag","BYTE_ARRAY","large_string","True","540149.0","0.1554284527107014","4","N","Y"
+"yellow_tripdata_2025-01.parquet","2025","1","8","PULocationID","INT32","int32","True","0.0","0.0","4","1","265"
+"yellow_tripdata_2025-01.parquet","2025","1","9","DOLocationID","INT32","int32","True","0.0","0.0","4","1","265"
+"yellow_tripdata_2025-01.parquet","2025","1","10","payment_type","INT64","int64","True","0.0","0.0","4","0","5"
+"yellow_tripdata_2025-01.parquet","2025","1","11","fare_amount","DOUBLE","double","True","0.0","0.0","4","-900.0","863372.12"
+"yellow_tripdata_2025-01.parquet","2025","1","12","extra","DOUBLE","double","True","0.0","0.0","4","-7.5","15.0"
+"yellow_tripdata_2025-01.parquet","2025","1","13","mta_tax","DOUBLE","double","True","0.0","0.0","4","-0.5","10.5"
+"yellow_tripdata_2025-01.parquet","2025","1","14","tip_amount","DOUBLE","double","True","0.0","0.0","4","-86.0","400.0"
+"yellow_tripdata_2025-01.parquet","2025","1","15","tolls_amount","DOUBLE","double","True","0.0","0.0","4","-126.94","170.94"
+"yellow_tripdata_2025-01.parquet","2025","1","16","improvement_surcharge","DOUBLE","double","True","0.0","0.0","4","-1.0","1.0"
+"yellow_tripdata_2025-01.parquet","2025","1","17","total_amount","DOUBLE","double","True","0.0","0.0","4","-901.0","863380.37"
+"yellow_tripdata_2025-01.parquet","2025","1","18","congestion_surcharge","DOUBLE","double","True","540149.0","0.1554284527107014","4","-2.5","2.5"
+"yellow_tripdata_2025-01.parquet","2025","1","19","Airport_fee","DOUBLE","double","True","540149.0","0.1554284527107014","4","-1.75","6.75"
+"yellow_tripdata_2025-01.parquet","2025","1","20","cbd_congestion_fee","DOUBLE","double","True","0.0","0.0","4","-0.75","0.75"
+"yellow_tripdata_2026-01.parquet","2026","1","1","VendorID","INT32","int32","True","0.0","0.0","4","1","7"
+"yellow_tripdata_2026-01.parquet","2026","1","2","tpep_pickup_datetime","INT64","timestamp[us]","True","0.0","0.0","4","2025-12-31 23:57:29","2026-02-01 00:45:01"
+"yellow_tripdata_2026-01.parquet","2026","1","3","tpep_dropoff_datetime","INT64","timestamp[us]","True","0.0","0.0","4","2025-12-31 23:57:32","2026-02-01 23:35:31"
+"yellow_tripdata_2026-01.parquet","2026","1","4","passenger_count","INT64","int64","True","1088058.0","0.2921048117138524","4","0","9"
+"yellow_tripdata_2026-01.parquet","2026","1","5","trip_distance","DOUBLE","double","True","0.0","0.0","4","-0.0","269097.48"
+"yellow_tripdata_2026-01.parquet","2026","1","6","RatecodeID","INT64","int64","True","1088058.0","0.2921048117138524","4","1","99"
+"yellow_tripdata_2026-01.parquet","2026","1","7","store_and_fwd_flag","BYTE_ARRAY","large_string","True","1088058.0","0.2921048117138524","4","N","Y"
+"yellow_tripdata_2026-01.parquet","2026","1","8","PULocationID","INT32","int32","True","0.0","0.0","4","1","265"
+"yellow_tripdata_2026-01.parquet","2026","1","9","DOLocationID","INT32","int32","True","0.0","0.0","4","1","265"
+"yellow_tripdata_2026-01.parquet","2026","1","10","payment_type","INT64","int64","True","0.0","0.0","4","0","4"
+"yellow_tripdata_2026-01.parquet","2026","1","11","fare_amount","DOUBLE","double","True","0.0","0.0","4","-2555.2","2555.2"
+"yellow_tripdata_2026-01.parquet","2026","1","12","extra","DOUBLE","double","True","0.0","0.0","4","-7.5","17.46"
+"yellow_tripdata_2026-01.parquet","2026","1","13","mta_tax","DOUBLE","double","True","0.0","0.0","4","-0.5","4.75"
+"yellow_tripdata_2026-01.parquet","2026","1","14","tip_amount","DOUBLE","double","True","0.0","0.0","4","-88.88","766.0"
+"yellow_tripdata_2026-01.parquet","2026","1","15","tolls_amount","DOUBLE","double","True","0.0","0.0","4","-94.5","122.22"
+"yellow_tripdata_2026-01.parquet","2026","1","16","improvement_surcharge","DOUBLE","double","True","0.0","0.0","4","-1.0","1.0"
+"yellow_tripdata_2026-01.parquet","2026","1","17","total_amount","DOUBLE","double","True","0.0","0.0","4","-2560.2","2560.2"
+"yellow_tripdata_2026-01.parquet","2026","1","18","congestion_surcharge","DOUBLE","double","True","1088058.0","0.2921048117138524","4","-2.5","2.5"
+"yellow_tripdata_2026-01.parquet","2026","1","19","Airport_fee","DOUBLE","double","True","1088058.0","0.2921048117138524","4","-1.75","26.75"
+"yellow_tripdata_2026-01.parquet","2026","1","20","cbd_congestion_fee","DOUBLE","double","True","0.0","0.0","4","-0.75","0.75"

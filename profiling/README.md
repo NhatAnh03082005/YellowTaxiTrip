@@ -4,39 +4,35 @@ Reproducible survey of official NYC TLC Yellow Taxi files, representative full-f
 
 ## Environment
 
-PowerShell from the project parent:
+PowerShell from the project root:
 
 ```powershell
-uv venv .venv --python 3.12
-uv pip install --python .venv\Scripts\python.exe -r nyc_taxi_survey\requirements.txt
+uv venv tmp/survey_venv --python 3.14
+uv pip install --python tmp/survey_venv/Scripts/python.exe -r profiling/requirements.txt
 ```
 
 ## Inputs
 
-Place these unchanged in `nyc_taxi_survey/data/reference/`:
+Reference inputs are in `data/reference/`:
 
 - `taxi+_zone_lookup.csv`
 - `taxi_zones.zip`
 - optional project brief PDF
 
-Official Yellow Taxi Parquet files are cached in `data/raw/`. Every representative download receives size and SHA-256 evidence in `outputs/profiles/representative_files.csv`.
+Survey downloads are cached in `profiling/data/raw/`. Existing files in the ETL cache can also be reused after validation. File size and SHA-256 are recorded in `profiling/outputs/profiles/representative_files.csv`.
 
 ## Run order
 
 ```powershell
-.venv\Scripts\python.exe nyc_taxi_survey\scripts\crawl_tlc_manifest.py
-.venv\Scripts\python.exe nyc_taxi_survey\scripts\download_representative.py
-.venv\Scripts\python.exe nyc_taxi_survey\scripts\profile_parquet.py
-.venv\Scripts\python.exe nyc_taxi_survey\scripts\profile_taxi_zone_csv.py
-.venv\Scripts\python.exe nyc_taxi_survey\scripts\profile_shapefile.py
-.venv\Scripts\python.exe nyc_taxi_survey\scripts\run_data_quality_checks.py
-.venv\Scripts\python.exe nyc_taxi_survey\scripts\profile_legacy_spatial.py
-.venv\Scripts\python.exe nyc_taxi_survey\scripts\recompute_duplicate_counts.py
-.venv\Scripts\python.exe nyc_taxi_survey\scripts\enrich_temporal_fee_checks.py
-.venv\Scripts\python.exe nyc_taxi_survey\scripts\generate_deliverables.py
+$surveyPython = "tmp/survey_venv/Scripts/python.exe"
+foreach ($script in @("download_representative", "profile_parquet", "profile_taxi_zone_csv",
+    "profile_shapefile", "run_data_quality_checks", "profile_legacy_spatial", "generate_deliverables")) {
+    & $surveyPython "profiling/scripts/$script.py"
+    if ($LASTEXITCODE -ne 0) { throw "Survey step failed: $script" }
+}
 ```
 
-Scripts write timestamped logs under `logs/`. Re-running downloads reuses any complete non-zero local file. A `.part` file is temporary; rerun after a network failure. To change representative years/months, edit `YEARS` and the January preference in `download_representative.py`; selection reason is recorded. If a URL is absent/broken, the manifest preserves `missing_from_page`/HTTP status and the selector chooses the earliest available month for that year.
+The expanded survey uses January 2009–2026. It preserves the original 2026-10-30 crawl manifest and records the separate January 2024 CDN check in `outputs/profiles/2024_01_recheck.json`. The January 2024 link and expected hash come from the validated ETL catalog. Scripts write timestamped logs under `profiling/logs/`. After a network failure, rerun the downloader to retry any incomplete `.part` file. Set `NYC_SURVEY_OUTPUT_DIR` to stage outputs separately if needed. When staging, copy the original manifest into its `profiles` subdirectory before generating deliverables.
 
 ## Outputs
 

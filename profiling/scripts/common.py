@@ -3,14 +3,15 @@ from __future__ import annotations
 import hashlib
 import json
 import logging
+import os
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 RAW = DATA / "raw"
-REF = DATA / "reference"
+REF = ROOT.parent / "data" / "reference"
 SAMPLE = DATA / "sample"
-OUT = ROOT / "outputs"
+OUT = Path(os.environ.get("NYC_SURVEY_OUTPUT_DIR", ROOT / "outputs")).resolve()
 PROFILES = OUT / "profiles"
 ANOMALIES = OUT / "anomalies"
 MAPPINGS = OUT / "mappings"
@@ -23,6 +24,10 @@ TLC_PAGE = "https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page"
 def init_dirs() -> None:
     for p in (RAW, REF, SAMPLE, PROFILES, ANOMALIES, MAPPINGS, REPORTS, LOGS):
         p.mkdir(parents=True, exist_ok=True)
+
+
+def representative_path(local_path: str) -> Path:
+    return ROOT / local_path
 
 
 def logger(name: str) -> logging.Logger:

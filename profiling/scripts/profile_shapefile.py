@@ -11,7 +11,7 @@ from common import PROFILES, REF, init_dirs, logger
 
 def main():
     init_dirs(); log=logger("profile_shapefile")
-    z=REF/"taxi_zones.zip"; dest=REF/"taxi_zones_extracted"
+    z=REF/"taxi_zones.zip"; dest=REF/"taxi_zones"
     if not any(dest.rglob("*.shp")):
         with zipfile.ZipFile(z) as f: f.extractall(dest)
     shp=next(dest.rglob("*.shp")); g=gpd.read_file(shp); csv=pd.read_csv(REF/"taxi+_zone_lookup.csv")

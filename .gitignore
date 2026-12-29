@@ -25,6 +25,8 @@ dbt_project/data/work/**
 dbt_project/target/
 dbt_project/logs/
 /logs/
+/profiling/data/
+/profiling/logs/
 *.local.md
 /tmp/
 /output/
